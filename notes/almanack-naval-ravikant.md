@@ -12,21 +12,20 @@ title: "The Almanack of Naval Ravikant"
 
 I found *The Almanack of Naval Ravikant* as one of the best-rated overall Goodreads business books and found it worthwhile to process it in written form. 
 
-The book spreads nuggets of wisdom on how to have a "successful" and happy life, with a heavy focus on the Silicon Valley tech lifestyle. It is split into two parts: first **Wealth** building it and second **Happiness**.
+The book spreads nuggets of wisdom on how to have a "successful" and happy life, with a heavy focus on the Silicon Valley tech lifestyle. It is split into two parts: first building **Wealth** through leveraged judgement, and second **Happiness**.
 
 ## Part I: Wealth
 
 ### Wealth, Money, Status
-Seek wealth. Wealth is having assets that earn while you sleep. Money is how we transfer time and wealth. Status is your place in the social hierarchy.
+Seek wealth over the other two. Wealth is having assets that earn while you sleep. Money is how we transfer time and wealth. Status is your place in the social hierarchy.
 
 Status is a zero-sum game. In order for one to win, one has to lose. Avoid that. Wealth is a positive-sum game.
 
 ### Specific Knowledge
-Specific knowledge is knowledge you cannot be trained for. If society can train you, it can train someone else and replace you.  
-↓  
-Specific knowledge is found by pursuing your genuine curiosity and passion rather than whatever is hot right now.  
-↓  
-Building specific knowledge will feel like play to you but will look like work to others.
+
+1. Specific knowledge is knowledge you cannot be trained for. If society can train you, it can train someone else and replace you.  
+2. Specific knowledge is found by pursuing your genuine curiosity and passion rather than whatever is hot right now.  
+3. Building specific knowledge will feel like play to you but will look like work to others.
 
 Become the best in the world at what you do. Keep redefining what you do until this is true. Background for this:
 
@@ -35,7 +34,8 @@ Become the best in the world at what you do. Keep redefining what you do until t
 #### Skills
 > Learn to sell. Learn to build. If you can do both, you will be unstoppable.
 
-⚠️ I can build, I need to work on my selling and stop avoiding the topic.
+>[!note] 
+>I can build, I need to work on my selling and stop avoiding the topic like hot coal.
 
 > Society, business, & money are downstream of technology, which is itself downstream of science. Science applied is the engine of humanity.  
 > Corollary: Applied Scientists are the most powerful people in the world. This will be more obvious in the coming years.
@@ -52,9 +52,9 @@ Leverage is a force multiplier for my judgement.
 ### Compound Interest
 Capital is just the beginning.
 
-- trust in business relationships
-- personal reputation:
-	- What do I consider mine? Building, finishing things. Daring. Questioning. First-principles thinking. Silly. Positive. Fundamental, little fluff. I just have to live up to that and the reputation will follow?
+- Trust in business relationships compounds. The subsequent contracts will be easier.
+- Personal reputation is built slowly.
+	- What do I consider mine? Building and finishing things. Daring. Questioning. First-principles thinking. Silly. Positive. Fundamental, little fluff. I just have to live up to that and the reputation will follow?
 	- Intentions don't matter. Actions do. That's why being ethical is hard.
 
 ### Wasted Efforts
@@ -101,13 +101,15 @@ We should seek honest people. The more they talk about how honest they are, the 
 
 > Sharks eat well but live a life surrounded by sharks.
 
+Happy to read that. I was always put off by traditional networking and more drawn to people who focus on doing things.
 
 ### Be Patient
 > Apply specific knowledge with leverage and eventually, you will get what you deserve.
 
-We most fondly remember the hard things we did. A real résumé is a catalog of all your suffering.
+We most fondly remember the hard things we did. A real résumé is a catalog of all your suffering. 
+That can sound a bit extreme. I read suffering as a "happy suffering during sports".
 
-## Judgement
+## Part I (cont.): Judgement
 
 Requires experience, but can be built faster by learning foundational skills.
 
@@ -128,23 +130,28 @@ Combined with leverage, correct decisions (made through good judgement) can win 
 
 > If someone is using a lot of fancy words and a lot of big concepts, they probably don’t know what they’re talking about.
 
-Not having a strong sense of self helps deal with reality and ensure we keep on thinking clearly. Not identifying with solely being an elite athlete, a founder, belonging to a political party, being well-liked, or agreeable helps in the long term. We are not dependent.
+Not having a strong sense of self helps deal with reality and ensure we keep on thinking clearly. Not identifying with solely being an elite athlete, a founder, belonging to a political party, being well-liked, or agreeable helps in the long term. We are not dependent on that image.
 Seeing the truth is hard. Its revelation is often associated with suffering as the old wishful reality does not hold up anymore. The more we want something to be a certain way, the less likely we are to see the truth.
 
 > Very smart people tend to be weird since they insist on thinking everything through for themselves.
 
-I see myself in the "insist on thinking everything through", so naturally this is flattering. As a counterpoint, progress can feel slow with that. I think it's important to evaluate the scope of a decision or whether the involvement is even appreciated. If either aspect is low, relying on others' assessments is more beneficial.
+I see myself in the "insist on thinking everything through", but would not paint it as purely rosy. As a counterpoint, progress can be slow with that approach. I think it's important to evaluate the scope of a decision or whether the involvement is even appreciated. If either aspect is low, relying on others' assessments is more beneficial.
 
 > A contrarian isn’t one who always objects—that’s a conformist of a different sort. A contrarian reasons independently from the ground up and resists pressure to conform.
 
+Valuable distinction. I strive to be in environments where contrarians are embraced and by-default naysayers don't flourish.
+
 > Cynicism is easy. Mimicry is easy.  
 > Optimistic contrarians are the rarest breed.
+
+No shortcuts there.
 
 > To think clearly, understand the basics. If you’re memorizing advanced concepts without being able to re-derive them as needed, you’re lost.
 
 
 ### Mental Models
-Have explanatory and predictive power in many aspects of life. We should know their core:
+
+Mental models have explanatory and predictive power in many aspects of life. We should know the core of:
 - Evolution
 - Thermodynamics
 - Information Theory
@@ -152,10 +159,10 @@ Have explanatory and predictive power in many aspects of life. We should know th
 - Microeconomics
 - Game Theory
 - Principal-Agent Problem: Tasks should be done by people who act as principals. Owners of the problem who themselves want it solved right.
-- Compound Interest (capital, user base, knowledge)
+- Compound Interest
 - Probability & Statistics
 - Black Swans
-- Calculus (discrete vs. continuous)
+- Calculus 
 - Falsifiability: If it can't be shown as false, it's not science.
 
 ### Run Uphill
@@ -171,6 +178,8 @@ Compound interest will amplify the long-term benefits. The brain overvalues shor
 He skips books that don't grab his attention in the first chapter. Most non-fiction books have one point to make, make it, and give example after example of why this applies to everything in the world. Once you get the gist, you can also put the book down.
 
 > No book in the library should scare you. Whether it’s a math, physics, electrical engineering, sociology, or economics book. You should be able to take any book down off the shelf and read it. A number of them are going to be too difficult for you. That’s okay—read them anyway. Then go back and reread them and reread them.
+
+The strongest problem solvers I encountered had exactly that attitude: whatever problem comes their way, they'll get into it and solve it.
 
 > Because most people are intimidated by math and can’t independently critique it, they overvalue opinions backed with math/pseudoscience.
 
@@ -217,9 +226,15 @@ Identify bad habits and avoid them. Overall, *Atomic Habits* is way more helpful
 > 
 > Save yourself.
 
+In the same boat I see online course certifications, CAS and teaching certificates. They can and do build expertise, but are not a prerequisite to it. Focus should be on the learning and not on the paper you get. 
+
 > The greatest superpower is the ability to change yourself.
 
+"That's just the way I am" is a sad saying to me. 
+
 > Impatience with actions, patience with results.
+
+Some changes are very hard and will take years. We can only trust the process and keep at it.
 
 > The hardest thing is not doing what you want—it’s knowing what you want.
 
@@ -240,4 +255,10 @@ Thought-provoking. Mostly liked the more business-oriented chapters, where they 
 
 It motivated me to get more into the fundamental books of philosophy, economics and evolution.
 
-The ending chapters on how to be happy were the least convincing to me. Especially the parts about sports and how to eat for those came in too confident for the assumed achievements in that regard. But it might be more fair if one does not do sports in order to push the body and mostly for health maintenance. Clearly carbs have their place in endurance sports.
+The ending chapters on how to be happy were the least convincing to me. 
+
+Especially the parts about sports threw me off. "Sugar makes you hungry" and suggesting a keto diet. Nothing against keto per se, but it just seemed odd to be so opinionated here given how individual and complex the topic is. Prioritizing the morning workout above all (family, work, own happiness) is a blunt way to force consistency. But for me, this is not on the same level as other wisdom within the book. I know dozens of people who consistently fit that more elegantly into their days.
+
+Ultimately, I assume he is known for his business acumen and sharp thinking. I deeply respect him sharing his path to happiness. He's also laying out his thought process clearly here. I find it less solid. Unsurprisingly, as this is not what has made him a global success.
+
+
