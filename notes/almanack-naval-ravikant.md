@@ -1,0 +1,235 @@
+Found this book as one of the best-rated overall goodreads business books and bought the Audiobook. It started off with it also being available for free, so i got the pdf as well.
+
+## Initial Skim
+
+### Purpose: What is this book about? What problem is the author trying to solve?
+Spread nuggets of wisdom on how to have a "successful" and happy life. Naval is both. The book is with a heavy focus on the Silicon Valley Tech lifestyle.
+
+### Structure: How is the book structured to make its argument? (Table of Contents analysis)
+I: Wealth: Building it and building judgement. Leveraged judgement builds wealth.
+II: Happiness: 
+
+### Initial Impression: Why did I choose this book? What do I expect to learn?
+
+## Core Ideas & Notes
+
+### Wealth, Money, Status
+Seek Wealth. Wealth is having assets that earn while you sleep. Money is how we transfer time and wealth. Status is your place in the social hierarchy.
+
+Status is a zero-sum game. In order for one to win, one has to lose. Avoid that. Wealth is a positive sum game.
+
+### Specific Knowledge
+Specific knowledge is knowledge you cannot be trained for. If society can train you, it can train someone else and replace you.
+↓
+Specific knowledge is found by pursuing your genuine curiosity and passion rather than whatever is hot right now.
+↓
+Building specific knowledge will feel like play to you but will look like work to others
+
+Become the best in the world at what you do. Keep redefining what you do until this is true. Background for this:
+
+> Technology democratizes consumption but consolidates production. The best person in the world at anything gets to do it for everyone.
+
+#### Skills
+> Learn to sell. Learn to build. If you can do both, you will be unstoppable.
+
+⚠️ I can build, I need to work on my selling and stop avoiding the topic.
+
+> Society, business, & money are downstream of technology, which is itself downstream of science. Science applied is the engine of humanity. 
+   Corollary: Applied Scientists are the most powerful people in the world. This will be more obvious in the coming years.
+
+### Leverage
+Fortunes require leverage. Business leverage comes from 
+- people (oldest form of reaching fortunes, highest effort). Labor leverage will impress parents, but don't waste your life chasing after it.
+- capital (2000s)
+- products with no marginal cost of replication (code and media) - new way to get rich
+
+Leverage is a force-multiplier for my judgement.
+
+## Compound interest
+Capital is just the beginning. 
+- trust in business relationships
+- personal reputation:
+	- what do i consider mine? building, finishing things. daring. questioning. first-principle thinking. silly. positive. fundamental, little fluff. I just have to live up to that and the reputation will follow?
+	- Intentions don't matter. Actions do. That's why being ethical is hard.
+
+### Wasted Efforts
+99% of our efforts are wasted besides having learnt to learn. We should think hard of where we dive in deep. It is hard to identify the 1% where we can go in deep for the rest of life.
+- For me, that is data/physics/software-related algorithmic problems and products?
+
+### Accountability
+Embrace accountability and take business risks under your own name. Society will reward you with responsibility, equity, and leverage.
+
+> Forty hour work weeks are a relic of the Industrial Age.
+> Knowledge workers function like athletes—train and sprint, then rest and reassess.
+
+This is hard to do under an employment agreement.
+
+### Value yourself
+Value your time at an hourly rate and ruthlessly spend to save time at that rate. You'll never be valued higher than you think you're worth.
+Here he goes into extremes: anything you can outsource cheaper than your hourly rate - you do. No returns of broken devices. Getting a private chef etc. To me it's missing the evaluation of "how much fun is it to you". The Samurai mantra, where one keeps doing the basic chores resonates with me. It's grounding. 
+
+### Positive Sum Games
+People play two games:
+- money game: get rich
+- status game: get recognition
+Not necessarily both. But the stance of "making money is evil" often plays into the status game, where people are trying to be high status in the eyes of other people. 
+Though status games are a zero-sum game. For one to gain, someone else has to lose. I don't agree to this fully. Multiple people can live according to high morals and be evaluated by those morals and not relative to each other. Yet, I agree that many status games go into a different direction (sports, politics). They will always exist, but are a necessary evil.
+
+At the end, we should aspire to play positive-sum games, which the capitalist money game fundamentally is.
+
+### Luck
+1. blind luck: something completely out of control happens
+2. luck through persistence: creating opportunities. stir up a lot
+3. spotting luck well: realize when a lucky break in the field happens. become the best at something (and be known for it). So you get sought if someone has blind luck and needs help to fulfill it.
+
+### Reputation
+Being a trusted, reliable, high-integrity person is an investment that pays dividends in the long term. The character and reputation can be built. Leading to opportunities that get perceived as luck, but are the result of it.
+
+### Networking
+> I think business networking is a complete waste of time. \[...\] Be a maker who makes something interesting people want. Show your craft, practice your craft, and the right
+> people will eventually find you.
+
+We should seek honest people. The more they talk about how honest they are, the less they probably are. In general, if someone spends too much time talking about their won values or they're talking themselves up, they're covering for something.
+
+> Sharks eat well but live a life surrounded by sharks.
+
+
+### Be Patient
+> Apply specific knowledge with leverage and eventually, you will get what you deserve.
+
+We most fondly remember the hard things we did. Real résumé is a catalog of all your suffering.
+
+### Review
+thought provoking. mostly liked the more business-oriented chapters, where they neatly broke down the concepts of leverage. how in the modern market is more dominated by the very best product only and one needs to work towards that. Judgement. 
+
+It motivated me to get more into the fundamental books of philosophy, economics and evolution. 
+
+The ending chapters on how to be happy were the least convincing to me. Especially the parts about sports and how to eat for those came in too confident for the assumed achievements in that regard. But it might be more fair if one does not do sports in order to push the body and mostly for health maintenance. Clearly carbs have their place in endurance sports.
+
+
+## Judgement
+
+Requires experience, but can be built faster by learning foundational skills.
+
+> I would love to be paid purely for my judgment, not for any work. I want a robot, capital, or computer to do the work, but I want to be paid for my judgment.  
+> I think every human should aspire to being knowledgeable about certain things and being paid for our unique knowledge. We have as much leverage as is possible in our business, whether it’s through robots or computers or what have you.
+
+To make the maximum amount of money in a predictable way: stay on the bleeding edge of trends and technology. Become really good at something.
+
+> You don’t get rich by spending your time to save money.
+> 
+> You get rich by saving your time to make money.
+
+Combined with leverage, correct decisions (made through good judgement) can win everything. You need hard work to develop both judgement and leverage.
+
+### Think Clearly
+
+> “Clear thinker” is a better compliment than “smart.” Real knowledge is intrinsic, and it’s built from the ground up.
+
+> If someone is using a lot of fancy words and a lot of big concepts, they probably don’t know what they’re talking about.
+
+Not having a strong sense of self helps dealing with reality and ensuring we keep on thinking clearly. Not identifying with solely being an elite athlete, a founder, belonging to a political party, being well-liked, agreeable helps in the long terms. We are not dependent.
+Seeing the truth is hard. It's revelation is often associated with suffering as the old wishful reality does not hold up anymore. The more we want something to be a certain way, the less likely we are to see the truth. 
+
+> Very smart people tend to be weird since they insist on thinking everything through for themselves.
+
+I see myself in the "insist on thinking everything through", so naturally this is flattering. As a counterpoint, progress can feel slow with that. I think it's important to evaluate the scope of a decision or whether the involvement is even appreciated. If either aspect low, relying on other's asessments is more beneficial.
+
+> A contrarian isn’t one who always objects—that’s a conformist of a different sort. A contrarian reasons independently from the ground up and resists pressure to conform.
+
+> Cynicism is easy. Mimicry is easy. 
+> Optimistic contrarians are the rarest breed.
+
+> To think clearly, understand the basics. If you’re memorizing advanced concepts without being able to re-derive them as needed, you’re lost.
+
+
+### Mental Models
+Have explanatory and predictive power in many aspects of life. We should know their core:
+- Evolution
+- Thermodynamics
+- Information Theory
+- Complexity Theory: We are fundamentally ignorant and very bad at predicting the future.
+- Microeconomics
+- Game Theory
+- Principal-Agent Problem: Tasks should be done by people who act as principals. Owners of the problem, they themselves want solved right.
+- Compound Interest (capital, user-base, knowledge)
+- Probability & Statistics
+- Black Swans
+- Calculus (discrete vs continuous)
+- Falsifiability. If it can't be shown as false, it's not science. 
+
+### Run Uphill
+
+> Simple heuristic: If you’re evenly split on a difficult decision, take the path more painful in the short term.
+
+Compound interest will amplify the long-term benefits. Brain overvalues the short-term happiness.
+
+### Reading
+
+> Reading a book isn’t a race—the better the book, the more slowly it should be absorbed.
+
+He skips books that don't grab his attention in the first chapter. Most non-fiction books have one point to make, make it and give example after example on why this applies to everything in the world. Once you get the gist, you can also put the book down.
+
+> No book in the library should scare you. Whether it’s a math, physics, electrical engineering, sociology, or economics book. You should be able to take any book down off the shelf and read it. A number of them are going to be too difficult for you. That’s okay—read them anyway. Then go back and reread them and reread them.
+
+> Because most people are intimidated by math and can’t independently critique it, they overvalue opinions backed with math/pseudoscience.
+
+This is very much in line with the hypothesis of [Calling Bullshit: The Art of Skepticism in a Data-Driven World](https://www.goodreads.com/book/show/48889983-calling-bullshit). We need a high-quality foundation of the basics: maths, hard sciences, microeconomics. As soon as we leave those, there is trouble as we don't know what's true and what's false.
+
+> [!note]
+>  I need to read up on macroeconomics. Recommended are the original philosohers of economy: Adam Smith, von Mises, Hayek.
+
+
+## Part II: Happiness
+This is where the book has inspired me less. I will only note the tidbits that I find worthwhile. In short, he believes happiness can be learnt. I am aligned with that and a lot of his elements. Just not holistically.
+His path to happiness followed after his path to wealth. It's less interesting to hear how a millionaire learnt to be happy. He (by now) and I both seem to disagree on the order (wealth first). I find value-based approaches that merge ambition with a joy from the get-go more inspiring. As an example he does not hang around unhappy people. Well, sure you get happy by that. But to me we should aspire to be more and lift others up, too.
+
+### Being Present
+Don't compare to the past. Don't constantly plan and think about the future, which can take the joy of the present away.
+
+Every desire is a chosen unhappiness. We should be thoughtul with them as they also push us to do things. Having few of them at a time seems to strike a good balance.
+Believing that something out there will make happy and fulfilled forever is a delusion. 
+
+> Happiness is being satisfied with what you have.
+> Success comes from dissatisfaction. Choose.
+
+> The enemy of peace of mind is expectations drilled into you by society and other people.
+
+He gives meditation a lot of credit for being present. 
+### Habits
+Find out things that make you happy. Then make them a habit. Experiment. Remember to be open. For the be open part I appreciated the following section:
+
+> For example, I was reading The Power of Now by Eckhart Tolle \[...\] He wrote about this body-energy exercise. You lie down and you feel the energy moving around your body. At that point, the old me would have put the book down and said, “Well, that’s BS.” But the new me said, “Well, if I believe it, maybe it’ll work.” I went into it with a positive mindset. I laid down and tried the meditation. You know what? It felt really good.
+
+Identify bad habits and avoid them. Overall, Atomic Habits is way more helpful here.
+
+### Saving Yourself
+
+> Doctors won’t make you healthy.
+> Nutritionists won’t make you slim.
+> Teachers won’t make you smart.
+> Gurus won’t make you calm.
+> Mentors won’t make you rich.
+> Trainers won’t make you fit.
+> 
+> Ultimately, you have to take responsibility.
+> 
+> Save yourself.
+
+> The greatest superpower is the ability to change yourself.
+
+> Impatience with actions, patience with results.
+
+> The hardest thing is not doing what you want—it’s knowing what you want.
+
+
+### Definition of Wisdom
+Understanding the long-term consequences of your actions. If it could be imparted through words alone, we'd all be done. It needs to be learnt.
+
+## Recommended Readings 
+Picking the books I have not read and find interesting:
+- The Beginning of Infi nity: Explanations That Transform the World by David Deutsch. He referred to Deutsch a lot. 
+- The Rational Optimist: How Prosperity Evolves by Matt Ridley. 
+- Nassim Taleb
+- The Lessons of History by Will and Ariel Durant
+- Siddhartha by Herman Hesse, good introduction into philosophy.
