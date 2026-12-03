@@ -1,17 +1,20 @@
-Found this book as one of the best-rated overall Goodreads business books and bought the audiobook. It started off mentioning that it's also available for free, so I got the PDF as well.
+---
+description: "Reading notes on The Almanack of Naval Ravikant. Leverage, judgement, specific knowledge, and a more skeptical look at his take on happiness."
+btime: 2026-12-03
+layout: note.njk
+mtime: null
+permalink: notes/{{ page.fileSlug }}/index.html
+status: draft
+tags:
+  - book notes
+title: "The Almanack of Naval Ravikant"
+---
 
-## Initial Skim
+I found *The Almanack of Naval Ravikant* as one of the best-rated overall Goodreads business books and found it worthwhile to process it in written form. 
 
-### Purpose: What is this book about? What problem is the author trying to solve?
-Spread nuggets of wisdom on how to have a "successful" and happy life. Naval is both. The book has a heavy focus on the Silicon Valley tech lifestyle.
+The book spreads nuggets of wisdom on how to have a "successful" and happy life, with a heavy focus on the Silicon Valley tech lifestyle. It is split into two parts: first **Wealth** building it and second **Happiness**.
 
-### Structure: How is the book structured to make its argument? (Table of Contents analysis)
-I: Wealth: Building it and building judgement. Leveraged judgement builds wealth.
-II: Happiness: 
-
-### Initial Impression: Why did I choose this book? What do I expect to learn?
-
-## Core Ideas & Notes
+## Part I: Wealth
 
 ### Wealth, Money, Status
 Seek wealth. Wealth is having assets that earn while you sleep. Money is how we transfer time and wealth. Status is your place in the social hierarchy.
@@ -41,7 +44,7 @@ Become the best in the world at what you do. Keep redefining what you do until t
 Fortunes require leverage. Business leverage comes from:
 
 - people (oldest form of reaching fortunes, highest effort). Labor leverage will impress parents, but don't waste your life chasing after it.
-- capital (2000s)
+- capital (20th century)
 - products with no marginal cost of replication (code and media) - new way to get rich
 
 Leverage is a force multiplier for my judgement.
@@ -68,7 +71,7 @@ This is hard to do under an employment agreement.
 
 ### Value Yourself
 Value your time at an hourly rate and ruthlessly spend to save time at that rate. You'll never be valued higher than you think you're worth.
-Here he goes into extremes: anything you can outsource cheaper than your hourly rate - you do. No returns of broken devices. Getting a private chef, etc. To me it's missing the evaluation of "how much fun is it to you". The samurai mantra, where one keeps doing the basic chores, resonates with me. It's grounding.
+Here he goes into extremes: anything you can outsource cheaper than your hourly rate - you do. No returns of broken devices. Getting a private chef, etc. To me it's missing the evaluation of "how much fun is it to you". The Zen mantra ("chop wood, carry water"), where one keeps doing the basic chores, resonates with me. It's grounding.
 
 ### Positive-Sum Games
 People play two games:
@@ -84,7 +87,8 @@ In the end, we should aspire to play positive-sum games, which the capitalist mo
 ### Luck
 1. Blind luck: something completely out of control happens.
 2. Luck through persistence: creating opportunities; stir up a lot.
-3. Spotting luck well: realize when a lucky break in the field happens. Become the best at something (and be known for it), so you get sought out if someone has blind luck and needs help to fulfill it.
+3. Spotting luck well: become skilled enough in a field to realize when a lucky break happens.
+4. Luck finds you: become the best at something (and be known for it), so you get sought out when someone else has blind luck and needs help to fulfill it.
 
 ### Reputation
 Being a trusted, reliable, high-integrity person is an investment that pays dividends in the long term. Character and reputation can be built, leading to opportunities that get perceived as luck, but are the result of that.
@@ -102,14 +106,6 @@ We should seek honest people. The more they talk about how honest they are, the 
 > Apply specific knowledge with leverage and eventually, you will get what you deserve.
 
 We most fondly remember the hard things we did. A real résumé is a catalog of all your suffering.
-
-### Review
-Thought-provoking. Mostly liked the more business-oriented chapters, where they neatly broke down the concepts of leverage, how the modern market is more dominated by the very best product only and one needs to work towards that. Judgement.
-
-It motivated me to get more into the fundamental books of philosophy, economics and evolution. 
-
-The ending chapters on how to be happy were the least convincing to me. Especially the parts about sports and how to eat for those came in too confident for the assumed achievements in that regard. But it might be more fair if one does not do sports in order to push the body and mostly for health maintenance. Clearly carbs have their place in endurance sports.
-
 
 ## Judgement
 
@@ -152,7 +148,7 @@ Have explanatory and predictive power in many aspects of life. We should know th
 - Evolution
 - Thermodynamics
 - Information Theory
-- Complexity Theory: We are fundamentally ignorant and very bad at predicting the future.
+- Complexity Theory. We are fundamentally ignorant and very bad at predicting the future.
 - Microeconomics
 - Game Theory
 - Principal-Agent Problem: Tasks should be done by people who act as principals. Owners of the problem who themselves want it solved right.
@@ -181,7 +177,7 @@ He skips books that don't grab his attention in the first chapter. Most non-fict
 This is very much in line with the hypothesis of [Calling Bullshit: The Art of Skepticism in a Data-Driven World](https://www.goodreads.com/book/show/48889983-calling-bullshit). We need a high-quality foundation of the basics: maths, hard sciences, microeconomics. As soon as we leave those, there is trouble as we don't know what's true and what's false.
 
 > [!note]
-> I need to read up on macroeconomics. Recommended are the original philosophers of economics: Adam Smith, von Mises, Hayek.
+> I need to read up on microeconomics. Recommended are the original philosophers of economics: Adam Smith, von Mises, Hayek.
 
 
 ## Part II: Happiness
@@ -238,3 +234,10 @@ Picking the books I have not read and find interesting:
 - Nassim Taleb
 - *The Lessons of History* by Will and Ariel Durant
 - *Siddhartha* by Hermann Hesse, good introduction to philosophy.
+
+## Final Thoughts
+Thought-provoking. Mostly liked the more business-oriented chapters, where they neatly broke down the concepts of leverage, how the modern market is more dominated by the very best product only and one needs to work towards that. Judgement.
+
+It motivated me to get more into the fundamental books of philosophy, economics and evolution.
+
+The ending chapters on how to be happy were the least convincing to me. Especially the parts about sports and how to eat for those came in too confident for the assumed achievements in that regard. But it might be more fair if one does not do sports in order to push the body and mostly for health maintenance. Clearly carbs have their place in endurance sports.
