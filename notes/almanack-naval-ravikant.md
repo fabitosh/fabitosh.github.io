@@ -10,7 +10,7 @@ tags:
 title: "The Almanack of Naval Ravikant"
 ---
 
-I found *The Almanack of Naval Ravikant* as one of the best-rated overall Goodreads business books and found it worthwhile to process it in written form. 
+I found *The Almanack of Naval Ravikant* as one of the best-rated overall Goodreads business books and quickly found it worthwhile to process it in written form. 
 
 The book spreads nuggets of wisdom on how to have a "successful" and happy life, with a heavy focus on the Silicon Valley tech lifestyle. It is split into two parts: first building **Wealth** through leveraged judgement, and second **Happiness**.
 
@@ -52,10 +52,10 @@ Leverage is a force multiplier for my judgement.
 ### Compound Interest
 Capital is just the beginning.
 
-- Trust in business relationships compounds. The subsequent contracts will be easier.
+- Trust in business relationships compounds. The subsequent contracts will be easier to set up. Roadblocks can be resolved together on a trust basis.
 - Personal reputation is built slowly.
 	- What do I consider mine? Building and finishing things. Daring. Questioning. First-principles thinking. Silly. Positive. Fundamental, little fluff. I just have to live up to that and the reputation will follow?
-	- Intentions don't matter. Actions do. That's why being ethical is hard.
+	- Intentions don't matter. Actions do. That's why being ethical is hard. It's easy to be moral from outside the ring. 
 
 ### Wasted Efforts
 99% of our efforts are wasted besides having learnt to learn. We should think hard about where we dive in deep. It is hard to identify the 1% where we can go in deep for the rest of our lives.
@@ -70,8 +70,8 @@ Embrace accountability and take business risks under your own name. Society will
 This is hard to do under an employment agreement.
 
 ### Value Yourself
-Value your time at an hourly rate and ruthlessly spend to save time at that rate. You'll never be valued higher than you think you're worth.
-Here he goes into extremes: anything you can outsource cheaper than your hourly rate - you do. No returns of broken devices. Getting a private chef, etc. To me it's missing the evaluation of "how much fun is it to you". The Zen mantra ("chop wood, carry water"), where one keeps doing the basic chores, resonates with me. It's grounding.
+Value your time at a self-determined hourly rate and ruthlessly spend to save time at that rate. You'll never be valued higher than you think you're worth.
+Here he goes into extremes: anything you can outsource cheaper than your (high) hourly rate - you do. No returns of broken devices. Getting a private chef, etc. To me it's missing the evaluation of "how much fun is it to you". The Zen mantra ("chop wood, carry water"), where one keeps doing the basic chores, resonates more with me. It's grounding.
 
 ### Positive-Sum Games
 People play two games:
@@ -251,7 +251,7 @@ Picking the books I have not read and find interesting:
 - *Siddhartha* by Hermann Hesse, good introduction to philosophy.
 
 ## Final Thoughts
-Thought-provoking. Mostly liked the more business-oriented chapters, where they neatly broke down the concepts of leverage, how the modern market is more dominated by the very best product only and one needs to work towards that. Judgement.
+Overall a thought-provoking book which laid out concepts in a coherent manner. I mostly liked the more business-oriented chapters.  The concepts of leverage, how the modern market is more dominated by the very best product only and the breakdown of judgement I will take with me.
 
 It motivated me to get more into the fundamental books of philosophy, economics and evolution.
 
