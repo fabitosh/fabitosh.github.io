@@ -1561,7 +1561,7 @@ button.tag:hover {
 }
 
 /* --------------------------------------------------------------------------
-   9. Photography Page (fluid editorial masonry for mixed portrait/landscape)
+   9. Photography Page (ordered single-column presentation, native 800px width)
    -------------------------------------------------------------------------- */
 
 .gallery-header {
@@ -1570,44 +1570,32 @@ button.tag:hover {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 1.15rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .gallery {
-  columns: 1;
-  column-gap: 1.5rem;
-}
-
-@media (min-width: 720px) {
-  .gallery {
-    columns: 2;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 3.25rem);
 }
 
 .gallery figure {
-  margin: 0 0 1.5rem;
-  break-inside: avoid;
-  page-break-inside: avoid;
+  margin: 0;
+  width: 100%;
+  max-width: 800px;
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  align-items: stretch;
+  justify-content: center;
 }
 
 .gallery img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 82svh;
   height: auto;
   display: block;
   border: 1px solid var(--rule);
   border-radius: var(--radius-sharp);
   background-color: var(--surface-subtle);
-}
-
-.gallery figcaption {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-  max-inline-size: none;
 }

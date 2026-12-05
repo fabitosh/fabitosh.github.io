@@ -107,11 +107,6 @@ export default async function (eleventyConfig) {
         return String(value).trim().toLowerCase().replace(/\s+/g, "-");
     });
 
-    // Zero-pad numbers for photography contact-sheet indices (e.g. 1 -> "01")
-    eleventyConfig.addFilter("pad2", function (value) {
-        return String(value).padStart(2, "0");
-    });
-
     // Encapsulated project action links wrapper so Markdown stays free of layout HTML
     eleventyConfig.addPairedShortcode("links", function (content) {
         return `<div class="project-links">\n\n${content.trim()}\n\n</div>`;

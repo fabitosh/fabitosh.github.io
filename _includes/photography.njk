@@ -17,8 +17,7 @@ wideLayout: true
   <div class="gallery">
     {% for image in collections.photographyJpgs %}
     <figure>
-      <img src="/{{ image }}" alt="Photograph {{ loop.index | pad2 }} by Fabio Meier" {% if loop.index > 2 %}loading="lazy"{% endif %}>
-      <figcaption>{{ loop.index | pad2 }}</figcaption>
+      <img src="/{{ image }}" alt="Photograph {{ loop.index }} by Fabio Meier" {% if loop.index > 2 %}loading="lazy"{% endif %}>
     </figure>
     {% endfor %}
   </div>
