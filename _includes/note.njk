@@ -1,18 +1,47 @@
 ---
 layout: layout.njk
 ogType: article
+wideLayout: true
 ---
 
 <article>
-  <h1>{{ title }}</h1>
-  <p>
-    {%- if btime %}<time datetime="{{ btime | isoDate }}">{{ btime | isoDate }}</time> | {% endif -%}
-    {%- if mtime %}last updated <time datetime="{{ mtime | isoDate }}">{{ mtime | isoDate }}</time> | {% endif -%}
-    Status: {{ status }}
-  </p>
-  <hr/>
-  <div>{{ content | safe }}</div>
+  <header class="article-header">
+    <a class="article-back" href="/">&larr; Notes</a>
+    <h1 class="article-title">{{ title }}</h1>
+    <div class="article-meta">
+      {%- if btime %}
+      <span class="meta-item">
+        <span class="meta-label">Published</span>
+        <time datetime="{{ btime | isoDate }}">{{ btime | isoDate }}</time>
+      </span>
+      {%- endif %}
+      {%- if mtime %}
+      <span class="meta-item">
+        <span class="meta-label">Updated</span>
+        <time datetime="{{ mtime | isoDate }}">{{ mtime | isoDate }}</time>
+      </span>
+      {%- endif %}
+      {%- if status %}
+      {%- set slug = status | statusSlug %}
+      <span class="meta-item">
+        <span class="status-label status-label--{{ slug }}">{{ status | lower }}</span>
+      </span>
+      {%- endif %}
+    </div>
+    {%- if tags and tags.length %}
+    <div class="article-tags">
+      {%- for tag in tags %}
+      <a class="tag" href="/?tag={{ tag | urlencode }}">{{ tag }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
 </article>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
