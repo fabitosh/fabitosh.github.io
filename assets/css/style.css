@@ -1,294 +1,1613 @@
-:root {
-    --header-background-color: var(--pico-background-color);
-    --header-font-color: var(--pico-color);
+/* ==========================================================================
+   fabio.earth — Rotring Monochrome & Architect's Drawing Board Skin
+   Layered on top of Open Props (open-props.min.css + normalize.min.css).
+
+   Architecture:
+   1. Theme Tokens (pure achromatic light/dark + Technical Cobalt accent)
+   2. Architect's Drawing Board (outer graph grid, full-bleed T-square lines,
+      overshot corner ticks, margin rulers — strictly outside the sheet)
+   3. Running Header, Playful Brand Dot & Footer
+   4. Encapsulated Prose Canvas (IBM Plex Sans + JetBrains Mono, untouched rhythm)
+   5. Page Layouts (Swiss Tabular Notes Index, Projects, Photography, Contact)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Tokens (Pure Achromatic Neutrals + Swiss Signal Red)
+   -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Typography */
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Pure achromatic architectural surfaces (zero beige/cream tint) */
+  --board: #EAEAEA;
+  --grid-minor: #DFDFDF;
+  --grid-major: #CECECE;
+  --guide: #BFBFBF;
+  --sheet: #FFFFFF;
+  --surface-subtle: #F5F5F5;
+  --surface-hover: #ECECEC;
+
+  /* Hairline rules & drafting marks */
+  --rule: #DCDCDC;
+  --rule-strong: #9A9A9A;
+  --mark: #707070;
+
+  /* Ink hierarchy */
+  --ink: #111111;
+  --ink-secondary: #484848;
+  --ink-muted: #707070;
+
+  /* Signature Swiss Signal Red */
+  --accent: #C62F20;
+  --accent-hover: #A42316;
+  --accent-soft: rgba(198, 47, 32, 0.07);
+  --accent-border: rgba(198, 47, 32, 0.32);
+
+  /* Semantic callout accents */
+  --callout-note: #484848;
+  --callout-tip: #0E6B44;
+  --callout-important: var(--accent);
+  --callout-warning: #9C5700;
+  --callout-caution: var(--accent);
+
+  /* Open Props normalize bridges */
+  --surface-1: var(--sheet);
+  --surface-2: var(--surface-subtle);
+  --surface-3: var(--surface-hover);
+  --surface-4: var(--rule-strong);
+  --text-1: var(--ink);
+  --text-2: var(--ink-secondary);
+  --brand: var(--accent);
+  --link: var(--ink);
+  --link-visited: var(--ink);
+
+  /* Layout metrics */
+  --sheet-max: 960px;
+  --prose-max: 66ch;
+  --sheet-pad-x: clamp(1.25rem, 4.5vw, 3.25rem);
+  --sheet-pad-y: clamp(2rem, 5vw, 3.5rem);
+  --radius-sharp: 2px;
 }
 
-.navbar-logo-dot-color {
-    color: var(--pico-primary);
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Pure achromatic graphite/obsidian surfaces (zero blue-slate tint) */
+  --board: #090909;
+  --grid-minor: #141414;
+  --grid-major: #1F1F1F;
+  --guide: #2C2C2C;
+  --sheet: #121212;
+  --surface-subtle: #1A1A1A;
+  --surface-hover: #232323;
+
+  /* Hairline rules & drafting marks */
+  --rule: #282828;
+  --rule-strong: #4C4C4C;
+  --mark: #6B6B6B;
+
+  /* Ink hierarchy */
+  --ink: #F0F0F0;
+  --ink-secondary: #B2B2B2;
+  --ink-muted: #7F7F7F;
+
+  /* Signature Swiss Signal Red (lifted for dark legibility) */
+  --accent: #E24A3B;
+  --accent-hover: #F26355;
+  --accent-soft: rgba(226, 74, 59, 0.13);
+  --accent-border: rgba(226, 74, 59, 0.38);
+
+  /* Semantic callout accents */
+  --callout-note: #B2B2B2;
+  --callout-tip: #38B87E;
+  --callout-important: var(--accent);
+  --callout-warning: #E09F3E;
+  --callout-caution: var(--accent);
+
+  /* Open Props normalize bridges */
+  --surface-1: var(--sheet);
+  --surface-2: var(--surface-subtle);
+  --surface-3: var(--surface-hover);
+  --surface-4: var(--rule-strong);
+  --text-1: var(--ink);
+  --text-2: var(--ink-secondary);
+  --brand: var(--accent);
+  --link: var(--ink);
+  --link-visited: var(--ink);
 }
 
-.logo-text {
-    color: var(--header-font-color);
-    font-weight: bolder;
-    font-size: 1.4rem;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --board: #090909;
+    --grid-minor: #141414;
+    --grid-major: #1F1F1F;
+    --guide: #2C2C2C;
+    --sheet: #121212;
+    --surface-subtle: #1A1A1A;
+    --surface-hover: #232323;
+    --rule: #282828;
+    --rule-strong: #4C4C4C;
+    --mark: #6B6B6B;
+    --ink: #F0F0F0;
+    --ink-secondary: #B2B2B2;
+    --ink-muted: #7F7F7F;
+    --accent: #E24A3B;
+    --accent-hover: #F26355;
+    --accent-soft: rgba(226, 74, 59, 0.13);
+    --accent-border: rgba(226, 74, 59, 0.38);
+    --callout-note: #B2B2B2;
+    --callout-tip: #38B87E;
+    --callout-important: var(--accent);
+    --callout-warning: #E09F3E;
+    --callout-caution: var(--accent);
+    --surface-1: var(--sheet);
+    --surface-2: var(--surface-subtle);
+    --surface-3: var(--surface-hover);
+    --surface-4: var(--rule-strong);
+    --text-1: var(--ink);
+    --text-2: var(--ink-secondary);
+    --brand: var(--accent);
+    --link: var(--ink);
+    --link-visited: var(--ink);
+  }
 }
 
-/* Tags of the notes */
-.tag {
-    display: inline-block;
-    padding: 0.125rem 0.5rem;
-    background-color: var(--pico-secondary-background);
-    color: var(--pico-secondary-inverse);
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: normal;
+/* Base document & outer architect's drawing board */
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  background-color: var(--board);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-/* RSS icon next to the notes heading */
-.rss-link {
-    color: var(--pico-muted-color);
-    text-decoration: none;
+body {
+  min-height: 100svh;
+  background-color: var(--board);
+  color: var(--ink);
+  overflow-x: clip;
+  /* Dual-scale architectural engineering graph grid on the outer board */
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: top center;
+  background-repeat: repeat;
 }
 
-.rss-link:hover,
-.rss-link:focus-visible {
-    color: var(--pico-primary);
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
 }
 
-.rss-link svg {
-    width: 0.5em;
-    height: 0.5em;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Gallery styling */
-.gallery {
-    display: grid;
-    gap: 1rem;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.gallery img {
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--sheet);
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Architect's Drawing Board Shell
+      Full-bleed intersecting T-square construction lines, outer margin rulers,
+      and overshot corner ticks — completely encapsulated outside the sheet.
+   -------------------------------------------------------------------------- */
+
+.board-stage {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.board-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--sheet-max);
+  margin-inline: auto;
+}
+
+.board-margin-top,
+.guide-v,
+.guide-h,
+.corner-tick,
+.board-ruler-v {
+  display: none;
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  background-color: var(--sheet);
+  border-inline: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 1040px) {
+  .board-stage {
+    padding-inline: 3.5rem;
+  }
+
+  /* Quiet top drafting margin with hairline ruler ticks only (no text) */
+  .board-margin-top {
+    display: flex;
+    align-items: flex-end;
     width: 100%;
-    height: auto;
+    height: 2.25rem;
+    padding-bottom: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* Fine horizontal millimeter ruler strip sitting along the top sheet edge */
+  .board-ruler-h {
+    flex: 1 1 auto;
+    height: 8px;
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        var(--mark) 0,
+        var(--mark) 1px,
+        transparent 1px,
+        transparent 50px
+      ),
+      repeating-linear-gradient(
+        to right,
+        var(--guide) 0,
+        var(--guide) 1px,
+        transparent 1px,
+        transparent 10px
+      );
+    background-size: 100% 8px, 100% 4px;
+    background-position: left bottom, left bottom;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+  }
+
+  .sheet {
+    border: 1px solid var(--rule-strong);
+  }
+
+  /* Unbroken vertical T-square construction rails running top to bottom of page */
+  .guide-v {
     display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--guide);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .guide-v--left  { left: 0; }
+  .guide-v--right { right: 0; }
+
+  /* Vertical drafting ruler ticks hugging outside left construction rail */
+  .board-ruler-v {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -13px;
+    width: 12px;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        var(--mark) 0,
+        var(--mark) 1px,
+        transparent 1px,
+        transparent 100px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        var(--guide) 0,
+        var(--guide) 1px,
+        transparent 1px,
+        transparent 20px
+      );
+    background-size: 11px 100%, 5px 100%;
+    background-position: right top, right top;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+  }
+
+  /* Full-bleed horizontal T-square construction lines (shoot edge-to-edge) */
+  .guide-h {
+    display: block;
+    position: absolute;
+    left: -100vw;
+    right: -100vw;
+    height: 1px;
+    background-color: var(--guide);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .guide-h--top    { top: -1px; }
+  .guide-h--bottom { bottom: -1px; }
+
+  /* Confident overshot architectural corner ink lines extending into margin */
+  .corner-tick {
+    display: block;
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .corner-tick::before,
+  .corner-tick::after {
+    content: "";
+    position: absolute;
+    background-color: var(--mark);
+  }
+
+  .corner-tick::before {
+    height: 1px;
+    width: 44px;
+  }
+
+  .corner-tick::after {
+    width: 1px;
+    height: 44px;
+  }
+
+  .corner-tick--tl { top: -1px; left: -1px; }
+  .corner-tick--tl::before { top: 0; left: -34px; }
+  .corner-tick--tl::after  { top: -34px; left: 0; }
+
+  .corner-tick--tr { top: -1px; right: -1px; }
+  .corner-tick--tr::before { top: 0; right: -34px; }
+  .corner-tick--tr::after  { top: -34px; right: 0; }
+
+  .corner-tick--bl { bottom: -1px; left: -1px; }
+  .corner-tick--bl::before { bottom: 0; left: -34px; }
+  .corner-tick--bl::after  { bottom: -34px; left: 0; }
+
+  .corner-tick--br { bottom: -1px; right: -1px; }
+  .corner-tick--br::before { bottom: 0; right: -34px; }
+  .corner-tick--br::after  { bottom: -34px; right: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   3. Running Header, Playful Brand Dot & Running Footer
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--rule);
+  padding: 1.05rem var(--sheet-pad-x);
+  background-color: var(--sheet);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+/* Brand wordmark + playful encapsulated accent dot */
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  margin-right: auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.brand-part {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 150ms var(--ease-2);
+}
+
+.brand-part:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.72em;
+  height: 1.15em;
+  padding: 0;
+  margin: 0 -0.08em;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  vertical-align: baseline;
+  transform: translateY(0.06em);
+}
+
+.brand-dot-core {
+  display: block;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background-color: var(--accent);
+  transition:
+    transform 220ms var(--ease-elastic-out-3),
+    background-color 150ms ease,
+    box-shadow 220ms ease;
+}
+
+.brand-dot:hover .brand-dot-core,
+.brand-dot:focus-visible .brand-dot-core {
+  transform: translateY(-2px) scale(1.32);
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.brand-dot.is-popping .brand-dot-core {
+  animation: dot-orbit 460ms var(--ease-3);
+}
+
+@keyframes dot-orbit {
+  0%   { transform: translate(0, 0) scale(1); }
+  30%  { transform: translate(0, -6px) scale(1.38); }
+  58%  { transform: translate(2px, 1px) scale(0.88); }
+  80%  { transform: translate(-1px, -2px) scale(1.12); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-dot.is-popping .brand-dot-core {
+    animation: none;
+  }
+}
+
+.brand-telemetry {
+  margin-left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 200ms ease, transform 200ms var(--ease-2), color 140ms ease;
+  pointer-events: none;
+}
+
+.brand-telemetry.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.brand-telemetry.is-visible:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .brand-telemetry {
+    display: none;
+  }
+}
+
+/* Header Controls & Navigation */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  order: 3;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  order: 2;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+}
+
+.nav-list li {
+  padding: 0;
+  max-inline-size: none;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sharp);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background-color: var(--surface-subtle);
+  text-decoration: none;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.1rem;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* Minimal Theme Toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  background-color: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  background-color: var(--surface-subtle);
+}
+
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* Mobile Menu Button */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  background-color: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 640px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    order: 4;
+    padding-top: 0.85rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  .nav-link {
+    padding: 0.55rem 0.5rem;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    left: 0;
+    right: auto;
+    top: 0.55rem;
+    bottom: 0.55rem;
+    width: 2px;
+    height: auto;
+  }
+}
+
+/* Main Content Area (100% calm reading sheet, insulated from outer board) */
+.site-main {
+  position: relative;
+  z-index: 2;
+  flex: 1 0 auto;
+  padding: var(--sheet-pad-y) var(--sheet-pad-x);
+  background-color: var(--sheet);
+}
+
+/* Footer integrated directly onto the drafting-board background below the sheet */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding: 1.35rem var(--sheet-pad-x) 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  background-color: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+}
+
+.footer-links li {
+  padding: 0;
+  max-inline-size: none;
+}
+
+.footer-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   4. Encapsulated Prose Canvas (Pure Markdown HTML styling)
+   Calm reading typography preserved verbatim; pure monochrome + cobalt accents.
+   -------------------------------------------------------------------------- */
+
+.prose {
+  max-width: var(--prose-max);
+  font-size: 1.03125rem; /* 16.5px */
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.prose > * + * {
+  margin-top: 1.15em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-body);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  font-weight: 600;
+  max-inline-size: none;
+}
+
+.prose h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.prose h2 {
+  font-size: clamp(1.35rem, 2.3vw, 1.55rem);
+  margin-top: 2.35em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--rule);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose h3 {
+  font-size: 1.16rem;
+  margin-top: 1.85em;
+}
+
+.prose h4 {
+  font-size: 0.96rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  margin-top: 1.5em;
+  color: var(--ink-secondary);
+}
+
+.prose p {
+  font-size: inherit;
+  max-inline-size: none;
+  color: var(--ink);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Lists */
+.prose ul,
+.prose ol {
+  font-size: inherit;
+  padding-inline-start: 1.45rem;
+  max-inline-size: none;
+}
+
+.prose li {
+  padding-inline-start: 0.25rem;
+  max-inline-size: none;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.4em;
+}
+
+.prose ul > li::marker {
+  color: var(--ink-muted);
+}
+
+.prose ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--ink-muted);
+}
+
+/* Horizontal rules */
+.prose hr {
+  border: 0;
+  height: 1px;
+  background-color: var(--rule);
+  margin-block: 2.25rem;
 }
 
 /* Blockquotes */
-blockquote {
-    border-left: 0.25rem solid;
-    padding: 0 1em;
-    border-color: red;
-  background-color: rgba(255, 0, 0, 0.03);
+.prose blockquote {
+  max-inline-size: none;
+  margin-block: 1.5rem;
+  padding: 0.85rem 1.2rem;
+  border-left: 2px solid var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--ink-secondary);
+  display: block;
 }
 
-/* Markdown alerts */
-.markdown-alert {
-    border-left: 0.25rem solid;
-    padding: 0 1em;
-    border-color: var(--border-color);
+.prose blockquote > p + p {
+  margin-top: 0.75em;
 }
 
-.markdown-alert > span {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    color: var(--border-color);
+/* GitHub-style Markdown Alerts */
+.prose .markdown-alert {
+  margin-block: 1.5rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--alert-color, var(--callout-note));
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-sharp);
 }
 
-.markdown-alert .markdown-alert-icon {
-    margin-right: 0.5em;
-    fill: var(--border-color);
+.prose .markdown-alert > span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--alert-color, var(--callout-note));
 }
 
-.markdown-alert.note {
-    --border-color: var(--pico-secondary);
+.prose .markdown-alert .markdown-alert-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: currentColor;
 }
 
-.markdown-alert.warning {
-    --border-color: var(--pico-primary);
+.prose .markdown-alert > p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
 }
 
-.markdown-alert.important {
-    --border-color: var(--pico-primary);
+.prose .markdown-alert > p + p {
+  margin-top: 0.6rem;
 }
 
-.markdown-alert.caution {
-    --border-color: var(--pico-primary);
+.prose .markdown-alert.note      { --alert-color: var(--callout-note); }
+.prose .markdown-alert.tip       { --alert-color: var(--callout-tip); }
+.prose .markdown-alert.important { --alert-color: var(--callout-important); }
+.prose .markdown-alert.warning   { --alert-color: var(--callout-warning); }
+.prose .markdown-alert.caution   { --alert-color: var(--callout-caution); }
+
+/* Inline code */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.12em 0.38em;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  white-space: break-spaces;
 }
 
-.markdown-alert.tip {
-    --border-color: var(--pico-secondary);
+/* Code blocks (Shiki Catppuccin Latte / Mocha) */
+.prose pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.62;
+  margin-block: 1.5rem;
 }
 
-/* Wide tables scroll instead of stretching the page on small screens */
-.table-scroll {
-    overflow-x: auto;
+.prose pre code {
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
-/* Navbar */
-nav[role="menu"] {
-    background-color: var(--header-background-color);
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }
 
-nav[role="menu"] > ul > li > a {
-    color: var(--header-font-color);
+[data-theme="light"] .shiki,
+[data-theme="light"] .shiki span {
+  color: var(--shiki-light) !important;
+  background-color: var(--shiki-light-bg) !important;
 }
 
-/*******************************************************************************
-* Pico CSS  - responsive nav
-* Grows vertically (mobile-first). Changes back to horizontal growth on higher
-* resolutions.
-*****************************************************************************/
-
-:where(menu, [role="menu"]),
-:where(menu, [role="menu"]) > [role="menuitem"] {
-    flex-direction: column;
-    position: relative;
-}
-
-@media (min-width: 576px) {
-    :where(menu, [role="menu"]),
-    :where(menu, [role="menu"]) > [role="menuitem"] {
-        flex-direction: row;
-    }
-}
-
-/*******************************************************************************
-* Pure CSS burger menu
-* Styles a parent + checkbox to look like 3 stacked lines when unchecked and
-* as a cross when checked. Includes animations.
-Mostly taken from an example by wwmoraes:
-https://github.com/picocss/pico/discussions/343#discussioncomment-11700419
-*****************************************************************************/
-
-[data-role="burger"] {
-    opacity: 0.8;
-    cursor: pointer;
-    border-radius: 10%;
-    box-sizing: border-box;
-    background-color: transparent;
-    height: 24px;
-    width: 28px;
-    padding: 0;
-    margin: 0;
-    border: 0 solid #e7edf2;
-}
-
-[data-role="burger"] > input[type="checkbox"] {
-    height: 4px;
-    width: 28px;
-    border: none;
-    background-color: var(--pico-primary);
-    transition: all 0.2s ease-in-out;
-    position: relative;
-    margin-inline: 0;
-}
-
-[data-role="burger"] > input[type="checkbox"]:checked {
-    background-image: none;
-    background-color: transparent;
-}
-
-[data-role="burger"] > input[type="checkbox"]::before, [data-role="burger"] > input[type="checkbox"]::after {
-    height: 4px;
-    width: 28px;
-    border-radius: 2px;
-    background-color: var(--pico-primary);
-    position: absolute;
-    content: "";
-    transition: all 0.2s ease-in-out;
-}
-
-[data-role="burger"] > input[type="checkbox"]::before {
-    top: -10px;
-}
-
-[data-role="burger"] > input[type="checkbox"]::after {
-    top: 10px;
-}
-
-[data-role="burger"] > input[type="checkbox"]:checked::before {
-    box-shadow: none;
-    transform: rotate(45deg) translate(7px, 7px);
-}
-
-[data-role="burger"] > input[type="checkbox"]:checked::after {
-    box-shadow: none;
-    transform: rotate(-45deg) translate(7px, -7px);
-}
-
-/*******************************************************************************
-  * Pure CSS toggle
-  * Uses a checkbox to trigger rules and show/hide related elements.
-*****************************************************************************/
-
-/* adjust menu for toggling */
-:where(menu, [role="menu"]) {
-    position: relative; /* anchor for children */
-    /* needed otherwise it grows to fit all its children */
-    max-height: calc(var(--pico-line-height) * 1em + var(--pico-nav-element-spacing-vertical)*2);;
-}
-
-/* hide entries within menu */
-:where(menu, [role="menu"]) > [role="menuitem"] {
-    visibility: hidden;
-    opacity: 0;
-    transition: all 0.2s ease-in-out;
-    position: relative;
-    background-color: var(--header-background-color);
-}
-
-/* show hidden items when burger is checked */
-:where(menu, [role="menu"]):has(> label > input[type="checkbox"]:checked) > [role="menuitem"] {
-    visibility: visible;
-    opacity: 1;
-    z-index: 9999;
-}
-
-/* position the menu button */
-:where(menu, [role="menu"]) > label {
-    position: absolute;
-    right: 20px;
-    top: 27px;
-    padding: var(--pico-nav-element-spacing-vertical) var(--pico-nav-element-spacing-horizontal);
-}
-
-@media (min-width: 576px) {
-    /* hide menu button */
-    :where(menu, nav[role="menu"]) > label {
-        display: none;
-    }
-
-    /* show all elements */
-    :where(menu, [role="menu"]) > [role="menuitem"] {
-        visibility: visible;
-        opacity: 1;
-        display: flex;
-        top: unset;
-        right: 0;
-    }
-}
-
-/* Theme toggle */
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    font-size: 1.25rem;
-    line-height: 1;
-}
-
-/* Theme toggle icon visibility */
-.theme-toggle .icon-sun { display: none; }
-.theme-toggle .icon-moon { display: inline; }
-[data-theme='dark'] .theme-toggle .icon-sun { display: inline; }
-[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
-[data-theme='light'] .theme-toggle .icon-sun { display: none; }
-[data-theme='light'] .theme-toggle .icon-moon { display: inline; }
-
-[data-theme='dark'] .shiki,
-[data-theme='dark'] .shiki span {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shiki,
+  :root:not([data-theme="light"]) .shiki span {
     color: var(--shiki-dark) !important;
     background-color: var(--shiki-dark-bg) !important;
+  }
 }
 
-[data-theme='light'] .shiki,
-[data-theme='light'] .shiki span {
-    color: var(--shiki-light) !important;
-    background-color: var(--shiki-light-bg) !important;
-}
-
+/* KaTeX math blocks */
 .katex-display {
-    /*scroll instead of overflow esp. for mobile*/
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0.6em 0.9em;
-    margin: 1em 0;
-    background-color: var(--pico-code-background-color);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.9rem 1.15rem;
+  margin-block: 1.5rem;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--rule-strong);
+  border-radius: var(--radius-sharp);
+}
+
+/* Tables inside .table-scroll — crisp horizontal-rule style */
+.table-scroll {
+  overflow-x: auto;
+  margin-block: 1.5rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose thead tr {
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.prose tbody tr {
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose th,
+.prose td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  background: transparent;
+  border-radius: 0 !important;
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.prose tbody tr:hover td {
+  background-color: var(--surface-subtle);
+}
+
+/* Images & Figures inside prose */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  background-color: var(--surface-subtle);
+}
+
+.prose figure {
+  margin-block: 1.75rem;
+  display: block;
+}
+
+.prose figure img {
+  margin-block: 0;
+}
+
+.prose figcaption {
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  max-inline-size: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Article Header (note.njk)
+   -------------------------------------------------------------------------- */
+
+.article-header {
+  max-width: var(--prose-max);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.article-back:hover {
+  color: var(--accent);
+}
+
+.article-title {
+  font-size: clamp(1.85rem, 3.8vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  color: var(--ink);
+  max-inline-size: none;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.meta-label {
+  color: var(--ink-muted);
+  opacity: 0.78;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+/* Understated status labels */
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  border-radius: var(--radius-sharp);
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+}
+
+.status-label--scribble {
+  border-style: dashed;
+  border-color: var(--rule-strong);
+  font-style: italic;
+}
+
+.status-label--draft {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.status-label--completed {
+  border-color: var(--rule);
+  background-color: var(--surface-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   6. Swiss Tabular Notes Index (notes.md / notes-index.njk)
+   -------------------------------------------------------------------------- */
+
+.index-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.15rem;
+}
+
+.index-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.index-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.index-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.rss-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.rss-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.rss-pill svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Minimal Tag Filter Bar */
+.tag-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.9rem 1.35rem;
+  border-top: 1px solid var(--rule);
+}
+
+.tag-filter-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.24rem 0.56rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.tag-filter-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+  background-color: var(--surface-subtle);
+}
+
+.tag-filter-btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+.tag-filter-count {
+  font-size: 0.66rem;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Swiss Tabular List */
+.notes-table {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule-strong);
+  font-size: inherit;
+}
+
+.note-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  padding: 0.95rem 0.5rem 0.95rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  max-inline-size: none;
+  transition: background-color 140ms ease;
+}
+
+.note-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--accent);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.note-row:hover {
+  background-color: var(--surface-subtle);
+}
+
+.note-row:hover::before {
+  opacity: 1;
+}
+
+.note-row[hidden] {
+  display: none;
+}
+
+.note-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.note-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  min-width: 0;
+}
+
+.note-link {
+  font-size: 1.03rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: color 140ms ease;
+}
+
+.note-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.note-row:hover .note-link {
+  color: var(--accent);
+}
+
+.note-updated {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  background-color: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+button.tag {
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+button.tag:hover {
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.notes-empty {
+  padding: 2rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 720px) {
+  .note-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+    padding: 0.9rem 0.4rem 0.9rem 0.7rem;
+  }
+
+  .note-date {
+    font-size: 0.72rem;
+  }
+
+  .note-tags {
+    justify-content: flex-start;
+    margin-top: 0.15rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Encapsulated Project Action Links (projects.md)
+   -------------------------------------------------------------------------- */
+
+.project-links {
+  margin-top: 1.15rem;
+}
+
+.project-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+}
+
+.project-links li {
+  padding: 0;
+  margin: 0 !important;
+  max-inline-size: none;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sharp);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.project-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+/* Internal project writeup link gets subtle primary emphasis */
+.project-links a[href^="/"] {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+.project-links a[href^="/"]:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.project-links svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Contact Form (encapsulated in _includes/contact-form.njk)
+   -------------------------------------------------------------------------- */
+
+.contact-form {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sharp);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: var(--sheet);
+}
+
+.form-submit {
+  align-self: flex-start;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  background-color: var(--ink);
+  color: var(--sheet);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.form-submit:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   9. Photography Page (fluid editorial masonry for mixed portrait/landscape)
+   -------------------------------------------------------------------------- */
+
+.gallery-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.gallery {
+  columns: 1;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .gallery {
+    columns: 2;
+  }
+}
+
+.gallery figure {
+  margin: 0 0 1.5rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: stretch;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sharp);
+  background-color: var(--surface-subtle);
+}
+
+.gallery figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  max-inline-size: none;
 }

@@ -1,6 +1,5 @@
 ---
 title: fabio.earth
-
 ---
 <!DOCTYPE html>
 <html lang="{{ lang or site.language }}">
@@ -18,33 +17,151 @@ title: fabio.earth
     <meta property="og:image" content="{{ site.url }}{{ ogImage or site.ogImage }}">
     <link rel="alternate" type="application/rss+xml" title="fabio.earth – Notes" href="/feed.xml">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-    <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.red.min.css"
-    >
+    <script>
+      (function () {
+        var stored = localStorage.getItem("theme") || localStorage.getItem("picoPreferredColorScheme");
+        var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var theme = (stored === "dark" || stored === "light") ? stored : preferred;
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/vendor/open-props/open-props.min.css">
+    <link rel="stylesheet" href="/assets/vendor/open-props/normalize.min.css">
+    <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/katex.min.css">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<nav role="menu" class="container">
-    <label data-role="burger"><input type="checkbox" /></label>
-    <ul role="menubar">
-        <li><div class="logo-text">fabio<span class="navbar-logo-dot-color">.</span>earth</div></li>
-    </ul>
-    <ul role="menuitem">
-        <li class="nav-item"><a href="/">Notes</a></li>
-        <li class="nav-item"><a href="/photography/">Photography</a></li>
-        <li class="nav-item"><a href="/projects/">Projects</a></li>
-        <li class="nav-item"><a href="/about/">About</a></li>
-        <li class="nav-item"><button id="themetoggle" class="theme-toggle">
-            <span class="icon-moon" data-theme="dark" aria-hidden="true">🌙</span>
-            <span class="icon-sun" data-theme="light" aria-hidden="true">☀️</span>
-        </button></li>
-    </ul>
-</nav>
-<main class="container">
-    {{ content | safe }}
-</main>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="board-stage">
+  <div class="board-column">
+    <!-- Unbroken vertical T-square construction rails running top to bottom -->
+    <span class="guide-v guide-v--left" aria-hidden="true"></span>
+    <span class="guide-v guide-v--right" aria-hidden="true"></span>
+
+    <div class="board-margin-top" aria-hidden="true">
+      <span class="board-ruler-h"></span>
+    </div>
+
+    <div class="sheet">
+      <span class="board-ruler-v" aria-hidden="true"></span>
+
+      <!-- Full-bleed horizontal construction lines (top & bottom of sheet) -->
+      <span class="guide-h guide-h--top" aria-hidden="true"></span>
+      <span class="guide-h guide-h--bottom" aria-hidden="true"></span>
+
+      <!-- Overshot architectural corner marks -->
+      <span class="corner-tick corner-tick--tl" aria-hidden="true"></span>
+      <span class="corner-tick corner-tick--tr" aria-hidden="true"></span>
+      <span class="corner-tick corner-tick--bl" aria-hidden="true"></span>
+      <span class="corner-tick corner-tick--br" aria-hidden="true"></span>
+
+      <header class="site-header">
+        <div class="header-bar">
+          <div class="brand">
+            <span class="brand-wordmark">
+              <a class="brand-part" href="/">fabio</a><button
+                type="button"
+                class="brand-dot"
+                id="brand-dot"
+                aria-expanded="false"
+                aria-label="Toggle coordinates"
+                title="fabio.earth"
+              ><span class="brand-dot-core" aria-hidden="true"></span></button><a class="brand-part" href="/">earth</a>
+            </span>
+            <a
+              class="brand-telemetry"
+              id="brand-telemetry"
+              href="https://maps.app.goo.gl/wPvLtx98nPQFjCU88"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabindex="-1"
+              aria-hidden="true"
+            >47.3887° N, 8.5302° E</a>
+          </div>
+
+          <div class="header-controls">
+            <button
+              type="button"
+              class="menu-toggle"
+              id="menu-toggle"
+              aria-expanded="false"
+              aria-controls="site-nav"
+              aria-label="Toggle navigation menu"
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <line x1="2" y1="4.5" x2="14" y2="4.5"/>
+                <line x1="2" y1="8" x2="14" y2="8"/>
+                <line x1="2" y1="11.5" x2="14" y2="11.5"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="themetoggle"
+              class="theme-toggle"
+              aria-label="Toggle color theme"
+              title="Toggle light / dark theme"
+            >
+              <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"/>
+              </svg>
+              <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="3"/>
+                <line x1="8" y1="1.5" x2="8" y2="3"/>
+                <line x1="8" y1="13" x2="8" y2="14.5"/>
+                <line x1="1.5" y1="8" x2="3" y2="8"/>
+                <line x1="13" y1="8" x2="14.5" y2="8"/>
+                <line x1="3.4" y1="3.4" x2="4.5" y2="4.5"/>
+                <line x1="11.5" y1="11.5" x2="12.6" y2="12.6"/>
+                <line x1="12.6" y1="3.4" x2="11.5" y2="4.5"/>
+                <line x1="4.5" y1="11.5" x2="3.4" y2="12.6"/>
+              </svg>
+            </button>
+          </div>
+
+          <nav id="site-nav" class="site-nav" aria-label="Primary">
+            <ul class="nav-list">
+              <li><a class="nav-link" href="/" {% if page.url == "/" or page.url.startsWith("/notes/") %}aria-current="page"{% endif %}>Notes</a></li>
+              <li><a class="nav-link" href="/photography/" {% if page.url.startsWith("/photography/") %}aria-current="page"{% endif %}>Photography</a></li>
+              <li><a class="nav-link" href="/projects/" {% if page.url.startsWith("/projects/") %}aria-current="page"{% endif %}>Projects</a></li>
+              <li><a class="nav-link" href="/about/" {% if page.url.startsWith("/about/") %}aria-current="page"{% endif %}>About</a></li>
+            </ul>
+          </nav>
+        </div>
+        <span class="guide-h guide-h--bottom" aria-hidden="true"></span>
+        <span class="corner-tick corner-tick--bl" aria-hidden="true"></span>
+        <span class="corner-tick corner-tick--br" aria-hidden="true"></span>
+      </header>
+
+      <main id="main" class="site-main">
+        {% if wideLayout %}
+          {{ content | safe }}
+        {% else %}
+          <div class="prose">
+            {{ content | safe }}
+          </div>
+        {% endif %}
+      </main>
+    </div>
+
+    <!-- Footer integrated directly onto the drafting-board background below the sheet -->
+    <footer class="site-footer">
+      <div class="footer-meta">
+        <span>{{ site.name }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ site.author }}</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="https://github.com/fabitosh">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/fabiomeier/">LinkedIn</a></li>
+      </ul>
+    </footer>
+  </div>
+</div>
+
 <!-- Umami analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="5809a7b8-f3ad-4d92-8c98-97b8b38e1236"></script>
 <script src="/assets/js/theme.js" defer></script>
