@@ -66,8 +66,9 @@
   --link: var(--ink);
   --link-visited: var(--ink);
 
-  /* Layout metrics */
-  --sheet-max: 960px;
+  /* Layout metrics — locked to 20px minor / 80px major drafting grid
+     961px = 12 * 80px + 1px so both 1px vertical rails sit on exact grid lines */
+  --sheet-max: 961px;
   --prose-max: 66ch;
   --sheet-pad-x: clamp(1.25rem, 4.5vw, 3.25rem);
   --sheet-pad-y: clamp(2rem, 5vw, 3.5rem);
@@ -174,15 +175,6 @@ body {
   background-color: var(--board);
   color: var(--ink);
   overflow-x: clip;
-  /* Dual-scale architectural engineering graph grid on the outer board */
-  background-image:
-    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
-  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-  background-position: top center;
-  background-repeat: repeat;
 }
 
 ::selection {
@@ -247,6 +239,7 @@ body {
   margin-inline: auto;
 }
 
+.board-grid,
 .board-margin-top,
 .guide-v,
 .guide-h,
@@ -257,6 +250,7 @@ body {
 
 .sheet {
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   flex: 1 0 auto;
@@ -271,40 +265,65 @@ body {
     padding-inline: 3.5rem;
   }
 
-  /* Quiet top drafting margin with hairline ruler ticks only (no text) */
+  /* Coordinate-locked dual-scale graph grid (20px minor / 80px major):
+     left: -2400px (30 * 80px) aligns x=0 and x=960 to exact major vertical lines;
+     background-position-y: 40px aligns y=40 (sheet top) and y=120 (header bottom)
+     to exact major horizontal lines at any viewport width. */
+  .board-grid {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -2400px;
+    right: -2400px;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+    background-position: 0 40px;
+    background-repeat: repeat;
+  }
+
+  /* Quiet top drafting margin (40px = 2 minor cells) with grid-locked ticks */
   .board-margin-top {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: flex-end;
     width: 100%;
-    height: 2.25rem;
+    height: 40px;
     padding-bottom: 0;
     user-select: none;
     pointer-events: none;
   }
 
-  /* Fine horizontal millimeter ruler strip sitting along the top sheet edge */
+  /* Horizontal ruler ticks locked 1:1 to 20px minor / 80px major vertical grid */
   .board-ruler-h {
     flex: 1 1 auto;
-    height: 8px;
+    height: 10px;
     background-image:
       repeating-linear-gradient(
         to right,
         var(--mark) 0,
         var(--mark) 1px,
         transparent 1px,
-        transparent 50px
+        transparent 80px
       ),
       repeating-linear-gradient(
         to right,
         var(--guide) 0,
         var(--guide) 1px,
         transparent 1px,
-        transparent 10px
+        transparent 20px
       );
-    background-size: 100% 8px, 100% 4px;
+    background-size: 100% 10px, 100% 5px;
     background-position: left bottom, left bottom;
     background-repeat: no-repeat;
-    opacity: 0.7;
+    opacity: 0.75;
   }
 
   .sheet {
@@ -326,14 +345,14 @@ body {
   .guide-v--left  { left: 0; }
   .guide-v--right { right: 0; }
 
-  /* Vertical drafting ruler ticks hugging outside left construction rail */
+  /* Vertical drafting ruler ticks locked 1:1 to 20px minor / 80px major horizontal grid */
   .board-ruler-v {
     display: block;
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -13px;
-    width: 12px;
+    top: -1px;
+    bottom: -1px;
+    left: -12px;
+    width: 11px;
     pointer-events: none;
     background-image:
       repeating-linear-gradient(
@@ -341,7 +360,7 @@ body {
         var(--mark) 0,
         var(--mark) 1px,
         transparent 1px,
-        transparent 100px
+        transparent 80px
       ),
       repeating-linear-gradient(
         to bottom,
@@ -350,10 +369,10 @@ body {
         transparent 1px,
         transparent 20px
       );
-    background-size: 11px 100%, 5px 100%;
+    background-size: 10px 100%, 5px 100%;
     background-position: right top, right top;
     background-repeat: no-repeat;
-    opacity: 0.7;
+    opacity: 0.75;
   }
 
   /* Full-bleed horizontal T-square construction lines (shoot edge-to-edge) */
@@ -425,6 +444,18 @@ body {
   border-bottom: 1px solid var(--rule);
   padding: 1.05rem var(--sheet-pad-x);
   background-color: var(--sheet);
+}
+
+@media (min-width: 1040px) {
+  /* Lock header height to 80px (= 1 major vertical grid cell) so its full-bleed
+     bottom rule sits on the exact major horizontal grid line y = 120px */
+  .site-header {
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0;
+  }
 }
 
 .header-bar {
