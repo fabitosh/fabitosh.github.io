@@ -1,11 +1,24 @@
 ---
 layout: layout.njk
 title: Photography
+wideLayout: true
 ---
 
-{{ content | safe }}
-<section class="gallery">
+<section aria-labelledby="photography-heading">
+  <header class="gallery-header">
+    <h1 id="photography-heading" class="index-title">Photography</h1>
+    <span class="index-count">{{ collections.photographyJpgs.length }} frames</span>
+  </header>
+
+  {% if content %}
+  <div class="prose">{{ content | safe }}</div>
+  {% endif %}
+
+  <div class="gallery">
     {% for image in collections.photographyJpgs %}
-        <figure><img src="../{{image}}" alt=""></figure>
+    <figure>
+      <img src="/{{ image }}" alt="Photograph {{ loop.index }} by Fabio Meier" {% if loop.index > 2 %}loading="lazy"{% endif %}>
+    </figure>
     {% endfor %}
+  </div>
 </section>

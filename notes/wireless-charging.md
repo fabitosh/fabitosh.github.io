@@ -6,7 +6,7 @@ mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: completed
 tags:
-  - electronics
+  - tech
 title: Wireless Charging without Guilt
 ---
 

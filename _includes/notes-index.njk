@@ -1,0 +1,67 @@
+---
+layout: layout.njk
+wideLayout: true
+---
+
+<section aria-labelledby="notes-heading">
+  <header class="index-header">
+    <div class="index-title-group">
+      <h1 id="notes-heading" class="index-title">Notes</h1>
+      <span class="index-count" id="notes-count">{{ collections.notes.length }} entries</span>
+    </div>
+    <a class="rss-pill" href="/feed.xml" title="RSS feed of the notes">
+      {% rssIcon %}
+      <span>RSS</span>
+    </a>
+  </header>
+
+  {% if collections.noteTags.length %}
+  <div class="tag-filter-bar" role="group" aria-label="Filter notes by tag">
+    <button type="button" class="tag-filter-btn" data-filter-tag="" aria-pressed="true">
+      <span>all</span>
+      <span class="tag-filter-count">{{ collections.notes.length }}</span>
+    </button>
+    {% for item in collections.noteTags %}
+    <button type="button" class="tag-filter-btn" data-filter-tag="{{ item.name }}" aria-pressed="false">
+      <span>{{ item.name }}</span>
+      <span class="tag-filter-count">{{ item.count }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <ol class="notes-table" id="notes-table">
+    {%- for note in collections.notes | reverse %}
+    {%- set slug = note.data.status | statusSlug %}
+    <li
+      class="note-row"
+      data-tags="{% if note.data.tags %}{{ note.data.tags | join('|') }}{% endif %}"
+    >
+      <time class="note-date" datetime="{{ note.data.btime | isoDate }}">
+        {{- note.data.btime | isoDate -}}
+      </time>
+      <div class="note-main">
+        <a class="note-link" href="{{ note.url }}">{{ note.data.title }}</a>
+        {%- if note.data.lang and note.data.lang != site.language %}
+        <span class="lang-badge" title="Language: {{ note.data.lang | upper }}">{{ note.data.lang | upper }}</span>
+        {%- endif %}
+        {%- if slug == "scribble" or slug == "draft" %}
+        <span class="status-label status-label--{{ slug }}">{{ slug }}</span>
+        {%- endif %}
+        {%- if note.data.mtime %}
+        <span class="note-updated">upd. {{ note.data.mtime | isoDate }}</span>
+        {%- endif %}
+      </div>
+      <div class="note-tags">
+        {%- if note.data.tags %}
+        {%- for tag in note.data.tags %}
+        <button type="button" class="tag" data-inline-tag="{{ tag }}">{{ tag }}</button>
+        {%- endfor %}
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <p class="notes-empty" id="notes-empty" hidden>No notes match that tag.</p>
+</section>

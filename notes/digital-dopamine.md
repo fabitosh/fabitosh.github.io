@@ -4,9 +4,9 @@ btime: 2024-03-23
 layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
-status: draft
+status: completed
 tags:
-- habits
+- digital life
 title: Digital Dopamine
 ---
 Using apps and websites in a fashion that reflects my values is tricky.

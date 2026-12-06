@@ -4,10 +4,10 @@ btime: 2025-06-29 18:52
 layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
-status: Completed
+status: completed
 tags:
-- social media
-- book notes
+- books
+- digital life
 title: Digital Minimalism
 ---
 ## Initial Skim

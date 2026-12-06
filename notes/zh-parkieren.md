@@ -6,9 +6,7 @@ layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: completed
-tags:
-- german
-- friends
+tags: []
 title: Parkieren in Zürich
 ---
 Zusammengetragene Infos für die Freunde, welche gerne mit dem Auto die Stadt besuchen. In meiner Region ist der

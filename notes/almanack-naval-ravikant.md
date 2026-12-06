@@ -6,7 +6,7 @@ mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: completed
 tags:
-  - book notes
+  - books
 title: "The Almanack of Naval Ravikant"
 ---
 

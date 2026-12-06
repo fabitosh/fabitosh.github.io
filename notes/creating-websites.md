@@ -6,7 +6,7 @@ mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: scribble
 tags:
-- developer
+- tech
 title: Creating Websites
 ---
 My aim is to create websites as a platform with minimal mingling in the web languages. The use case determines the required framework. This is a beginners ramble overview.

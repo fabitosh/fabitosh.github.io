@@ -6,7 +6,7 @@ mtime: 2025-01-19
 permalink: notes/{{ page.fileSlug }}/index.html
 status: scribble
 tags:
-- developer
+- tech
 title: Keyboard Layout
 ---
 ## Challenge 1: Keyboard Layout
