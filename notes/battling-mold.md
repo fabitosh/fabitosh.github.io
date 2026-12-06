@@ -3,7 +3,7 @@ btime: 2026-06-20 15:46
 layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
-status: draft
+status: completed
 tags:
   - tech
 title: Battling Mold

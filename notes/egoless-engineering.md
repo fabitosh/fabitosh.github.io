@@ -4,7 +4,7 @@ btime: 2025-04-17 08:14
 layout: note.njk
 mtime: 2025-05-08 08:09
 permalink: notes/{{ page.fileSlug }}/index.html
-status: draft
+status: completed
 tags:
 - tech
 title: Egoless Engineering
@@ -73,7 +73,7 @@ Tear down existing barriers between roles. Encourage everyone in engineering to 
 Presenter tells the story of how a designer broke prod. One option would have been to strip them from privileges. Instead the team gave them tools and privileges so they could fix it the next time.  Consequently, engineers got more free time from this designers independence. The engineers used it to build better monitoring and test suites enabling safer deployments for everyone.
 
 ### Domain experts, not domain owners
-There are security experts who partner with the Dev Teams. The dev teams own their dev work, including its security aspects (unlike the scenario described in [[Egoless Engineering#Pattern 4 Bad organization is a radioactive source of extra work|Pattern 4]]).
+There are security experts who partner with the Dev Teams. The dev teams own their dev work, including its security aspects (unlike the scenario described in Pattern 4).
 The word for the idea that SRE and developers should share tasks is DevOps, but the principle applies to nearly all teams.
 
 The expert differentiates from an owner as in wanting to make his discipline more accessible to others.

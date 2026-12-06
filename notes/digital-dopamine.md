@@ -4,7 +4,7 @@ btime: 2024-03-23
 layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
-status: draft
+status: completed
 tags:
 - digital life
 title: Digital Dopamine

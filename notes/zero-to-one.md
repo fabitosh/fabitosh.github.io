@@ -4,7 +4,7 @@ btime: 2025-07-20
 layout: note.njk
 mtime:
 permalink: notes/{{ page.fileSlug }}/index.html
-status: Completed
+status: completed
 tags:
   - books
 title: "Zero to One"
