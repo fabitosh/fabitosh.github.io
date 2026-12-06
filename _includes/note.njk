@@ -27,6 +27,11 @@ wideLayout: true
         <span class="status-label status-label--{{ slug }}">{{ status | lower }}</span>
       </span>
       {%- endif %}
+      {%- if lang and lang != site.language %}
+      <span class="meta-item">
+        <span class="lang-badge" title="Language: {{ lang | upper }}">{{ lang | upper }}</span>
+      </span>
+      {%- endif %}
     </div>
     {%- if tags and tags.length %}
     <div class="article-tags">

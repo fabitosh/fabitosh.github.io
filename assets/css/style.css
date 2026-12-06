@@ -1183,6 +1183,23 @@ body {
   background-color: var(--surface-subtle);
 }
 
+/* Quiet language badge (e.g. DE for German notes, no flags) */
+.lang-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.36rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sharp);
+  color: var(--ink-secondary);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rule);
+}
+
 /* --------------------------------------------------------------------------
    6. Swiss Tabular Notes Index (notes.md / notes-index.njk)
    -------------------------------------------------------------------------- */

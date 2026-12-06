@@ -42,6 +42,9 @@ wideLayout: true
       </time>
       <div class="note-main">
         <a class="note-link" href="{{ note.url }}">{{ note.data.title }}</a>
+        {%- if note.data.lang and note.data.lang != site.language %}
+        <span class="lang-badge" title="Language: {{ note.data.lang | upper }}">{{ note.data.lang | upper }}</span>
+        {%- endif %}
         {%- if slug == "scribble" or slug == "draft" %}
         <span class="status-label status-label--{{ slug }}">{{ slug }}</span>
         {%- endif %}
