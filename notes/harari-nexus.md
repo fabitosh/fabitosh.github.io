@@ -6,7 +6,7 @@ mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: completed
 tags:
-- book notes
+- books
 title: "Nexus: AI's impact on Society"
 ---
 Personal notes from reading Nexus by Yuval Noah Harari. They mostly aim to echo the book's thoughts, but certainly carry my perspective on it. If only by the selection of the thoughts to recite. I've found the contextualization of the algorithmic advancements the most compelling aspect. The assessment of capabilities and shortcomings of AI is fair to me.  

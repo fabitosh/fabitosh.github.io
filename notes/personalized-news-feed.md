@@ -6,8 +6,8 @@ mtime: 2025-10-17
 permalink: notes/{{ page.fileSlug }}/index.html
 status: completed
 tags:
-- RSS
-- apps
+- tech
+- digital life
 title: Personalized News Feed
 ---
 I consider a news channel a one-directional information exchange to me.

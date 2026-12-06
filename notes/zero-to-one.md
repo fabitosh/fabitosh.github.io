@@ -6,8 +6,7 @@ mtime:
 permalink: notes/{{ page.fileSlug }}/index.html
 status: Completed
 tags:
-  - book notes
-  - startup
+  - books
 title: "Zero to One"
 ---
 

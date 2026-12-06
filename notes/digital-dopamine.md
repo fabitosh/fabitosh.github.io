@@ -6,7 +6,7 @@ mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: draft
 tags:
-- habits
+- digital life
 title: Digital Dopamine
 ---
 Using apps and websites in a fashion that reflects my values is tricky.

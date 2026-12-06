@@ -6,7 +6,7 @@ mtime: 2025-05-08 08:09
 permalink: notes/{{ page.fileSlug }}/index.html
 status: draft
 tags:
-- developer
+- tech
 title: Egoless Engineering
 ---
 I have drawn inspiration from Dan McKinley's slidedeck on a presentation about [Egoless Engineering](https://egoless.engineering/).

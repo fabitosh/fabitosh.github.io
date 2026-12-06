@@ -6,8 +6,8 @@ mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: Completed
 tags:
-- social media
-- book notes
+- books
+- digital life
 title: Digital Minimalism
 ---
 ## Initial Skim

@@ -5,7 +5,7 @@ mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
 status: draft
 tags:
-  - thermodynamics
+  - tech
 title: Battling Mold
 ---
 

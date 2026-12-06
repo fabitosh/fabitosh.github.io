@@ -7,7 +7,7 @@ permalink: notes/{{ page.fileSlug }}/index.html
 status: completed
 tags:
   - sport
-  - book notes
+  - books
 title: Aerobic Deficiency "Syndrome"
 ---
 
