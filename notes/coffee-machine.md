@@ -1,6 +1,6 @@
 ---
 description: "Why upgrade beyond an entry-level espresso machine? Temperature control, pressure and flow profiling, pumping mechanisms, and the machines on my radar."
-btime: 2026-12-09
+btime: 2026-12-10
 layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
