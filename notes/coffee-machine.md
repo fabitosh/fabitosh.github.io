@@ -26,16 +26,183 @@ Dark roasts might benefit from 88–92 °C to tame bitterness.
 #### Can't I compensate for that with my puck?
 Grinding finer and pulling a longer shot should also increase the extraction, why not do that instead of increasing the temperature?
 
-It took me a bit to realize the difference. Increased extraction is not the same as the kind of the same solubles in the extract.
+It took me a bit to realize the difference. Increased extraction does not mean extracting the same mix of solubles.
 We cannot influence the rate at which the _kinds_ of compounds get extracted without adjusting temperature. A different temperature might yield a different ratio of dissolved compounds.
 Hotter water tends to dissolve specific sugars, aromatic oils, and heavier compounds more rapidly.
 
-I am not sure how coffee grounds are composed, but the following made up thought experiment seems sensible to me:
-One compound (red) starts extracting at 92 degrees, the other (grey) from 70 degrees on. We can have fine, medium and coarse grind settings as well as 88, 93 and 96 degrees brew temperature. How will our extraction look like?
+I am not sure how coffee grounds are composed, but the following made-up thought experiment seems sensible to me:
+One compound (red) starts extracting at 92 °C, the other (grey) from 70 °C on. We apply the same pressure over 30s for all pucks. What coffee will we get?
 
-> make 3x3 grid with x: grind setting, y: temperature. for each cell have one image of the resulting cup. 
-> to visualize the grounds on the header row: use 3, 5, 8 circles of equal total area. each circle is half black, half red.
-> to visualize the resulting cup: separate the grey and red contributions to it. with larger resulting volume the intensity of the color is diluted down. 
+<figure>
+<svg viewBox="0 0 610 422" role="img" aria-label="3 by 3 thought experiment grid comparing coarse, medium, and fine grind settings against 88, 93, and 96 degrees Celsius brew temperatures, showing separated grey and red compound extraction and volume dilution in each cup" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <clipPath id="cm-cup-0"><path d="M166 124 H218 V164 Q218 174 208 174 H176 Q166 174 166 164 Z"/></clipPath>
+    <clipPath id="cm-cup-1"><path d="M326 124 H378 V164 Q378 174 368 174 H336 Q326 174 326 164 Z"/></clipPath>
+    <clipPath id="cm-cup-2"><path d="M486 124 H538 V164 Q538 174 528 174 H496 Q486 174 486 164 Z"/></clipPath>
+    <clipPath id="cm-cup-3"><path d="M166 218 H218 V258 Q218 268 208 268 H176 Q166 268 166 258 Z"/></clipPath>
+    <clipPath id="cm-cup-4"><path d="M326 218 H378 V258 Q378 268 368 268 H336 Q326 268 326 258 Z"/></clipPath>
+    <clipPath id="cm-cup-5"><path d="M486 218 H538 V258 Q538 268 528 268 H496 Q486 268 486 258 Z"/></clipPath>
+    <clipPath id="cm-cup-6"><path d="M166 312 H218 V352 Q218 362 208 362 H176 Q166 362 166 352 Z"/></clipPath>
+    <clipPath id="cm-cup-7"><path d="M326 312 H378 V352 Q378 362 368 362 H336 Q326 362 326 352 Z"/></clipPath>
+    <clipPath id="cm-cup-8"><path d="M486 312 H538 V352 Q538 362 528 362 H496 Q486 362 486 352 Z"/></clipPath>
+  </defs>
+  <!-- Grid structure -->
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.14">
+    <line x1="112" y1="100" x2="592" y2="100"/>
+    <line x1="112" y1="194" x2="592" y2="194"/>
+    <line x1="112" y1="382" x2="592" y2="382"/>
+    <line x1="272" y1="12" x2="272" y2="382"/>
+    <line x1="432" y1="12" x2="432" y2="382"/>
+  </g>
+  <line x1="104" y1="288" x2="592" y2="288" stroke="#d14334" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.6"/>
+  <text x="98" y="291.5" fill="#d14334" font-size="10" font-weight="bold" text-anchor="end" opacity="0.85">92 °C</text>
+  <!-- Column headers and equal-area coffee grounds -->
+  <text x="192" y="24" fill="currentColor" font-size="12.5" font-weight="bold" text-anchor="middle">Coarse</text>
+  <path d="M164.0 50.0 A12.00 12.00 0 0 0 164.0 74.0 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M164.0 50.0 A12.00 12.00 0 0 1 164.0 74.0 Z" fill="#d14334"/>
+  <circle cx="164.0" cy="62.0" r="12.00" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M192.0 50.0 A12.00 12.00 0 0 0 192.0 74.0 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M192.0 50.0 A12.00 12.00 0 0 1 192.0 74.0 Z" fill="#d14334"/>
+  <circle cx="192.0" cy="62.0" r="12.00" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M220.0 50.0 A12.00 12.00 0 0 0 220.0 74.0 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M220.0 50.0 A12.00 12.00 0 0 1 220.0 74.0 Z" fill="#d14334"/>
+  <circle cx="220.0" cy="62.0" r="12.00" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <text x="352" y="24" fill="currentColor" font-size="12.5" font-weight="bold" text-anchor="middle">Medium</text>
+  <path d="M330.0 42.7 A9.30 9.30 0 0 0 330.0 61.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M330.0 42.7 A9.30 9.30 0 0 1 330.0 61.3 Z" fill="#d14334"/>
+  <circle cx="330.0" cy="52.0" r="9.30" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M352.0 42.7 A9.30 9.30 0 0 0 352.0 61.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M352.0 42.7 A9.30 9.30 0 0 1 352.0 61.3 Z" fill="#d14334"/>
+  <circle cx="352.0" cy="52.0" r="9.30" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M374.0 42.7 A9.30 9.30 0 0 0 374.0 61.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M374.0 42.7 A9.30 9.30 0 0 1 374.0 61.3 Z" fill="#d14334"/>
+  <circle cx="374.0" cy="52.0" r="9.30" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M341.0 62.7 A9.30 9.30 0 0 0 341.0 81.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M341.0 62.7 A9.30 9.30 0 0 1 341.0 81.3 Z" fill="#d14334"/>
+  <circle cx="341.0" cy="72.0" r="9.30" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M363.0 62.7 A9.30 9.30 0 0 0 363.0 81.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M363.0 62.7 A9.30 9.30 0 0 1 363.0 81.3 Z" fill="#d14334"/>
+  <circle cx="363.0" cy="72.0" r="9.30" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <text x="512" y="24" fill="currentColor" font-size="12.5" font-weight="bold" text-anchor="middle">Fine</text>
+  <path d="M485.0 45.7 A7.35 7.35 0 0 0 485.0 60.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M485.0 45.7 A7.35 7.35 0 0 1 485.0 60.3 Z" fill="#d14334"/>
+  <circle cx="485.0" cy="53.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M503.0 45.7 A7.35 7.35 0 0 0 503.0 60.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M503.0 45.7 A7.35 7.35 0 0 1 503.0 60.3 Z" fill="#d14334"/>
+  <circle cx="503.0" cy="53.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M521.0 45.7 A7.35 7.35 0 0 0 521.0 60.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M521.0 45.7 A7.35 7.35 0 0 1 521.0 60.3 Z" fill="#d14334"/>
+  <circle cx="521.0" cy="53.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M539.0 45.7 A7.35 7.35 0 0 0 539.0 60.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M539.0 45.7 A7.35 7.35 0 0 1 539.0 60.3 Z" fill="#d14334"/>
+  <circle cx="539.0" cy="53.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M485.0 63.7 A7.35 7.35 0 0 0 485.0 78.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M485.0 63.7 A7.35 7.35 0 0 1 485.0 78.3 Z" fill="#d14334"/>
+  <circle cx="485.0" cy="71.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M503.0 63.7 A7.35 7.35 0 0 0 503.0 78.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M503.0 63.7 A7.35 7.35 0 0 1 503.0 78.3 Z" fill="#d14334"/>
+  <circle cx="503.0" cy="71.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M521.0 63.7 A7.35 7.35 0 0 0 521.0 78.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M521.0 63.7 A7.35 7.35 0 0 1 521.0 78.3 Z" fill="#d14334"/>
+  <circle cx="521.0" cy="71.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <path d="M539.0 63.7 A7.35 7.35 0 0 0 539.0 78.3 Z" fill="currentColor" fill-opacity="0.78"/>
+  <path d="M539.0 63.7 A7.35 7.35 0 0 1 539.0 78.3 Z" fill="#d14334"/>
+  <circle cx="539.0" cy="71.0" r="7.35" fill="none" stroke="currentColor" stroke-width="0.9"/>
+  <!-- Temperature row labels -->
+  <text x="16" y="241" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 16 241)">Brew temperature</text>
+  <text x="98" y="152" fill="currentColor" font-size="12.5" font-weight="bold" text-anchor="end">96 °C</text>
+  <text x="98" y="246" fill="currentColor" font-size="12.5" font-weight="bold" text-anchor="end">93 °C</text>
+  <text x="98" y="340" fill="currentColor" font-size="12.5" font-weight="bold" text-anchor="end">88 °C</text>
+  <!-- Resulting cups -->
+  <g clip-path="url(#cm-cup-0)">
+    <rect x="166" y="131" width="26" height="43" fill="currentColor" fill-opacity="0.30"/>
+    <rect x="192" y="131" width="26" height="43" fill="#d14334" fill-opacity="0.32"/>
+    <line x1="192" y1="131" x2="192" y2="174" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="166" y1="131" x2="218" y2="131" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M166 124 V164 Q166 174 176 174 H208 Q218 174 218 164 V124" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M218 133 C231 133, 231 155, 218 155" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="161" y1="178" x2="223" y2="178" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-1)">
+    <rect x="326" y="144" width="26" height="30" fill="currentColor" fill-opacity="0.60"/>
+    <rect x="352" y="144" width="26" height="30" fill="#d14334" fill-opacity="0.64"/>
+    <line x1="352" y1="144" x2="352" y2="174" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="326" y1="144" x2="378" y2="144" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M326 124 V164 Q326 174 336 174 H368 Q378 174 378 164 V124" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M378 133 C391 133, 391 155, 378 155" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="321" y1="178" x2="383" y2="178" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-2)">
+    <rect x="486" y="155" width="26" height="19" fill="currentColor" fill-opacity="0.90"/>
+    <rect x="512" y="155" width="26" height="19" fill="#d14334" fill-opacity="0.92"/>
+    <line x1="512" y1="155" x2="512" y2="174" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="486" y1="155" x2="538" y2="155" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M486 124 V164 Q486 174 496 174 H528 Q538 174 538 164 V124" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M538 133 C551 133, 551 155, 538 155" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="481" y1="178" x2="543" y2="178" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-3)">
+    <rect x="166" y="225" width="26" height="43" fill="currentColor" fill-opacity="0.24"/>
+    <rect x="192" y="225" width="26" height="43" fill="#d14334" fill-opacity="0.16"/>
+    <line x1="192" y1="225" x2="192" y2="268" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="166" y1="225" x2="218" y2="225" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M166 218 V258 Q166 268 176 268 H208 Q218 268 218 258 V218" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M218 227 C231 227, 231 249, 218 249" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="161" y1="272" x2="223" y2="272" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-4)">
+    <rect x="326" y="238" width="26" height="30" fill="currentColor" fill-opacity="0.50"/>
+    <rect x="352" y="238" width="26" height="30" fill="#d14334" fill-opacity="0.38"/>
+    <line x1="352" y1="238" x2="352" y2="268" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="326" y1="238" x2="378" y2="238" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M326 218 V258 Q326 268 336 268 H368 Q378 268 378 258 V218" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M378 227 C391 227, 391 249, 378 249" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="321" y1="272" x2="383" y2="272" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-5)">
+    <rect x="486" y="249" width="26" height="19" fill="currentColor" fill-opacity="0.80"/>
+    <rect x="512" y="249" width="26" height="19" fill="#d14334" fill-opacity="0.65"/>
+    <line x1="512" y1="249" x2="512" y2="268" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="486" y1="249" x2="538" y2="249" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M486 218 V258 Q486 268 496 268 H528 Q538 268 538 258 V218" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M538 227 C551 227, 551 249, 538 249" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="481" y1="272" x2="543" y2="272" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-6)">
+    <rect x="166" y="319" width="26" height="43" fill="currentColor" fill-opacity="0.18"/>
+    <line x1="192" y1="319" x2="192" y2="362" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="166" y1="319" x2="218" y2="319" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M166 312 V352 Q166 362 176 362 H208 Q218 362 218 352 V312" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M218 321 C231 321, 231 343, 218 343" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="161" y1="366" x2="223" y2="366" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-7)">
+    <rect x="326" y="332" width="26" height="30" fill="currentColor" fill-opacity="0.42"/>
+    <line x1="352" y1="332" x2="352" y2="362" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="326" y1="332" x2="378" y2="332" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M326 312 V352 Q326 362 336 362 H368 Q378 362 378 352 V312" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M378 321 C391 321, 391 343, 378 343" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="321" y1="366" x2="383" y2="366" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <g clip-path="url(#cm-cup-8)">
+    <rect x="486" y="343" width="26" height="19" fill="currentColor" fill-opacity="0.72"/>
+    <line x1="512" y1="343" x2="512" y2="362" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2" stroke-opacity="0.35"/>
+    <line x1="486" y1="343" x2="538" y2="343" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <path d="M486 312 V352 Q486 362 496 362 H528 Q538 362 538 352 V312" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M538 321 C551 321, 551 343, 538 343" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="481" y1="366" x2="543" y2="366" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+  <!-- Legend -->
+  <g font-size="11" fill="currentColor">
+    <rect x="62" y="398" width="12" height="12" rx="2" fill="currentColor" fill-opacity="0.7"/>
+    <text x="79" y="408">Grey compound (&gt;70 °C)</text>
+    <rect x="226" y="398" width="12" height="12" rx="2" fill="#d14334"/>
+    <text x="243" y="408">Red compound (&gt;92 °C)</text>
+    <text x="390" y="408" opacity="0.75">Fill = volume · Darker = concentrated</text>
+  </g>
+</svg>
+<figcaption>Thought experiment: grinding finer changes total extraction and concentration (smaller, darker cup), but below 92 °C the red compound never extracts—only raising the temperature unlocks it.</figcaption>
+</figure>
 
 Ultimately, temperature adds an advanced way to fine-tune the flavor profile. Theoretically. I'm not sure whether my current taste profile and workflow would be able to unlock that potential. But I finally got to understand the argument for being able to tweak the temperature.
 
@@ -181,7 +348,12 @@ If we misjudge the grind setting, pressure control won't fix that.
 
 ##### Flow Control
 Now it gets interesting. Instead of aiming for a pressure, we aim to have the same coffee flow per shot.
-Very roughly: 18g coffee, 2.2 ratio -> 40g espresso, 30s shot time -> average of 1.33 g/s -> 1.33 mL/s water flow at the pump.
+The basis premise of this goes like this:
+- 18g coffee, 2.2 ratio -> 40g espresso
+- 30s shot time -> target 1.33 g/s 
+- target an average 1.33 mL/s water flow at the pump.
+> make this a footnote
+To make that work effectively, you need some more work (how much water will remain in the puck? how should the average be reached? e.g. there will be a higher flow at the beginning when we fill the brew chamber). But I believe the above to be a minimum example that explains the gist.
 
 We get a new bag of beans and grind too coarse. The machine will ramp up the pressure and realize it flows faster than the 1.33 mL/s. The feedback to the pump is to reduce the incoming flow of water. How much depends on how bad our grind setting is as well as our controller configuration. The resulting pressure in the brew head will then be lower, resulting in a longer contact time of water and coffee.
 
@@ -246,9 +418,8 @@ Measuring the flow in the coffee cup is quite straightforward. We take one of th
   <!-- Black box -->
   <rect x="10" y="16" width="336" height="156" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6,4"/>
   <g fill="currentColor" text-anchor="middle">
-    <text x="178" y="80" font-size="28" font-weight="bold" opacity="0.3">?</text>
-    <text x="178" y="106" font-size="14" font-weight="bold">Pumping mechanism</text>
-    <text x="178" y="125" font-size="11.5" opacity="0.7">(black box — swapped out below)</text>
+    <text x="178" y="90" font-size="28" font-weight="bold" opacity="0.3">?</text>
+    <text x="178" y="116" font-size="14" font-weight="bold">Pumping mechanism</text>
   </g>
   <!-- Downstream chain -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
@@ -274,7 +445,6 @@ Measuring the flow in the coffee cup is quite straightforward. We take one of th
 
 Which mechanisms exist to pressurize our hot water into the brew head? And how applicable is each for our desired advanced control?
 
-As a disclaimer, here I am mostly making educated guesses. I am not familiar with the state of the industry and which mechanisms are effectively used.
 ##### Vibration Pump
 
 <figure>
@@ -333,7 +503,7 @@ As a disclaimer, here I am mostly making educated guesses. I am not familiar wit
 </figure>
 
 The cheapest mechanism, prevalent in entry- to mid-level home machines.
-It typically takes a few seconds naturally—or up to ~7–10 s with built-in low-pressure pre-infusion—to reach 9 bar.
+It typically takes a few seconds naturally, or up to ~7–10 s with built-in low-pressure pre-infusion to reach 9 bar.
 On its own, the pump is quite dumb and would reach higher pressures, so it is restricted by a passive overpressure valve (OPV) at around 9 bar.
 
 <figure>
@@ -424,35 +594,33 @@ The vibration pump comes with a distinct vibrating sound we commonly associate w
   <rect x="162" y="122" width="68" height="32" fill="currentColor" fill-opacity="0.08"/>
   <path d="M196 125 V148" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cm-arr-lev)"/>
   <!-- Hot water inlet -->
-  <path d="M32 134 H158" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-lev)"/>
-  <text x="92" y="126" fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle">Hot water</text>
-  <!-- Outlet path to brew head -->
-  <path d="M232 138 H288 V94 H346" fill="none" stroke="currentColor" stroke-width="1.5"/>
-  <!-- Downstream chain -->
+  <path d="M32 136 H158" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-lev)"/>
+  <text x="92" y="128" fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle">Hot water</text>
+  <!-- Straight horizontal outlet path to brew head -->
+  <path d="M232 136 H346" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <!-- Downstream chain aligned horizontally at y=136 -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
-    <rect x="370" y="66" width="74" height="56" rx="6"/>
-    <rect x="464" y="66" width="54" height="56" rx="6"/>
-    <rect x="538" y="66" width="62" height="56" rx="6"/>
+    <rect x="370" y="108" width="74" height="56" rx="6"/>
+    <rect x="464" y="108" width="54" height="56" rx="6"/>
+    <rect x="538" y="108" width="62" height="56" rx="6"/>
   </g>
   <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-lev)">
-    <path d="M346 94 H368"/>
-    <path d="M444 94 H462"/>
-    <path d="M518 94 H536"/>
+    <path d="M346 136 H368"/>
+    <path d="M444 136 H462"/>
+    <path d="M518 136 H536"/>
   </g>
   <g fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">
-    <text x="407" y="90">Brew</text>
-    <text x="407" y="106">head</text>
-    <text x="491" y="98">Puck</text>
-    <text x="569" y="90">Coffee</text>
-    <text x="569" y="106">cup</text>
+    <text x="407" y="132">Brew</text>
+    <text x="407" y="148">head</text>
+    <text x="491" y="140">Puck</text>
+    <text x="569" y="132">Coffee</text>
+    <text x="569" y="148">cup</text>
   </g>
 </svg>
 <figcaption>In a lever machine, a piston directly pressurizes water in a chamber above the puck—driven either by your arm or by a preloaded spring.</figcaption>
 </figure>
 
-> adjust the plot so that the arrow connecting the lever mechanism goes straight and horizontally into the brew head box. e.g. move the three boxes on the right further down.
-
-Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for virtually any pressure profile, though repeating a shot precisely is hard—a pressure gauge on the brew head helps, yet it still relies on your feel and attention.
+Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for virtually any pressure profile, though repeating a shot precisely is hard. A pressure gauge on the brew head helps, yet it still relies on your feel and attention.
 
 <figure>
 <svg viewBox="0 0 610 165" role="img" aria-label="Control loop remix for a manual lever machine: you are both the controller and the actuator" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
@@ -567,8 +735,9 @@ In essence, this makes shots repeatable from a pressure standpoint. But it also 
   <text x="72" y="109" fill="currentColor" font-size="10" opacity="0.65" text-anchor="middle">low P</text>
   <!-- Outlet -->
   <path d="M228 94 H346" fill="none" stroke="currentColor" stroke-width="1.5"/>
-  <text x="284" y="112" fill="currentColor" font-size="10.5" opacity="0.8" text-anchor="middle">Outlet (high P)</text>
-  <text x="284" y="128" font-size="10.5" font-weight="bold" text-anchor="middle" style="fill: var(--pico-primary, currentColor)">rotation speed ∝ flow</text>
+  <text x="286" y="85" fill="currentColor" font-size="10.5" opacity="0.8" text-anchor="middle">Outlet</text>
+  <text x="286" y="109" fill="currentColor" font-size="10" opacity="0.65" text-anchor="middle">high P</text>
+  <text x="286" y="142" font-size="10.5" font-weight="bold" text-anchor="middle" style="fill: var(--pico-primary, currentColor)">rotation speed ∝ flow</text>
   <!-- Downstream chain -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
     <rect x="370" y="66" width="74" height="56" rx="6"/>
@@ -590,7 +759,6 @@ In essence, this makes shots repeatable from a pressure standpoint. But it also 
 </svg>
 <figcaption>A gear pump carries fixed pockets of water around the outer casing walls; motor speed directly sets the flow rate.</figcaption>
 </figure>
-> On the Outlet arrow we need the same style as on the inlet one. Have Outlet above the arrow, high P below it.
 
 A gear pump changes the game entirely. Two interlocking gears trap fixed pockets of water between their teeth and the outer casing, carrying it cleanly from inlet to outlet while the meshing center prevents backflow. Because it is a true positive-displacement mechanism, counting rotations gives a direct proxy for the mass flow into the brew head. By adjusting the motor's speed, we can smoothly dial flow or pressure indirectly.
 
@@ -607,7 +775,7 @@ The geek in me would love to get all data of how the extraction went. Either wit
 ### Where the Bambino already excels
 Big reasons why I chose the Bambino and what I do not intend on changing:
 - I want to be able to have a spontaneous espresso. The Bambino claims to be ready in 3 seconds, though the portafilter isn't preheated yet. With a quick blank shot to warm it up, I'm still drinking within ~3 minutes (a ceiling I want to keep).
-- Small footprint. Kitchen space is limited. Within 35cm width and 40cm depth. Smaller preferred. The bambino is
+- Small footprint. Kitchen space is limited. Within 35cm width and 40cm depth. Smaller preferred. The Bambino Plus is ~19.5 × 32 cm (~36 cm incl. drip tray).
 - Latte art is fun. An integrated steam wand is a big plus, but not a strict must. By now more standalone foam solutions exist as well though. I would consider the combination of two machines. But then the coffee machine would for sure need to be on the smaller side.
 
 ### Machines on my radar
@@ -621,7 +789,7 @@ With Steam Wand
 Options without milk steaming
 - [Roxy](https://roxy-espresso.com/): Germany-based. Compact footprint, under 2 min heat-up, uses a controlled vibration pump for full pressure and flow profiling.
 - [Meticulous Espresso](https://meticuloushome.com/): US-based. Robotic motorized piston (in essence a non-manual lever system) offering full pressure/flow programmability and an integrated scale.
-	- Requires to refill water into the open heated chamber for every cup. 
+	- Requires refilling water into the open heated chamber for every cup.
 	- Involvement and hype from potentially bought influencers make me cautious. 
 
 
