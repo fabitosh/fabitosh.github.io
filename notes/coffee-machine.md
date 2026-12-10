@@ -1,12 +1,17 @@
 ---
-tags: 
-ctime: 2026-12-09 23:12
-mtime: 2026-12-09 23:18
+description: "Why upgrade beyond an entry-level espresso machine? Temperature control, pressure and flow profiling, pumping mechanisms, and the machines on my radar."
+btime: 2026-12-09
+layout: note.njk
+mtime: null
+permalink: notes/{{ page.fileSlug }}/index.html
+status: scribble
+tags:
+  - kitchen
+  - tech
+title: Coffee Machines
 ---
 
-## Coffee Machines
-
-I have been rocking a Sage Bambino Plus since 2023. Before that, I owned and enjoyed the manual process using a ROK Espresso GC. Apparently my new coffee grinder "surpasses" my coffee machine. As in, my machine is supposedly the limiting factor for 🌟 even better 🌈 coffee. Well, at least assuming I am a flawless barista. In [[Coffee]], which I wrote a few years ago, my take on the coffee machine was quite a straightforward one. Which nuances exist?
+I have been rocking a Sage Bambino Plus since 2023. Before that, I owned and enjoyed the manual process using a ROK Espresso GC. Apparently my new coffee grinder "surpasses" my coffee machine. As in, my machine is supposedly the limiting factor for 🌟 even better 🌈 coffee. Well, at least assuming I am a flawless barista. In [Coffee](/notes/coffee/), which I wrote a few years ago, my take on the coffee machine was quite a straightforward one. Which nuances exist?
 
 Why would I need a different coffee machine beyond the Bambino?
 
@@ -23,7 +28,7 @@ At higher temperatures, more solubles can be extracted from the coffee. Can't I 
 
 It took me a bit to realize why that isn't the same. Pulling longer at the lower temperature does also extract more, but not of the same solubles.
 We cannot influence the rate at which the _kinds_ of compounds get extracted without adjusting temperature. A different temperature might yield a different ratio of dissolved compounds.
-Hotter water tends to dissolve specific sugars, acids, or aromatic oils more rapidly.
+Hotter water tends to dissolve specific sugars, aromatic oils, and heavier compounds more rapidly.
 
 Ultimately, temperature adds an advanced way to fine-tune the flavor profile. Theoretically. I'm not sure whether my current taste profile and workflow would be able to unlock that potential. But I finally got to understand the argument for being able to tweak the temperature.
 
@@ -38,13 +43,68 @@ Even with a well-calibrated coffee grind, the puck tends to start disintegrating
 With the argument made on why we want a smart coffee machine, how can we achieve this end result?
 
 #### Controls
-Coffee nerds have likely heard of a PID controller. In the coffee world they are mostly associated with temperature control. The PID parametrization determines how the heating element should behave when it is off the target temperature. Say, if I want 93 °C but currently measure 40 °C, it makes sense to go full throttle. If we measure 92 °C, we heat more cautiously. There is more nuance to that; if you are curious, read up on it here (link to cool intro to pid or controllers). For our purpose here, this is sufficient. Generalized, a control loop has:
-
-> make the three below into a graph, too.
+Coffee nerds have likely heard of a PID controller. In the coffee world they are mostly associated with temperature control. The PID parametrization determines how the heating element should behave when it is off the target temperature. Say, if I want 93 °C but currently measure 40 °C, it makes sense to go full throttle. If we measure 92 °C, we heat more cautiously. There is more nuance to that; if you are curious, watch [Brian Douglas's brief introduction to PID control](https://www.youtube.com/watch?v=UR0hOmjaHp0). For our purpose here, this is sufficient. Generalized, a control loop has:
 
 - a target variable: 93 °C, 9 bar, 1 mL/s
 - a proxy for the current state: a thermocouple in the brew head, a pressure sensor in the brew head, a flowmeter
 - an actuator: the thermoblock, a pump, also the pump
+
+<figure>
+<svg viewBox="0 0 610 235" role="img" aria-label="Closed control loop showing target variable, controller, actuator, brew head, and feedback sensor with coffee machine examples" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <marker id="cm-arr-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <!-- Forward boxes -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="10" y="30" width="112" height="76" rx="8"/>
+    <circle cx="158" cy="68" r="10"/>
+    <rect x="194" y="40" width="100" height="56" rx="8" fill="currentColor" fill-opacity="0.06" style="stroke: var(--pico-primary, currentColor)"/>
+    <rect x="320" y="30" width="122" height="76" rx="8"/>
+    <rect x="468" y="40" width="132" height="56" rx="8" fill="currentColor" fill-opacity="0.06"/>
+    <!-- Sensor box -->
+    <rect x="242" y="142" width="200" height="76" rx="8"/>
+  </g>
+  <!-- Connecting arrows -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-loop)">
+    <path d="M122 68 H146"/>
+    <path d="M168 68 H192"/>
+    <path d="M294 68 H318"/>
+    <path d="M442 68 H466"/>
+    <path d="M534 96 V180 H444"/>
+    <path d="M242 180 H158 V80"/>
+  </g>
+  <!-- Summing signs -->
+  <g fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">
+    <text x="140" y="62">+</text>
+    <text x="169" y="92">−</text>
+  </g>
+  <!-- Box labels -->
+  <g fill="currentColor" text-anchor="middle">
+    <text x="66" y="49" font-size="13" font-weight="bold">Target</text>
+    <text x="66" y="67" font-size="11" opacity="0.8">93 °C</text>
+    <text x="66" y="82" font-size="11" opacity="0.8">9 bar</text>
+    <text x="66" y="97" font-size="11" opacity="0.8">1 mL/s</text>
+    <text x="244" y="64" font-size="13" font-weight="bold" style="fill: var(--pico-primary, currentColor)">Controller</text>
+    <text x="244" y="81" font-size="11" opacity="0.75">e.g. PID</text>
+    <text x="381" y="49" font-size="13" font-weight="bold">Actuator</text>
+    <text x="381" y="67" font-size="11" opacity="0.8">Thermoblock</text>
+    <text x="381" y="82" font-size="11" opacity="0.8">Pump</text>
+    <text x="381" y="97" font-size="11" opacity="0.8">Pump</text>
+    <text x="534" y="64" font-size="13" font-weight="bold">Brew head</text>
+    <text x="534" y="81" font-size="11" opacity="0.75">water + puck</text>
+    <text x="342" y="161" font-size="13" font-weight="bold">Sensor (proxy)</text>
+    <text x="342" y="179" font-size="11" opacity="0.8">Thermocouple</text>
+    <text x="342" y="194" font-size="11" opacity="0.8">Pressure sensor</text>
+    <text x="342" y="209" font-size="11" opacity="0.8">Flowmeter</text>
+  </g>
+  <!-- Feedback label -->
+  <text x="150" y="140" fill="currentColor" font-size="10.5" opacity="0.7" text-anchor="end">measured</text>
+  <text x="150" y="153" fill="currentColor" font-size="10.5" opacity="0.7" text-anchor="end">state</text>
+</svg>
+<figcaption>A closed control loop applied to espresso: temperature, pressure, and flow all follow the same structure.</figcaption>
+</figure>
 
 The examples in the plot above lead us to the two prevalent modes in "smart" (well, digitalized?) coffee brewing.
 
@@ -57,7 +117,57 @@ I see the main uses for:
 
 If we misjudge the grind setting, pressure control won't fix that.
 
-> plot: x: time, y: pressure. y label: pressure brewhead. three samples: flat 9 bar profile, flat 7 bar profile. declining profile from 9 to 7
+<figure>
+<svg viewBox="0 0 610 265" role="img" aria-label="Brew head pressure over time comparing flat 9 bar, flat 7 bar, and a declining 9 to 7 bar profile" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <!-- Legend -->
+  <g font-size="11.5" fill="currentColor">
+    <line x1="95" y1="16" x2="123" y2="16" stroke="currentColor" stroke-width="2" stroke-opacity="0.5"/>
+    <text x="130" y="20">Flat 9 bar</text>
+    <line x1="228" y1="16" x2="256" y2="16" stroke="currentColor" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="263" y="20">Flat 7 bar</text>
+    <line x1="362" y1="16" x2="390" y2="16" stroke-width="2.5" style="stroke: var(--pico-primary, currentColor)"/>
+    <text x="397" y="20" font-weight="bold" style="fill: var(--pico-primary, currentColor)">Declining 9 → 7 bar</text>
+  </g>
+  <!-- Gridlines -->
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.14">
+    <line x1="70" y1="58" x2="550" y2="58"/>
+    <line x1="70" y1="94" x2="550" y2="94"/>
+    <line x1="70" y1="112" x2="550" y2="112"/>
+    <line x1="70" y1="166" x2="550" y2="166"/>
+  </g>
+  <!-- Axes -->
+  <g stroke="currentColor" stroke-width="1.3">
+    <line x1="70" y1="40" x2="70" y2="220"/>
+    <line x1="70" y1="220" x2="558" y2="220"/>
+  </g>
+  <!-- Curves (x: 70 + 16*t, y: 220 - 18*bar) -->
+  <path d="M70 220 C95 215, 110 62, 134 58 L518 58 L550 220" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M70 220 C95 216, 110 98, 134 94 L518 94 L550 220" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6,4"/>
+  <path d="M70 220 C95 215, 110 62, 134 58 C240 58, 390 88, 518 94 L550 220" fill="none" stroke-width="2.5" style="stroke: var(--pico-primary, currentColor)"/>
+  <!-- Y ticks -->
+  <g fill="currentColor" font-size="11" opacity="0.75" text-anchor="end">
+    <text x="61" y="62">9</text>
+    <text x="61" y="98">7</text>
+    <text x="61" y="116">6</text>
+    <text x="61" y="170">3</text>
+    <text x="61" y="224">0</text>
+  </g>
+  <!-- X ticks -->
+  <g fill="currentColor" font-size="11" opacity="0.75" text-anchor="middle">
+    <text x="70" y="237">0</text>
+    <text x="150" y="237">5</text>
+    <text x="230" y="237">10</text>
+    <text x="310" y="237">15</text>
+    <text x="390" y="237">20</text>
+    <text x="470" y="237">25</text>
+    <text x="550" y="237">30</text>
+  </g>
+  <!-- Axis labels -->
+  <text x="310" y="257" fill="currentColor" font-size="12" text-anchor="middle">Time (s)</text>
+  <text x="20" y="130" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 20 130)">Pressure at brew head (bar)</text>
+</svg>
+<figcaption>Three pressure profiles: flat 9 bar, reduced flat 7 bar, and a declining 9 → 7 bar profile.</figcaption>
+</figure>
 
 ##### Flow Control
 Now it gets interesting. Instead of aiming for a pressure, we aim to have the same coffee flow per shot.
@@ -70,65 +180,427 @@ This won't make the perfect cup, but it will taste better than the one where we 
 Going through those scenarios, we can see that flow control goes one level deeper. Measuring water flow is not that straightforward though. There are flow sensors, but they are certainly not installed as standard in coffee machines.
 
 ##### Connected Coffee Scale
-Measuring the flow in the coffee cup is quite straightforward. We take one of the many Bluetooth scales and derive the weight over time $\frac{\delta m}{\delta t}$. I would expect this feedback to be too slow though. With my Bambino it takes over 10s between the pump starting and the first coffee drip landing in my cup. This feedback loop is likely too slow; we need to measure earlier in the chain.
+Measuring the flow in the coffee cup is quite straightforward. We take one of the many Bluetooth scales and derive the weight over time $\frac{\Delta m}{\Delta t}$. I would expect this feedback to be too slow though. With my Bambino it takes over 10s between the pump starting and the first coffee drip landing in my cup. This feedback loop is likely too slow; we need to measure earlier in the chain.
 
->  plot: pump {flow control} -> brew head -> puck -> coffee cup {flow measurement of scale}.
+<figure>
+<svg viewBox="0 0 610 175" role="img" aria-label="Flow path from pump through brew head and puck to coffee cup on a scale, with a delayed feedback loop from scale back to pump" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <marker id="cm-arr-scale" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+    <marker id="cm-arr-scale-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--pico-primary, currentColor)"/>
+    </marker>
+  </defs>
+  <!-- Boxes -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="10" y="20" width="128" height="62" rx="8" fill="currentColor" fill-opacity="0.06" style="stroke: var(--pico-primary, currentColor)"/>
+    <rect x="172" y="26" width="106" height="50" rx="8"/>
+    <rect x="312" y="26" width="84" height="50" rx="8"/>
+    <rect x="430" y="20" width="170" height="62" rx="8" fill="currentColor" fill-opacity="0.06" style="stroke: var(--pico-primary, currentColor)"/>
+  </g>
+  <!-- Forward arrows -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-scale)">
+    <path d="M138 51 H170"/>
+    <path d="M278 51 H310"/>
+    <path d="M396 51 H428"/>
+  </g>
+  <!-- Delayed feedback loop -->
+  <path d="M515 82 V134 H74 V84" fill="none" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#cm-arr-scale-accent)" style="stroke: var(--pico-primary, currentColor)"/>
+  <!-- Labels -->
+  <g fill="currentColor" text-anchor="middle">
+    <text x="74" y="47" font-size="13" font-weight="bold">Pump</text>
+    <text x="74" y="65" font-size="11" style="fill: var(--pico-primary, currentColor)">flow control</text>
+    <text x="225" y="55" font-size="13" font-weight="bold">Brew head</text>
+    <text x="354" y="55" font-size="13" font-weight="bold">Puck</text>
+    <text x="515" y="47" font-size="13" font-weight="bold">Coffee cup</text>
+    <text x="515" y="65" font-size="11" style="fill: var(--pico-primary, currentColor)">scale measures Δm / Δt</text>
+    <text x="295" y="156" font-size="11.5" style="fill: var(--pico-primary, currentColor)">Delayed feedback (~10 s lag before the first drip)</text>
+  </g>
+</svg>
+<figcaption>Using a scale under the cup closes the loop too late in the chain to catch an overly coarse grind right at the start.</figcaption>
+</figure>
 
 > [!note]
 > Brew-by-weight is a term that also often pops up in this broader context. With the Bambino I can have a shot run for a certain amount of time (say 30s) and have the pump turn off after. Brew-by-weight uses the measured weight in the coffee cup as a trigger. That requires either an integrated scale or connectivity between the coffee machine and the scale you use.
 
 #### Pumping mechanisms
 
-> basis plot: {black box} -> brew head -> puck -> coffee cup. this plot will be reused for each of the pumping mechanisms below, with the black box replaced. ensure the black box gets most space in this chart as this will be the interesting piece.
+<figure>
+<svg viewBox="0 0 610 190" role="img" aria-label="Generic espresso pressurization chain: black box mechanism feeding brew head, puck, and coffee cup" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <marker id="cm-arr-basis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <!-- Black box -->
+  <rect x="10" y="16" width="336" height="156" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="178" y="80" font-size="28" font-weight="bold" opacity="0.3">?</text>
+    <text x="178" y="106" font-size="14" font-weight="bold">Pumping mechanism</text>
+    <text x="178" y="125" font-size="11.5" opacity="0.7">(black box — swapped out below)</text>
+  </g>
+  <!-- Downstream chain -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="370" y="66" width="74" height="56" rx="6"/>
+    <rect x="464" y="66" width="54" height="56" rx="6"/>
+    <rect x="538" y="66" width="62" height="56" rx="6"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-basis)">
+    <path d="M346 94 H368"/>
+    <path d="M444 94 H462"/>
+    <path d="M518 94 H536"/>
+  </g>
+  <g fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="407" y="90">Brew</text>
+    <text x="407" y="106">head</text>
+    <text x="491" y="98">Puck</text>
+    <text x="569" y="90">Coffee</text>
+    <text x="569" y="106">cup</text>
+  </g>
+</svg>
+<figcaption>The espresso water path. Below, we swap out the left-hand box for each pumping mechanism.</figcaption>
+</figure>
 
 Which mechanisms exist to pressurize our hot water into the brew head? And how applicable is each for our desired advanced control?
 
 As a disclaimer, here I am mostly making educated guesses. I am not familiar with the state of the industry and which mechanisms are effectively used.
 ##### Vibration Pump
-The cheapest mechanism that is most prevalent in cheaper machines, including my [[Sage Bambino Plus]].
-Takes 7–10s to reach 9 bar (natural pre-infusion).
-The pump is quite dumb and would reach higher pressures, but is restricted by an overpressure valve at around 9 bar.
 
-> plot: x: time, y: pressure. increasing until 10s, then flat 9bars. y label: pressure brewhead
+<figure>
+<svg viewBox="0 0 610 190" role="img" aria-label="Vibration pump schematic with AC electromagnetic coil, oscillating piston, and 9 bar overpressure valve feeding the brew head, puck, and coffee cup" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <marker id="cm-arr-vib" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <!-- Mechanism frame -->
+  <rect x="10" y="16" width="336" height="156" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="22" y="34" fill="currentColor" font-size="11.5" font-weight="bold" opacity="0.75">Vibration pump + OPV</text>
+  <!-- Inlet -->
+  <path d="M22 94 H62" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cm-arr-vib)"/>
+  <text x="40" y="84" fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle">Tank</text>
+  <!-- Solenoid coil blocks -->
+  <g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.2">
+    <rect x="74" y="66" width="82" height="14" rx="2"/>
+    <rect x="74" y="108" width="82" height="14" rx="2"/>
+  </g>
+  <text x="115" y="59" fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle">AC coil (50/60 Hz)</text>
+  <!-- Pump barrel -->
+  <rect x="64" y="82" width="126" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <!-- Piston + return spring + check ball -->
+  <rect x="86" y="85" width="42" height="18" rx="2" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M128 94 L134 88 L140 100 L146 88 L152 100 L158 88 L164 94" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <circle cx="178" cy="94" r="4.5" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1"/>
+  <text x="115" y="138" fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle">⇄ oscillating piston</text>
+  <!-- Outlet line + OPV branch -->
+  <path d="M190 94 H346" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="264" cy="94" r="2.5" fill="currentColor"/>
+  <path d="M264 94 V114" fill="none" stroke-width="1.5" style="stroke: var(--pico-primary, currentColor)"/>
+  <rect x="224" y="114" width="80" height="30" rx="5" fill="currentColor" fill-opacity="0.08" stroke-width="1.4" style="stroke: var(--pico-primary, currentColor)"/>
+  <text x="264" y="133" font-size="11" font-weight="bold" text-anchor="middle" style="fill: var(--pico-primary, currentColor)">OPV (9 bar)</text>
+  <text x="264" y="160" fill="currentColor" font-size="10" opacity="0.7" text-anchor="middle">excess → tank</text>
+  <!-- Downstream chain -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="370" y="66" width="74" height="56" rx="6"/>
+    <rect x="464" y="66" width="54" height="56" rx="6"/>
+    <rect x="538" y="66" width="62" height="56" rx="6"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-vib)">
+    <path d="M346 94 H368"/>
+    <path d="M444 94 H462"/>
+    <path d="M518 94 H536"/>
+  </g>
+  <g fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="407" y="90">Brew</text>
+    <text x="407" y="106">head</text>
+    <text x="491" y="98">Puck</text>
+    <text x="569" y="90">Coffee</text>
+    <text x="569" y="106">cup</text>
+  </g>
+</svg>
+<figcaption>A vibration pump pushes water in rapid pulses while a spring-loaded overpressure valve (OPV) bleeds off excess pressure above ~9 bar.</figcaption>
+</figure>
 
-This mechanism can and mostly does work without any control loop at all. The actuator is the overpressure valve, which is usually set to one value (9 bar).
-I wonder whether some machines have an adaptive overpressure valve, which would allow for some sort of control.
+The cheapest mechanism, prevalent in entry- to mid-level home machines.
+It typically takes a few seconds naturally—or up to ~7–10 s with built-in low-pressure pre-infusion—to reach 9 bar.
+On its own, the pump is quite dumb and would reach higher pressures, so it is restricted by a passive overpressure valve (OPV) at around 9 bar.
+
+<figure>
+<svg viewBox="0 0 610 250" role="img" aria-label="Brew head pressure over time for a vibration pump: ramping up to 9 bar, then staying flat at 9 bar" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <!-- Gridlines -->
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.14">
+    <line x1="70" y1="44" x2="550" y2="44"/>
+    <line x1="70" y1="98" x2="550" y2="98"/>
+    <line x1="70" y1="152" x2="550" y2="152"/>
+  </g>
+  <!-- 10s marker -->
+  <line x1="230" y1="30" x2="230" y2="206" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3,3" stroke-opacity="0.45"/>
+  <!-- Axes -->
+  <g stroke="currentColor" stroke-width="1.3">
+    <line x1="70" y1="26" x2="70" y2="206"/>
+    <line x1="70" y1="206" x2="558" y2="206"/>
+  </g>
+  <!-- Curve (x: 70 + 16*t, y: 206 - 18*bar) -->
+  <path d="M70 206 C125 198, 175 60, 230 44 L518 44 L550 206" fill="none" stroke-width="2.5" style="stroke: var(--pico-primary, currentColor)"/>
+  <!-- Annotations -->
+  <g fill="currentColor" font-size="11.5">
+    <text x="182" y="162" text-anchor="middle" opacity="0.8">Gradual ramp</text>
+    <text x="182" y="177" text-anchor="middle" opacity="0.65">(~7–10 s)</text>
+    <text x="374" y="34" text-anchor="middle" font-weight="bold" style="fill: var(--pico-primary, currentColor)">OPV caps pressure at 9 bar</text>
+  </g>
+  <!-- Y ticks -->
+  <g fill="currentColor" font-size="11" opacity="0.75" text-anchor="end">
+    <text x="61" y="48">9</text>
+    <text x="61" y="102">6</text>
+    <text x="61" y="156">3</text>
+    <text x="61" y="210">0</text>
+  </g>
+  <!-- X ticks -->
+  <g fill="currentColor" font-size="11" opacity="0.75" text-anchor="middle">
+    <text x="70" y="223">0</text>
+    <text x="150" y="223">5</text>
+    <text x="230" y="223" font-weight="bold">10</text>
+    <text x="310" y="223">15</text>
+    <text x="390" y="223">20</text>
+    <text x="470" y="223">25</text>
+    <text x="550" y="223">30</text>
+  </g>
+  <!-- Axis labels -->
+  <text x="310" y="243" fill="currentColor" font-size="12" text-anchor="middle">Time (s)</text>
+  <text x="20" y="116" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 20 116)">Pressure at brew head (bar)</text>
+</svg>
+<figcaption>Typical vibration pump pressure profile with a slow initial build-up followed by a flat 9 bar plateau set by the OPV.</figcaption>
+</figure>
+
+This mechanism can—and mostly does—work without any control loop at all, relying solely on that fixed mechanical OPV.
+
+That does not mean vibration pumps are stuck being dumb, though. Two ways exist to bring active pressure (and flow) control to them:
+- **Modulating the pump directly**: Because a vibration pump runs on AC mains pulses (50/60 Hz), electronics can chop or skip individual pulses (phase-angle or pulse-burst control) to vary pumping output continuously in real time. Paired with pressure or flow sensors, this enables full profiling on inexpensive hardware—though you keep the characteristic vibration-pump buzz.
+- **Adding a proportional valve**: Instead of throttling the pump itself, an electronically actuated valve dynamically regulates pressure or flow downstream (effectively an adaptive version of the fixed OPV).
 ##### Biceps Pumps aka Lever Machines
-Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for all pressure profiles, but one shot cannot be repeated.
 
-> You are the controller now (look at me meme)
+<figure>
+<svg viewBox="0 0 610 190" role="img" aria-label="Lever espresso machine schematic showing lever arm, optional spring, piston in water chamber feeding brew head, puck, and coffee cup" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <marker id="cm-arr-lev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+    <marker id="cm-arr-lev-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--pico-primary, currentColor)"/>
+    </marker>
+  </defs>
+  <!-- Mechanism frame -->
+  <rect x="10" y="16" width="336" height="156" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="22" y="32" fill="currentColor" font-size="11.5" font-weight="bold" opacity="0.75">Lever (direct or preloaded spring)</text>
+  <!-- Lever arm & pivot -->
+  <line x1="74" y1="47" x2="238" y2="59" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="72" cy="47" r="5" fill="currentColor"/>
+  <circle cx="238" cy="59" r="3.5" fill="currentColor"/>
+  <circle cx="196" cy="56" r="3" fill="currentColor"/>
+  <!-- Pull motion arrow -->
+  <path d="M62 60 A36 36 0 0 0 82 86" fill="none" stroke-width="1.5" marker-end="url(#cm-arr-lev-accent)" style="stroke: var(--pico-primary, currentColor)"/>
+  <text x="58" y="99" font-size="10.5" font-weight="bold" text-anchor="middle" style="fill: var(--pico-primary, currentColor)">Pull lever</text>
+  <!-- Piston rod + optional spring -->
+  <line x1="196" y1="56" x2="196" y2="108" stroke="currentColor" stroke-width="2"/>
+  <path d="M188 64 L204 70 L188 76 L204 82 L188 88 L204 94" fill="none" stroke-width="1.3" stroke-dasharray="3,2" style="stroke: var(--pico-primary, currentColor)"/>
+  <text x="242" y="80" font-size="10.5" opacity="0.85" style="fill: var(--pico-primary, currentColor)">Optional</text>
+  <text x="242" y="93" font-size="10.5" opacity="0.85" style="fill: var(--pico-primary, currentColor)">spring</text>
+  <!-- Chamber & piston -->
+  <rect x="160" y="98" width="72" height="58" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="163" y="108" width="66" height="12" rx="2" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="162" y="122" width="68" height="32" fill="currentColor" fill-opacity="0.08"/>
+  <path d="M196 125 V148" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cm-arr-lev)"/>
+  <!-- Hot water inlet -->
+  <path d="M32 134 H158" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-lev)"/>
+  <text x="92" y="126" fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle">Hot water</text>
+  <!-- Outlet path to brew head -->
+  <path d="M232 138 H288 V94 H346" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <!-- Downstream chain -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="370" y="66" width="74" height="56" rx="6"/>
+    <rect x="464" y="66" width="54" height="56" rx="6"/>
+    <rect x="538" y="66" width="62" height="56" rx="6"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-lev)">
+    <path d="M346 94 H368"/>
+    <path d="M444 94 H462"/>
+    <path d="M518 94 H536"/>
+  </g>
+  <g fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="407" y="90">Brew</text>
+    <text x="407" y="106">head</text>
+    <text x="491" y="98">Puck</text>
+    <text x="569" y="90">Coffee</text>
+    <text x="569" y="106">cup</text>
+  </g>
+</svg>
+<figcaption>In a lever machine, a piston directly pressurizes water in a chamber above the puck—driven either by your arm or by a preloaded spring.</figcaption>
+</figure>
+
+Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for virtually any pressure profile, though repeating a shot precisely is hard—a pressure gauge on the brew head helps, yet it still relies on your feel and attention.
+
+<figure>
+<svg viewBox="0 0 610 165" role="img" aria-label="Control loop remix for a manual lever machine: you are both the controller and the actuator" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <marker id="cm-arr-you" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="10" y="22" width="114" height="58" rx="8"/>
+    <rect x="158" y="14" width="214" height="74" rx="8" fill="currentColor" fill-opacity="0.08" style="stroke: var(--pico-primary, currentColor); stroke-width: 1.8"/>
+    <rect x="406" y="22" width="194" height="58" rx="8"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-you)">
+    <path d="M124 51 H156"/>
+    <path d="M372 51 H404"/>
+    <path d="M503 80 V128 H265 V90" stroke-dasharray="5,4"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="67" y="47" font-size="13" font-weight="bold">Target</text>
+    <text x="67" y="65" font-size="11" opacity="0.75">tasty shot</text>
+    <text x="265" y="45" font-size="16" font-weight="bold" style="fill: var(--pico-primary, currentColor)">YOU</text>
+    <text x="265" y="65" font-size="11" opacity="0.85">Controller (brain) + Actuator (biceps)</text>
+    <text x="503" y="47" font-size="13" font-weight="bold">Lever → Puck</text>
+    <text x="503" y="65" font-size="11" opacity="0.75">resistance &amp; flow</text>
+    <text x="384" y="149" font-size="11" opacity="0.75">Feedback: arm feel + watching the extraction</text>
+  </g>
+</svg>
+<figcaption>Look at me. You are the controller now.</figcaption>
+</figure>
 
 Some lever machines have the option to preload a spring. The pulled shot will reach the pressures from the unloaded spring. Naturally, this is a declining pressure profile which goes well with the disintegrating puck across the shot. I would consider this a more adequate pressure profile than a flat 9 bar one.
 In essence, this makes shots repeatable from a pressure standpoint. But it also simplifies the workflow. Instead of carefully pulling throughout the ~30s shot, you pull once and then simply watch.
 
-> plot: x: time, y: pressure. preloaded spring plot. y label: pressure brewhead
+<figure>
+<svg viewBox="0 0 610 250" role="img" aria-label="Brew head pressure over time for a preloaded spring lever machine: low-pressure pre-infusion, sharp peak at 9 bar, then gradual decline as the spring unloads" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <!-- Gridlines -->
+  <g stroke="currentColor" stroke-width="1" stroke-opacity="0.14">
+    <line x1="70" y1="44" x2="550" y2="44"/>
+    <line x1="70" y1="98" x2="550" y2="98"/>
+    <line x1="70" y1="152" x2="550" y2="152"/>
+  </g>
+  <!-- Axes -->
+  <g stroke="currentColor" stroke-width="1.3">
+    <line x1="70" y1="26" x2="70" y2="206"/>
+    <line x1="70" y1="206" x2="558" y2="206"/>
+  </g>
+  <!-- Spring lever curve (x: 70 + 16*t, y: 206 - 18*bar) -->
+  <path d="M70 206 Q82 179, 102 179 L150 179 C156 179, 158 50, 168 44 C250 66, 390 120, 518 143 L550 206" fill="none" stroke-width="2.5" style="stroke: var(--pico-primary, currentColor)"/>
+  <!-- Annotations -->
+  <g fill="currentColor" font-size="11">
+    <text x="112" y="168" text-anchor="middle" opacity="0.75">Pre-infusion</text>
+    <text x="176" y="34" font-weight="bold" style="fill: var(--pico-primary, currentColor)">Spring released (~9 bar peak)</text>
+    <text x="415" y="78" text-anchor="middle" opacity="0.8">Pressure declines as spring extends</text>
+  </g>
+  <!-- Y ticks -->
+  <g fill="currentColor" font-size="11" opacity="0.75" text-anchor="end">
+    <text x="61" y="48">9</text>
+    <text x="61" y="102">6</text>
+    <text x="61" y="156">3</text>
+    <text x="61" y="210">0</text>
+  </g>
+  <!-- X ticks -->
+  <g fill="currentColor" font-size="11" opacity="0.75" text-anchor="middle">
+    <text x="70" y="223">0</text>
+    <text x="150" y="223">5</text>
+    <text x="230" y="223">10</text>
+    <text x="310" y="223">15</text>
+    <text x="390" y="223">20</text>
+    <text x="470" y="223">25</text>
+    <text x="550" y="223">30</text>
+  </g>
+  <!-- Axis labels -->
+  <text x="310" y="243" fill="currentColor" font-size="12" text-anchor="middle">Time (s)</text>
+  <text x="20" y="116" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 20 116)">Pressure at brew head (bar)</text>
+</svg>
+<figcaption>A preloaded spring lever naturally produces a declining pressure profile as the spring extends over the shot.</figcaption>
+</figure>
 
-##### Rotary Pumps
+##### Gear Pumps
 
-> plot: make it non-eccentric, that should explain the concept and technically still work.
+<figure>
+<svg viewBox="0 0 610 190" role="img" aria-label="Gear pump schematic showing two symmetric meshing gears carrying water around the outer casing walls from inlet to outlet, feeding brew head, puck, and coffee cup" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
+  <defs>
+    <marker id="cm-arr-gear" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+    <marker id="cm-arr-gear-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" style="fill: var(--pico-primary, currentColor)"/>
+    </marker>
+  </defs>
+  <!-- Mechanism frame -->
+  <rect x="10" y="16" width="336" height="156" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="22" y="33" fill="currentColor" font-size="11.5" font-weight="bold" opacity="0.75">Gear pump (positive displacement)</text>
+  <!-- Figure-8 casing interior tint + wall outline -->
+  <path d="M128 86 L153.2 86 A29 29 0 1 1 202.8 86 L228 86 L228 102 L202.8 102 A29 29 0 1 1 153.2 102 L128 102 Z" fill="currentColor" fill-opacity="0.05" stroke="none"/>
+  <path d="M128 86 L153.2 86 A29 29 0 1 1 202.8 86 L228 86 M228 102 L202.8 102 A29 29 0 1 1 153.2 102 L128 102" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Top meshing gear (cx=178, cy=71) -->
+  <path d="M195.7 67.6 L203.9 68.3 L203.9 73.7 L195.7 74.4 L192.9 81.1 L198.2 87.4 L194.4 91.2 L188.1 85.9 L181.4 88.7 L180.7 96.9 L175.3 96.9 L174.6 88.7 L167.9 85.9 L161.6 91.2 L157.8 87.4 L163.1 81.1 L160.3 74.4 L152.1 73.7 L152.1 68.3 L160.3 67.6 L163.1 60.9 L157.8 54.6 L161.6 50.8 L167.9 56.1 L174.6 53.3 L175.3 45.1 L180.7 45.1 L181.4 53.3 L188.1 56.1 L194.4 50.8 L198.2 54.6 L192.9 60.9 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Bottom meshing gear (cx=178, cy=117) -->
+  <path d="M195.6 120.7 L202.9 124.4 L200.9 129.3 L193.0 126.9 L187.9 132.0 L190.3 139.9 L185.4 141.9 L181.7 134.6 L174.3 134.6 L170.6 141.9 L165.7 139.9 L168.1 132.0 L163.0 126.9 L155.1 129.3 L153.1 124.4 L160.4 120.7 L160.4 113.3 L153.1 109.6 L155.1 104.7 L163.0 107.1 L168.1 102.0 L165.7 94.1 L170.6 92.1 L174.3 99.4 L181.7 99.4 L185.4 92.1 L190.3 94.1 L187.9 102.0 L193.0 107.1 L200.9 104.7 L202.9 109.6 L195.6 113.3 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Gear shafts -->
+  <circle cx="178" cy="71" r="3.5" fill="currentColor"/>
+  <circle cx="178" cy="117" r="3.5" fill="currentColor"/>
+  <!-- Rotation arrows: top clockwise, bottom counter-clockwise -->
+  <path d="M168 67 A11 11 0 0 1 188 67" fill="none" stroke-width="1.4" marker-end="url(#cm-arr-gear-accent)" style="stroke: var(--pico-primary, currentColor)"/>
+  <path d="M168 121 A11 11 0 0 0 188 121" fill="none" stroke-width="1.4" marker-end="url(#cm-arr-gear-accent)" style="stroke: var(--pico-primary, currentColor)"/>
+  <!-- Inlet -->
+  <path d="M24 94 H124" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cm-arr-gear)"/>
+  <text x="72" y="85" fill="currentColor" font-size="10.5" opacity="0.8" text-anchor="middle">Inlet</text>
+  <text x="72" y="109" fill="currentColor" font-size="10" opacity="0.65" text-anchor="middle">low P</text>
+  <!-- Outlet -->
+  <path d="M228 94 H346" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="284" y="112" fill="currentColor" font-size="10.5" opacity="0.8" text-anchor="middle">Outlet (high P)</text>
+  <text x="284" y="128" font-size="10.5" font-weight="bold" text-anchor="middle" style="fill: var(--pico-primary, currentColor)">RPM ∝ flow</text>
+  <!-- Downstream chain -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="370" y="66" width="74" height="56" rx="6"/>
+    <rect x="464" y="66" width="54" height="56" rx="6"/>
+    <rect x="538" y="66" width="62" height="56" rx="6"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cm-arr-gear)">
+    <path d="M346 94 H368"/>
+    <path d="M444 94 H462"/>
+    <path d="M518 94 H536"/>
+  </g>
+  <g fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="407" y="90">Brew</text>
+    <text x="407" y="106">head</text>
+    <text x="491" y="98">Puck</text>
+    <text x="569" y="90">Coffee</text>
+    <text x="569" y="106">cup</text>
+  </g>
+</svg>
+<figcaption>A gear pump carries fixed pockets of water around the outer casing walls; motor speed directly sets the flow rate.</figcaption>
+</figure>
 
-A rotary pump changes the game entirely. By counting the rotations we know how much mass (water) has been passed into the brew head. By speeding the rotation up, we can increase flow or pressure.
+A gear pump changes the game entirely. Two interlocking gears trap fixed pockets of water between their teeth and the outer casing, carrying it cleanly from inlet to outlet while the meshing center prevents backflow. Because it is a true positive-displacement mechanism, counting rotations gives a direct proxy for how much water has been delivered into the brew head (modulo minor internal leakage at high pressure). By adjusting the DC motor's speed (RPM), we can smoothly dial flow or pressure up and down in real time.
+
+Traditional commercial _rotary vane pumps_ also show up in smart machines—usually paired with a proportional valve or a variable-speed drive—prized for quiet, continuous-duty operation. For direct volumetric flow control, though, gear pumps are the cleaner mechanical fit.
 
 ### Observability
 The geek in me would love to get all data of how the extraction went. Either with a well done app or with an open API to the machine.
 
 ### Where the Bambino already excels
 Big reasons why I chose the Bambino and what I do not intend on changing:
-- I want to be able to have a spontaneous espresso. Heat-up time of ~3mins.
+- I want to be able to have a spontaneous espresso. The Bambino claims to be ready in 3 seconds, though the portafilter isn't preheated yet—with a quick blank shot to warm it up, I'm still drinking within ~3 minutes (a ceiling I want to keep).
 - Small footprint. Kitchen space is limited. Within 35cm width and 40cm depth.
 - Latte art is fun. An integrated steam wand is a big plus, but not a strict must. By now more standalone foam solutions exist as well though. I would consider the combination of two machines. But then the coffee machine would for sure need to be on the smaller side.
 
 ### Machines on my radar
 With Steam Wand
-- [[Odyssey Argos]], US-based
-- [[Decent Espresso DE1]], US-based, but established. Slightly too big and expensive.
-- Zuriga T2, too big, expensive, Swiss.
+- [Odyssey Argos](https://www.odysseyespresso.com/): US-based. Convertible **direct / spring lever** machine (ships with 6 bar and 8 bar spring options, or runs springless). Compact width (~15 cm, ~43 cm deep), ~5 min heat-up, optional Bluetooth pressure transducer for observability.
+- [Decent Espresso DE1](https://decentespresso.com/): Hong Kong-based (American founder), established and benchmark-setting. Uses **dual digitally modulated vibration pumps** for real-time pressure, flow, and temperature profiling plus deep telemetry and an open ecosystem. Slightly too big (~23 × 48 cm incl. portafilter) and expensive.
+- [Zuriga T2](https://zuriga.com/): Swiss-made. Uses a **rotary pump paired with a proportional valve** for app-driven pressure/flow profiling, plus integrated **brew-by-weight**. At ~34 × 39 cm it technically barely fits my footprint limit on paper, though it is tight in practice—and very expensive.
 
 Without milk steaming
-- [Meticulous Espresso](https://meticuloushome.com/): smart lever machine with full programmability
-	- refill water for every cup
+- [Meticulous Espresso](https://meticuloushome.com/): US-based. Robotic **motorized piston** (smart lever with no pump and no water tank) offering full pressure/flow programmability and an integrated Acaia scale (**brew-by-weight**).
+	- refill water into the open heated chamber for every cup
 	- no milk steam
-	- US-based, involvement and hype from influencers makes me meh.
-- Roxy: Flow profiling, small footprint. Germany-based.
+	- involvement and hype from influencers makes me meh.
+- [Roxy](https://roxy-espresso.com/): Germany-based. Compact footprint, under 2 min heat-up, uses a **digitally controlled vibration pump** for full pressure and flow profiling—including a "Barista Assistant" flow-limiting mode built to save imperfectly ground shots.
 	- no milk steam
+
 
