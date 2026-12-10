@@ -277,7 +277,6 @@ Coffee nerds have likely heard of a PID controller. In the coffee world they are
   <text x="150" y="140" fill="currentColor" font-size="10.5" opacity="0.7" text-anchor="end">measured</text>
   <text x="150" y="153" fill="currentColor" font-size="10.5" opacity="0.7" text-anchor="end">state</text>
 </svg>
-<figcaption>A closed control loop applied to espresso: temperature, pressure, and flow all follow the same structure.</figcaption>
 </figure>
 
 The examples in the plot above lead us to the two prevalent modes in "smart" (well, digitalized?) coffee brewing.
@@ -343,7 +342,6 @@ If we misjudge the grind setting, pressure control won't fix that.
   <text x="310" y="257" fill="currentColor" font-size="12" text-anchor="middle">Time (s)</text>
   <text x="20" y="130" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 20 130)">Pressure at brew head (bar)</text>
 </svg>
-<figcaption>Three pressure profiles: flat 9 bar, reduced flat 7 bar, and a declining 9 → 7 bar profile.</figcaption>
 </figure>
 
 ##### Flow Control
@@ -400,7 +398,6 @@ Measuring the flow in the coffee cup is quite straightforward. We take one of th
     <text x="295" y="156" font-size="11.5" style="fill: var(--pico-primary, currentColor)">Delayed feedback (~10 s lag before the first drip)</text>
   </g>
 </svg>
-<figcaption>Using a scale under the cup closes the loop too late in the chain to catch an overly coarse grind right at the start.</figcaption>
 </figure>
 
 > [!note]
@@ -440,7 +437,6 @@ Measuring the flow in the coffee cup is quite straightforward. We take one of th
     <text x="569" y="106">cup</text>
   </g>
 </svg>
-<figcaption>The espresso water path. Below, we swap out the left-hand box for each pumping mechanism.</figcaption>
 </figure>
 
 Which mechanisms exist to pressurize our hot water into the brew head? And how applicable is each for our desired advanced control?
@@ -499,7 +495,6 @@ Which mechanisms exist to pressurize our hot water into the brew head? And how a
     <text x="569" y="106">cup</text>
   </g>
 </svg>
-<figcaption>A vibration pump pushes water in rapid pulses while a spring-loaded overpressure valve (OPV) bleeds off excess pressure above ~9 bar.</figcaption>
 </figure>
 
 The cheapest mechanism, prevalent in entry- to mid-level home machines.
@@ -550,7 +545,6 @@ On its own, the pump is quite dumb and would reach higher pressures, so it is re
   <text x="310" y="243" fill="currentColor" font-size="12" text-anchor="middle">Time (s)</text>
   <text x="20" y="116" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 20 116)">Pressure at brew head (bar)</text>
 </svg>
-<figcaption>Typical vibration pump pressure profile with a slow initial build-up followed by a flat 9 bar plateau set by the OPV.</figcaption>
 </figure>
 
 This mechanism can, and mostly does in regular machines, work without any control loop at all, relying solely on that fixed mechanical OPV.
@@ -617,7 +611,6 @@ The vibration pump comes with a distinct vibrating sound we commonly associate w
     <text x="569" y="148">cup</text>
   </g>
 </svg>
-<figcaption>In a lever machine, a piston directly pressurizes water in a chamber above the puck—driven either by your arm or by a preloaded spring.</figcaption>
 </figure>
 
 Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for virtually any pressure profile, though repeating a shot precisely is hard. A pressure gauge on the brew head helps, yet it still relies on your feel and attention.
@@ -698,7 +691,6 @@ In essence, this makes shots repeatable from a pressure standpoint. But it also 
   <text x="310" y="243" fill="currentColor" font-size="12" text-anchor="middle">Time (s)</text>
   <text x="20" y="116" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 20 116)">Pressure at brew head (bar)</text>
 </svg>
-<figcaption>A preloaded spring lever naturally produces a declining pressure profile as the spring extends over the shot.</figcaption>
 </figure>
 
 ##### Gear Pumps
@@ -757,7 +749,6 @@ In essence, this makes shots repeatable from a pressure standpoint. But it also 
     <text x="569" y="106">cup</text>
   </g>
 </svg>
-<figcaption>A gear pump carries fixed pockets of water around the outer casing walls; motor speed directly sets the flow rate.</figcaption>
 </figure>
 
 A gear pump changes the game entirely. Two interlocking gears trap fixed pockets of water between their teeth and the outer casing, carrying it cleanly from inlet to outlet while the meshing center prevents backflow. Because it is a true positive-displacement mechanism, counting rotations gives a direct proxy for the mass flow into the brew head. By adjusting the motor's speed, we can smoothly dial flow or pressure indirectly.
