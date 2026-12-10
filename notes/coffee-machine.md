@@ -198,10 +198,9 @@ One compound (red) starts extracting at 92 °C, the other (grey) from 70 °C on.
     <text x="79" y="408">Grey compound (&gt;70 °C)</text>
     <rect x="226" y="398" width="12" height="12" rx="2" fill="#d14334"/>
     <text x="243" y="408">Red compound (&gt;92 °C)</text>
-    <text x="390" y="408" opacity="0.75">Fill = volume · Darker = concentrated</text>
+    <text x="390" y="408" opacity="0.75">Fill = volume,   Opacity = concentration</text>
   </g>
 </svg>
-<figcaption>Thought experiment: grinding finer changes total extraction and concentration (smaller, darker cup), but below 92 °C the red compound never extracts—only raising the temperature unlocks it.</figcaption>
 </figure>
 
 Ultimately, temperature adds an advanced way to fine-tune the flavor profile. Theoretically. I'm not sure whether my current taste profile and workflow would be able to unlock that potential. But I finally got to understand the argument for being able to tweak the temperature.
@@ -616,10 +615,6 @@ The vibration pump comes with a distinct vibrating sound we commonly associate w
 Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for virtually any pressure profile, though repeating a shot precisely is hard. A pressure gauge on the brew head helps, yet it still relies on your feel and attention.
 
 <figure>
-<img src="/assets/images/coffee-machine-controller-meme.jpg" alt="Look at me. I am the controller now." style="display:block; width:100%; max-width:340px; margin:0 auto; border-radius:8px">
-</figure>
-
-<figure>
 <svg viewBox="0 0 610 165" role="img" aria-label="Control loop remix for a manual lever machine: you are both the controller and the actuator" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
   <defs>
     <marker id="cm-arr-you" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
@@ -639,7 +634,7 @@ Hot water goes into the chamber above the puck. The chamber closes and your pull
   <g fill="currentColor" text-anchor="middle">
     <text x="67" y="47" font-size="13" font-weight="bold">Target</text>
     <text x="67" y="65" font-size="11" opacity="0.75">tasty shot</text>
-    <text x="265" y="45" font-size="16" font-weight="bold" style="fill: var(--pico-primary, currentColor)">YOU</text>
+    <text x="265" y="45" font-size="16" font-weight="bold" style="fill: var(--pico-primary, currentColor)">Human</text>
     <text x="265" y="65" font-size="11" opacity="0.85">Controller (brain) + Actuator (biceps)</text>
     <text x="503" y="47" font-size="13" font-weight="bold">Lever → Puck</text>
     <text x="503" y="65" font-size="11" opacity="0.75">resistance &amp; flow</text>
@@ -648,6 +643,9 @@ Hot water goes into the chamber above the puck. The chamber closes and your pull
 </svg>
 </figure>
 
+<figure>
+<img src="/assets/images/coffee-machine-controller-meme.jpg" alt="Look at me. I am the controller now." style="display:block; width:100%; max-width:340px; margin:0 auto; border-radius:8px">
+</figure>
 
 Some lever machines have the option to preload a spring. The pulled shot will reach the pressures from the unloaded spring. Naturally, this is a declining pressure profile which goes well with the disintegrating puck across the shot. I would consider this a more adequate pressure profile than a flat 9 bar one.
 In essence, this makes shots repeatable from a pressure standpoint. But it also simplifies the workflow. Instead of carefully pulling throughout the ~30s shot, you pull once and then simply watch.
