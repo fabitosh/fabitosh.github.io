@@ -24,11 +24,18 @@ Light roasts often get pulled at 94–97 °C.
 Dark roasts might benefit from 88–92 °C to tame bitterness.
 
 #### Can't I compensate for that with my puck?
-At higher temperatures, more solubles can be extracted from the coffee. Can't I do the same by grinding finer and pulling a longer shot?
+Grinding finer and pulling a longer shot should also increase the extraction, why not do that instead of increasing the temperature?
 
-It took me a bit to realize why that isn't the same. Pulling longer at the lower temperature does also extract more, but not of the same solubles.
+It took me a bit to realize the difference. Increased extraction is not the same as the kind of the same solubles in the extract.
 We cannot influence the rate at which the _kinds_ of compounds get extracted without adjusting temperature. A different temperature might yield a different ratio of dissolved compounds.
 Hotter water tends to dissolve specific sugars, aromatic oils, and heavier compounds more rapidly.
+
+I am not sure how coffee grounds are composed, but the following made up thought experiment seems sensible to me:
+One compound (red) starts extracting at 92 degrees, the other (grey) from 70 degrees on. We can have fine, medium and coarse grind settings as well as 88, 93 and 96 degrees brew temperature. How will our extraction look like?
+
+> make 3x3 grid with x: grind setting, y: temperature. for each cell have one image of the resulting cup. 
+> to visualize the grounds on the header row: use 3, 5, 8 circles of equal total area. each circle is half black, half red.
+> to visualize the resulting cup: separate the grey and red contributions to it. with larger resulting volume the intensity of the color is diluted down. 
 
 Ultimately, temperature adds an advanced way to fine-tune the flavor profile. Theoretically. I'm not sure whether my current taste profile and workflow would be able to unlock that potential. But I finally got to understand the argument for being able to tweak the temperature.
 
@@ -45,9 +52,9 @@ With the argument made on why we want a smart coffee machine, how can we achieve
 #### Controls
 Coffee nerds have likely heard of a PID controller. In the coffee world they are mostly associated with temperature control. The PID parametrization determines how the heating element should behave when it is off the target temperature. Say, if I want 93 °C but currently measure 40 °C, it makes sense to go full throttle. If we measure 92 °C, we heat more cautiously. There is more nuance to that; if you are curious, watch [Brian Douglas's brief introduction to PID control](https://www.youtube.com/watch?v=UR0hOmjaHp0). For our purpose here, this is sufficient. Generalized, a control loop has:
 
-- a target variable: 93 °C, 9 bar, 1 mL/s
+- a target variable
 - a proxy for the current state: a thermocouple in the brew head, a pressure sensor in the brew head, a flowmeter
-- an actuator: the thermoblock, a pump, also the pump
+- an actuator that can influence our state
 
 <figure>
 <svg viewBox="0 0 610 235" role="img" aria-label="Closed control loop showing target variable, controller, actuator, brew head, and feedback sensor with coffee machine examples" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
@@ -82,7 +89,7 @@ Coffee nerds have likely heard of a PID controller. In the coffee world they are
   </g>
   <!-- Box labels -->
   <g fill="currentColor" text-anchor="middle">
-    <text x="66" y="49" font-size="13" font-weight="bold">Target</text>
+    <text x="66" y="49" font-size="13" font-weight="bold">Target State</text>
     <text x="66" y="67" font-size="11" opacity="0.8">93 °C</text>
     <text x="66" y="82" font-size="11" opacity="0.8">9 bar</text>
     <text x="66" y="97" font-size="11" opacity="0.8">1 mL/s</text>
@@ -94,7 +101,7 @@ Coffee nerds have likely heard of a PID controller. In the coffee world they are
     <text x="381" y="97" font-size="11" opacity="0.8">Pump</text>
     <text x="534" y="64" font-size="13" font-weight="bold">Brew head</text>
     <text x="534" y="81" font-size="11" opacity="0.75">water + puck</text>
-    <text x="342" y="161" font-size="13" font-weight="bold">Sensor (proxy)</text>
+    <text x="342" y="161" font-size="13" font-weight="bold">Sensor</text>
     <text x="342" y="179" font-size="11" opacity="0.8">Thermocouple</text>
     <text x="342" y="194" font-size="11" opacity="0.8">Pressure sensor</text>
     <text x="342" y="209" font-size="11" opacity="0.8">Flowmeter</text>
@@ -107,6 +114,9 @@ Coffee nerds have likely heard of a PID controller. In the coffee world they are
 </figure>
 
 The examples in the plot above lead us to the two prevalent modes in "smart" (well, digitalized?) coffee brewing.
+
+> [!note]
+> We are not properly addressing the interplay of pressure and flow here in an attempt to not explode the article. We have a non-steady (changes over time), open (inflows and outflows) system in the brew head. For example, if we want to increase the pressure, we have to pump water faster into the brew head than it leaves the puck. This is just physics, not really a differentiator in between machines.
 
 ##### Pressure Control
 Here we define which pressure we want to have in our brew head.
@@ -373,11 +383,13 @@ On its own, the pump is quite dumb and would reach higher pressures, so it is re
 <figcaption>Typical vibration pump pressure profile with a slow initial build-up followed by a flat 9 bar plateau set by the OPV.</figcaption>
 </figure>
 
-This mechanism can—and mostly does—work without any control loop at all, relying solely on that fixed mechanical OPV.
+This mechanism can, and mostly does in regular machines, work without any control loop at all, relying solely on that fixed mechanical OPV.
 
 That does not mean vibration pumps are stuck being dumb, though. Two ways exist to bring active pressure (and flow) control to them:
-- **Modulating the pump directly**: Because a vibration pump runs on AC mains pulses (50/60 Hz), electronics can chop or skip individual pulses (phase-angle or pulse-burst control) to vary pumping output continuously in real time. Paired with pressure or flow sensors, this enables full profiling on inexpensive hardware—though you keep the characteristic vibration-pump buzz.
-- **Adding a proportional valve**: Instead of throttling the pump itself, an electronically actuated valve dynamically regulates pressure or flow downstream (effectively an adaptive version of the fixed OPV).
+- Modulating the pump directly: A vibration pump runs on AC mains pulses (50/60 Hz). Electronics can chop or skip individual pulses to vary pumping output continuously in real time. Paired with pressure or flow sensors, this enables full profiling on inexpensive hardware.
+- Adding a proportional valve: Instead of throttling the pump itself, an electronically actuated valve dynamically regulates pressure or flow downstream (effectively an adaptive version of the fixed OPV).
+
+The vibration pump comes with a distinct vibrating sound we commonly associate with coffee machines. The concepts introduced below tend to have a calmer noise profile.
 ##### Biceps Pumps aka Lever Machines
 
 <figure>
@@ -438,6 +450,8 @@ That does not mean vibration pumps are stuck being dumb, though. Two ways exist 
 <figcaption>In a lever machine, a piston directly pressurizes water in a chamber above the puck—driven either by your arm or by a preloaded spring.</figcaption>
 </figure>
 
+> adjust the plot so that the arrow connecting the lever mechanism goes straight and horizontally into the brew head box. e.g. move the three boxes on the right further down.
+
 Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for virtually any pressure profile, though repeating a shot precisely is hard—a pressure gauge on the brew head helps, yet it still relies on your feel and attention.
 
 <figure>
@@ -467,8 +481,9 @@ Hot water goes into the chamber above the puck. The chamber closes and your pull
     <text x="384" y="149" font-size="11" opacity="0.75">Feedback: arm feel + watching the extraction</text>
   </g>
 </svg>
-<figcaption>Look at me. You are the controller now.</figcaption>
+<figcaption>Look at me. I am the controller now.</figcaption>
 </figure>
+
 
 Some lever machines have the option to preload a spring. The pulled shot will reach the pressures from the unloaded spring. Naturally, this is a declining pressure profile which goes well with the disintegrating puck across the shot. I would consider this a more adequate pressure profile than a flat 9 bar one.
 In essence, this makes shots repeatable from a pressure standpoint. But it also simplifies the workflow. Instead of carefully pulling throughout the ~30s shot, you pull once and then simply watch.
@@ -553,7 +568,7 @@ In essence, this makes shots repeatable from a pressure standpoint. But it also 
   <!-- Outlet -->
   <path d="M228 94 H346" fill="none" stroke="currentColor" stroke-width="1.5"/>
   <text x="284" y="112" fill="currentColor" font-size="10.5" opacity="0.8" text-anchor="middle">Outlet (high P)</text>
-  <text x="284" y="128" font-size="10.5" font-weight="bold" text-anchor="middle" style="fill: var(--pico-primary, currentColor)">RPM ∝ flow</text>
+  <text x="284" y="128" font-size="10.5" font-weight="bold" text-anchor="middle" style="fill: var(--pico-primary, currentColor)">rotation speed ∝ flow</text>
   <!-- Downstream chain -->
   <g fill="none" stroke="currentColor" stroke-width="1.4">
     <rect x="370" y="66" width="74" height="56" rx="6"/>
@@ -575,32 +590,38 @@ In essence, this makes shots repeatable from a pressure standpoint. But it also 
 </svg>
 <figcaption>A gear pump carries fixed pockets of water around the outer casing walls; motor speed directly sets the flow rate.</figcaption>
 </figure>
+> On the Outlet arrow we need the same style as on the inlet one. Have Outlet above the arrow, high P below it.
 
-A gear pump changes the game entirely. Two interlocking gears trap fixed pockets of water between their teeth and the outer casing, carrying it cleanly from inlet to outlet while the meshing center prevents backflow. Because it is a true positive-displacement mechanism, counting rotations gives a direct proxy for how much water has been delivered into the brew head (modulo minor internal leakage at high pressure). By adjusting the DC motor's speed (RPM), we can smoothly dial flow or pressure up and down in real time.
+A gear pump changes the game entirely. Two interlocking gears trap fixed pockets of water between their teeth and the outer casing, carrying it cleanly from inlet to outlet while the meshing center prevents backflow. Because it is a true positive-displacement mechanism, counting rotations gives a direct proxy for the mass flow into the brew head. By adjusting the motor's speed, we can smoothly dial flow or pressure indirectly.
 
-Traditional commercial _rotary vane pumps_ also show up in smart machines—usually paired with a proportional valve or a variable-speed drive—prized for quiet, continuous-duty operation. For direct volumetric flow control, though, gear pumps are the cleaner mechanical fit.
+
+### Pump conclusions?
+I don't know whether there are performance differences between the machines. My hunch from looking at reviews is that they can all get the job done if engineered properly. My take is:
+- vibration pump: the standard, noise we associate with coffee machines.
+- lever: allows for a smaller machine design. fun, but less convenient as you do more work.
+- gear/rotary pumps: premium experience
 
 ### Observability
-The geek in me would love to get all data of how the extraction went. Either with a well done app or with an open API to the machine.
+The geek in me would love to get all data of how the extraction went. Either with a well done app or with an open API to the machine. 
 
 ### Where the Bambino already excels
 Big reasons why I chose the Bambino and what I do not intend on changing:
-- I want to be able to have a spontaneous espresso. The Bambino claims to be ready in 3 seconds, though the portafilter isn't preheated yet—with a quick blank shot to warm it up, I'm still drinking within ~3 minutes (a ceiling I want to keep).
-- Small footprint. Kitchen space is limited. Within 35cm width and 40cm depth.
+- I want to be able to have a spontaneous espresso. The Bambino claims to be ready in 3 seconds, though the portafilter isn't preheated yet. With a quick blank shot to warm it up, I'm still drinking within ~3 minutes (a ceiling I want to keep).
+- Small footprint. Kitchen space is limited. Within 35cm width and 40cm depth. Smaller preferred. The bambino is
 - Latte art is fun. An integrated steam wand is a big plus, but not a strict must. By now more standalone foam solutions exist as well though. I would consider the combination of two machines. But then the coffee machine would for sure need to be on the smaller side.
 
 ### Machines on my radar
-With Steam Wand
-- [Odyssey Argos](https://www.odysseyespresso.com/): US-based. Convertible **direct / spring lever** machine (ships with 6 bar and 8 bar spring options, or runs springless). Compact width (~15 cm, ~43 cm deep), ~5 min heat-up, optional Bluetooth pressure transducer for observability.
-- [Decent Espresso DE1](https://decentespresso.com/): Hong Kong-based (American founder), established and benchmark-setting. Uses **dual digitally modulated vibration pumps** for real-time pressure, flow, and temperature profiling plus deep telemetry and an open ecosystem. Slightly too big (~23 × 48 cm incl. portafilter) and expensive.
-- [Zuriga T2](https://zuriga.com/): Swiss-made. Uses a **rotary pump paired with a proportional valve** for app-driven pressure/flow profiling, plus integrated **brew-by-weight**. At ~34 × 39 cm it technically barely fits my footprint limit on paper, though it is tight in practice—and very expensive.
+I include the location of each company as many brands behind it are quite small. With issues, I think it's helpful being close to the main market.
 
-Without milk steaming
-- [Meticulous Espresso](https://meticuloushome.com/): US-based. Robotic **motorized piston** (smart lever with no pump and no water tank) offering full pressure/flow programmability and an integrated Acaia scale (**brew-by-weight**).
-	- refill water into the open heated chamber for every cup
-	- no milk steam
-	- involvement and hype from influencers makes me meh.
-- [Roxy](https://roxy-espresso.com/): Germany-based. Compact footprint, under 2 min heat-up, uses a **digitally controlled vibration pump** for full pressure and flow profiling—including a "Barista Assistant" flow-limiting mode built to save imperfectly ground shots.
-	- no milk steam
+With Steam Wand
+- [Odyssey Argos](https://www.odysseyespresso.com/): US-based. Convertible direct / spring lever machine (ships with 6 bar and 8 bar spring options, or runs springless). Compact width (~15 cm, ~43 cm deep), ~5 min heat-up, optional Bluetooth pressure transducer for observability.
+- [Zuriga T2](https://zuriga.com/): Swiss-made. Uses a rotary pump (similar to a gear pump) paired with a proportional valve. Integrated scale. At ~34 × 39 cm it barely fits my footprint limit. Very pretty and expensive. No open API.
+- [Decent Espresso DE1](https://decentespresso.com/): Hong Kong-based, established brand and benchmark-setting. Uses dual digitally modulated vibration pumps for real-time pressure, flow, and temperature profiling plus deep telemetry and an open ecosystem. Slightly too big (~23 × 48 cm incl. portafilter) and expensive.
+
+Options without milk steaming
+- [Roxy](https://roxy-espresso.com/): Germany-based. Compact footprint, under 2 min heat-up, uses a controlled vibration pump for full pressure and flow profiling.
+- [Meticulous Espresso](https://meticuloushome.com/): US-based. Robotic motorized piston (in essence a non-manual lever system) offering full pressure/flow programmability and an integrated scale.
+	- Requires to refill water into the open heated chamber for every cup. 
+	- Involvement and hype from potentially bought influencers make me cautious. 
 
 
