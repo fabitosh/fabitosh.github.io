@@ -4,7 +4,7 @@ btime: 2026-12-09
 layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
-status: scribble
+status: completed
 tags:
   - kitchen
   - tech
@@ -351,6 +351,8 @@ We get a new bag of beans and grind our first shot too coarse. The machine will 
 
 This won't make the perfect cup, but it will taste better than the one where we stubbornly keep the pressure high. It's still important to monitor the resulting pressure and adjust the grind setting for the next shot.
 
+To run flow control, the machine needs to measure flow somewhere—so why not just use a scale under the cup?
+
 #### Connected Coffee Scale
 Measuring the flow in the coffee cup is quite straightforward. We take one of the many Bluetooth scales and derive the weight over time $\frac{\Delta m}{\Delta t}$. I would expect this feedback to be too slow though. With my Bambino it takes over 10s between the pump starting and the first coffee drip landing in my cup. We need to measure earlier in the chain.
 
@@ -393,7 +395,7 @@ Measuring the flow in the coffee cup is quite straightforward. We take one of th
 </figure>
 
 > [!note]
-> Brew-by-weight is a term that also often pops up in this broader context. With the Bambino I can have a shot run for a certain amount of time (say 30s) and have the pump turn off after. Brew-by-weight uses the measured weight in the coffee cup as a trigger. This is where the bluetooth scale can come in handy. Some machines already have an integrated scale, too.
+> Brew-by-weight is a term that also often pops up in this broader context. With the Bambino I can have a shot run for a certain amount of time (say 30s) and have the pump turn off after. Brew-by-weight uses the measured weight in the coffee cup as a trigger. This is where the Bluetooth scale can come in handy. Some machines already have an integrated scale, too.
 
 ### Pumping mechanisms
 
@@ -498,7 +500,7 @@ Which mechanisms exist to pressurize our hot water into the brew head?
 </svg>
 </figure>
 
-The cheapest mechanism, prevalent in entry- to mid-level home machines. An AC coil pulls a spring-loaded piston back and forth 50–60 times per second, while two one-way check valves ensure water only moves forward. They closing on each return stroke so the pressurized water cannot flow back toward the tank. Because each stroke delivers far less water as back-pressure builds, counting pump cycles does not tell you the flow rate (unlike a gear pump below).
+The cheapest mechanism, prevalent in entry- to mid-level home machines. An AC coil pulls a spring-loaded piston back and forth 50–60 times per second, while two one-way check valves ensure water only moves forward. They close on each return stroke so the pressurized water cannot flow back toward the tank. Because each stroke delivers far less water as back-pressure builds, counting pump cycles does not tell you the flow rate (unlike a gear pump below).
 It typically takes a few seconds naturally, or up to ~7–10 s with built-in low-pressure pre-infusion to reach 9 bar.
 On its own, the pump is quite dumb and would reach higher pressures, so it is restricted by a passive overpressure valve (OPV) at around 9 bar.
 
@@ -650,7 +652,7 @@ Hot water goes into the chamber above the puck. The chamber closes and your pull
 </figure>
 
 Some lever machines have the option to preload a spring. The pulled shot will reach the pressures from the unloaded spring. Naturally, this is a declining pressure profile which goes well with the disintegrating puck across the shot. I would consider this a more adequate pressure profile than a flat 9 bar one.
-In essence, this makes shots repeatable from a pressure standpoint. It also simplifies the workflow compared to the manual mode. Instead of carefully pulling throughout the ~30s shot, you pull once and then simply watch.
+In essence, this makes shots repeatable from a pressure standpoint. It also simplifies the workflow compared to the manual mode. Instead of carefully pulling throughout the ~30s shot, you pull once and then simply watch. That said, because the spring applies a fixed declining force curve, it still won't save an overly coarse grind—just like pressure control, the piston will simply drop faster.
 
 <figure>
 <svg viewBox="0 0 610 250" role="img" aria-label="Brew head pressure over time for a preloaded spring lever machine: low-pressure pre-infusion, sharp peak at 9 bar, then gradual decline as the spring unloads" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
@@ -755,16 +757,15 @@ In essence, this makes shots repeatable from a pressure standpoint. It also simp
 </figure>
 
 A gear pump is again closer to the vibration pump. Two interlocking gears trap fixed pockets of water between their teeth and the outer casing, carrying it cleanly from inlet to outlet while the meshing center prevents backflow. Because it is a true positive-displacement mechanism, counting rotations gives a direct proxy for the mass flow into the brew head. By adjusting the motor's speed, we can smoothly dial flow or pressure indirectly.
-Rotary pumps have similar characteristics, but are a bit harder to explain.
 
-#### How do you got to pump it up?
+#### So, how do you pump it up?
 I don't know whether there are performance differences between the machines. My hunch from looking at reviews is that they can all get the job done well if engineered properly. My take is:
 - vibration pump: the standard, noise we associate with coffee machines.
 - lever: allows for a smaller machine design. fun, but less convenient as you do more work. many people enjoy this workflow and actually appreciate the inconvenience. 
-- gear/rotary pumps: premium experience. reliable, integrated flow sensing proxy due to minimal backflush.
+- gear pumps: premium experience. reliable, integrated flow sensing proxy due to minimal backflow.
 
 ## Observability
-The geek in me would love to get all data of how the extraction went. Either with a well done app or with an open API to the machine. 
+The geek in me would love to get all data of how the extraction went. Either with a well done app or with an open API to the machine. Especially when flow control rescues a coarse grind, seeing the resulting pressure curve is how you know to adjust the grinder next time.
 
 ## Where the Bambino already excels
 Big reasons why I chose the Bambino and what I do not intend on changing:
@@ -777,14 +778,17 @@ I include the location of each company as many brands behind it are quite small.
 
 With Steam Wand
 - [Odyssey Argos](https://www.odysseyespresso.com/): US-based. Convertible direct / spring lever machine (ships with 6 bar and 8 bar spring options, or runs springless). Compact width (~15 cm, ~43 cm deep), ~5 min heat-up, optional Bluetooth pressure transducer for observability.
-- [Zuriga T2](https://zuriga.com/): Swiss-made. Uses a rotary pump (similar to a gear pump) paired with a proportional valve. Integrated scale. At ~34 × 39 cm it barely fits my footprint limit. Very pretty and expensive. No open API.
-- [Decent Espresso DE1](https://decentespresso.com/): Hong Kong/US-based, established brand and benchmark-setting. Uses dual digitally modulated vibration pumps for real-time pressure, flow, and temperature profiling plus deep telemetry and an open ecosystem. Slightly too big (~23 × 48 cm incl. portafilter) and expensive.
+- [Zuriga T2](https://zuriga.com/): Swiss-made. Uses a rotary pump paired with a proportional valve. Integrated scale. At ~34 × 39 cm it barely fits my footprint limit. Very pretty and expensive. No open API.
+- [Decent Espresso DE1](https://decentespresso.com/): Hong Kong/US-based, established brand and benchmark-setting. Uses dual digitally modulated vibration pumps for real-time pressure, flow, and temperature profiling plus deep telemetry and an open ecosystem. Slightly too deep (~23 × 48 cm) and expensive.
 
 Options without milk steaming
 - [Roxy](https://roxy-espresso.com/): Germany-based. Compact footprint, under 2 min heat-up, uses a controlled vibration pump for full pressure and flow profiling.
 - [Meticulous Espresso](https://meticuloushome.com/): US-based. Robotic motorized piston (in essence a non-manual lever system) offering full pressure/flow programmability and an integrated scale.
 	- Requires refilling water into the open heated chamber for every cup.
 	- Involvement and hype from potentially bought influencers make me cautious.
+
+## So, am I upgrading?
+Not yet. I enjoy my Bambino coffee and am probably the limiting factor as barista. Each of the machines above has its appeal, but not without drawbacks compared to the Bambino. I'll let it brew a bit longer. 
 
 ---
 
