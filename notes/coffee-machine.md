@@ -616,6 +616,10 @@ The vibration pump comes with a distinct vibrating sound we commonly associate w
 Hot water goes into the chamber above the puck. The chamber closes and your pulling of the lever determines the pressure in the brew head. This allows for virtually any pressure profile, though repeating a shot precisely is hard. A pressure gauge on the brew head helps, yet it still relies on your feel and attention.
 
 <figure>
+<img src="/assets/images/coffee-machine-controller-meme.jpg" alt="Look at me. I am the controller now." style="display:block; width:100%; max-width:340px; margin:0 auto; border-radius:8px">
+</figure>
+
+<figure>
 <svg viewBox="0 0 610 165" role="img" aria-label="Control loop remix for a manual lever machine: you are both the controller and the actuator" style="display:block; width:100%; max-width:610px; margin:0 auto; font-family:inherit">
   <defs>
     <marker id="cm-arr-you" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
@@ -642,7 +646,6 @@ Hot water goes into the chamber above the puck. The chamber closes and your pull
     <text x="384" y="149" font-size="11" opacity="0.75">Feedback: arm feel + watching the extraction</text>
   </g>
 </svg>
-<figcaption>Look at me. I am the controller now.</figcaption>
 </figure>
 
 
