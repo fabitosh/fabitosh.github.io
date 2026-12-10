@@ -11,7 +11,7 @@ tags:
 title: "A Smart Coffee Machine for a Dumb Barista?"
 ---
 
-I have been rocking a [Sage Bambino Plus](https://www.sageappliances.com/eu/en/products/espresso/bes500.html) since 2023. Before that, I owned and enjoyed the manual process using a [ROK Espresso GC](https://www.rok.coffee/espressogc). Apparently my new coffee grinder "surpasses" my coffee machine. As in, my machine is supposedly the limiting factor for 🌟 even better 🌈 coffee. Well, at least assuming I am a flawless barista. In [Coffee](/notes/coffee/), which I wrote a few years ago, my take on the coffee machine was quite a straightforward one. Which nuances exist?
+I have been rocking a [Sage Bambino Plus](https://www.sageappliances.com/eu/en/products/espresso/bes500.html) since 2023. Apparently my new coffee grinder "surpasses" my coffee machine. As in, my machine is supposedly the limiting factor for 🌟 even better 🌈 coffee. At least assuming I am a flawless barista. In [Coffee](/notes/coffee/), which I wrote a few years ago, my take on the coffee machine was quite a straightforward one. Which nuances exist?
 
 Why would I need a different coffee machine beyond the Bambino?
 
