@@ -13,6 +13,7 @@ const photographyImages = fg.sync(['assets/photography/**/*.jpg', '!**/_site']).
 export default async function (eleventyConfig) {
     // Repo-internal markdown that must not become public pages
     eleventyConfig.ignores.add("README.md");
+    eleventyConfig.ignores.add("AGENTS.md");
     eleventyConfig.ignores.add("obsidian_sync/**");
     eleventyConfig.ignores.add(".prompts/**");
 
