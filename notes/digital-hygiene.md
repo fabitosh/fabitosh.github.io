@@ -341,7 +341,7 @@ For the localized 2FAs I choose between:
 
 Checking that setup (backed by a printed offline sheet of recovery codes) against realistic failure cases:
 
-| What is lost or breached | Why it holds |
+| Scenario | Why it holds |
 | --- | --- |
 | Lost phone | Biometrics + remote locking option |
 | Lost laptop | Disk encryption, login password, and session timeouts / remote logout |
