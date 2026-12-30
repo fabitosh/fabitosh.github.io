@@ -11,7 +11,7 @@ tags:
 title: "Taking a Shower for My Digital Hygiene"
 ---
 
-With the steady stream of data breaches and datasets containing my PII, it's a good time to go over my online security.
+With the steady stream of data breaches and datasets containing personal data, it's a good time to go over my online security.
 
 This covers both everyday account security and developer secrets on my laptop, with a focus on dangers from coding agents that run in the shell.
 
@@ -32,7 +32,7 @@ Before looking at breaches and tools, it helps to have a rough mental model of w
 
 With a basic password login, proving identity comes down to a single shared secret. The problem is that anyone on the internet can knock on that same server and try guessing—or replaying—leaked passwords from anywhere in the world.
 
-Adding a **second factor (2FA)** puts another gate in front of the server. Even if a remote attacker has the right password, logging in also requires something else: an SMS code (needs the phone), an email code, a rotating code from an authenticator app (TOTP, often gated by Face ID or a PIN), a passkey (stored in software/cloud or on dedicated hardware), or an offline recovery key.
+Adding a **second factor (2FA)** puts another gate in front of the server. Even if a remote attacker has the right password, logging in also requires something else: an SMS code (needs the phone), an email code, a rotating 6-digit code from an authenticator app (often gated by Face ID or a PIN), a passkey (stored in software/cloud or on dedicated hardware), or an offline recovery key.
 
 <figure>
 <svg viewBox="0 0 640 306" role="img" aria-label="Diagram of basic authentication: a legitimate user proves identity with email, password, and a second factor to reach a server, while a remote attacker attempting to guess the password is blocked by the 2FA layer listing SMS, email, authenticator app, passkeys, and recovery keys." style="display:block; width:100%; max-width:640px; margin:0 auto; font-family:inherit">
@@ -77,7 +77,7 @@ Adding a **second factor (2FA)** puts another gate in front of the server. Even 
   <g fill="currentColor" font-size="10.1">
     <text x="180" y="184">• SMS <tspan opacity="0.62">(needs phone)</tspan></text>
     <text x="180" y="203">• Email <tspan opacity="0.62">(one-time code or link)</tspan></text>
-    <text x="180" y="222">• Authenticator app <tspan opacity="0.62">(TOTP, Face ID / PIN)</tspan></text>
+    <text x="180" y="222">• Authenticator app <tspan opacity="0.62">(6-digit codes, Face ID / PIN)</tspan></text>
     <text x="180" y="241">• Passkey <tspan opacity="0.62">(software/cloud or hardware)</tspan></text>
     <text x="180" y="260">• Recovery keys <tspan opacity="0.62">(offline backup)</tspan></text>
   </g>
@@ -117,6 +117,25 @@ Adding a **second factor (2FA)** puts another gate in front of the server. Even 
 </svg>
 <figcaption>A server verifies identity in layers. A second factor stops a remote attacker who only guessed or replayed a password.</figcaption>
 </figure>
+
+### Rating the 2FA Methods
+
+Not all second factors protect equally. Comparing them across password guessing, phishing proxies, carrier/inbox dependency, lockout risk, and daily friction shows why no single method fits every account:
+
+| Method | Stops password guessing | Resists phishing proxy | Independent of carrier / inbox | Survives lost device | Daily friction |
+| --- | --- | --- | --- | --- | --- |
+| **SMS** | Yes | No | No (SIM swap, unencrypted) | Tied to phone number | Low |
+| **Email code / link** | Yes | No | No (depends on inbox security) | Yes, if inbox is accessible | Low |
+| **Authenticator app** | Yes | No | Yes | Only if seeds are backed up | Medium |
+| **Synced passkey** | Yes | Yes | Yes (tied to vault security) | Yes (synced across devices) | Very low |
+| **Hardware passkey (YubiKey)** | Yes | Yes | Yes (key never leaves chip) | Needs backup key or recovery codes | Medium–high |
+| **Recovery codes** *(backup)* | N/A | No | Yes (offline paper/vault) | Built for device loss | Emergency only |
+
+Three trade-offs stand out beyond phishing:
+
+- **Third-party attack surface:** SMS depends on a telecom carrier that can be social-engineered into porting a number (SIM swapping), and the messages are unencrypted. Email 2FA is only as strong as the inbox—and becomes circular when the protected service *is* the email account.
+- **Lockout risk vs. isolation:** Security also means not locking myself out. An unbacked-up authenticator app or a single YubiKey without printed recovery codes turns a broken phone or lost key into a permanent lockout. Synced passkeys trade strict hardware isolation for painless recovery across devices.
+- **The weakest-link rule:** Enabling a YubiKey while leaving SMS or email active as a fallback downgrades the account to the weakest enabled option, because an attacker simply picks the weaker path at login.
 
 ### The Recovery Shortcut
 
@@ -252,7 +271,7 @@ With **classic 2FA** (SMS, email, or an authenticator app), the 6-digit code is 
   <!-- Divider -->
   <line x1="16" y1="172" x2="624" y2="172" stroke="currentColor" stroke-width="1" stroke-opacity="0.16"/>
   <!-- Panel 2: Passkey -->
-  <text x="16" y="198" fill="currentColor" font-size="11.5" font-weight="700">B. Passkey (FIDO2 / WebAuthn)</text>
+  <text x="16" y="198" fill="currentColor" font-size="11.5" font-weight="700">B. Passkey</text>
   <text x="624" y="198" fill="currentColor" font-size="10.2" font-weight="600" text-anchor="end">Phishing-resistant</text>
   <!-- Me -->
   <g transform="translate(46, 268)">
@@ -313,105 +332,81 @@ With **classic 2FA** (SMS, email, or an authenticator app), the 6-digit code is 
 <figcaption>Classic 2FA codes can be proxied live by a fake server. Passkeys verify the domain cryptographically and refuse to sign for a lookalike.</figcaption>
 </figure>
 
-### Rating the 2FA Methods
-
-Phishing resistance is only one dimension. Comparing 2FA methods across carrier/inbox dependency, local compromise, lockout risk, and daily friction shows why no single method fits every account:
-
-| Method | Stops password guessing | Resists phishing proxy | Independent of carrier / inbox | Survives lost device | Daily friction |
-| --- | --- | --- | --- | --- | --- |
-| **SMS** | Yes | No | No (SIM swap, unencrypted) | Tied to phone number | Low |
-| **Email code / link** | Yes | No | No (depends on inbox security) | Yes, if inbox is accessible | Low |
-| **Authenticator app (TOTP)** | Yes | No | Yes | Only if seeds are backed up | Medium |
-| **Synced passkey** | Yes | Yes | Yes (tied to vault security) | Yes (synced across devices) | Very low |
-| **Hardware passkey (YubiKey)** | Yes | Yes | Yes (key never leaves chip) | Needs backup key or recovery codes | Medium–high |
-| **Recovery codes** *(backup)* | N/A | No | Yes (offline paper/vault) | Built for device loss | Emergency only |
-
-Three trade-offs stand out beyond phishing:
-
-- **Third-party attack surface:** SMS depends on a telecom carrier that can be social-engineered into porting a number (SIM swapping), and the messages themselves are unencrypted. Email 2FA is only as strong as the inbox—and becomes circular when the protected service *is* the email account.
-- **Lockout risk vs. isolation:** Security also means not locking myself out. An unbacked-up TOTP app or a single YubiKey without printed recovery codes turns a broken phone or lost key into a permanent lockout. Synced passkeys trade strict hardware isolation for painless recovery across devices.
-- **The weakest-link rule:** Enabling a YubiKey while leaving SMS or email active as a fallback downgrades the account to the weakest enabled option, because an attacker simply chooses the weaker path at login.
-
 ## When a Random Online Shop Gets Breached
 
-The main risk from a single leaked database at a minor shop tends to be less about which purchases I made there.
+The main risk from a leaked database at a minor shop tends to be less about which purchases I made there.
 
-Automated scripts take the leaked info and test it against high-value targets: email providers, banks, cloud accounts, and major shops. Even without a password, leaked PII can be enough to impersonate me. Banks often ask for an address and date of birth to "ensure" they are really talking to me. A leaked plaintext password hopefully won't happen anymore these days (the absolute minimum of security is salted, hashed passwords on the server).
+Automated scripts test the leaked credentials against high-value targets: email providers, banks, cloud accounts, and major shops. Even without a password, leaked personal details can be enough to impersonate me—banks still routinely ask for an address and date of birth to "verify" identity. A leaked plaintext password hopefully won't happen anymore these days (the bare minimum is salted, hashed passwords on the server).
 
-If I use the same email login everywhere, multiple leaks are easy to stitch together into a single, more complete (and thus more dangerous) profile. These tend to end up with spam distributors (be it phone or email). I am especially annoyed about phone spam.
-
-That combined profile can not only be used to deceive a bank, but also me. Phishing gets far more targeted. Since email addresses double as both username and account-recovery channel, the inbox is an obvious next target for bad actors. Following a malicious link from my inbox risks handing over a plaintext password to a fake website—and because the attackers already hold personal details about me, the site can look extremely authentic. Phone numbers are rarely protected in leaks and open another attack vector: SMS-based 2FA can be defeated via SIM swapping or social engineering, and real-time phishing proxies can forward even a 6-digit authenticator code straight into the legitimate login page.
+When the same email address is used everywhere, separate leaks are easy to stitch into a single, far more dangerous profile. That profile feeds spam lists (especially phone spam, which I find infuriating) and makes targeted phishing look genuinely authentic, since attackers already know real details about me.
 
 ## Living With Breaches as a Given
 
-I cannot stop third-party services from getting breached. What I can do is contain the spread and be deliberate about who has which data about me.
+I cannot stop third-party services from getting breached. What I can do is contain the spread and be deliberate about who gets which data about me.
 
 ### Unique Passwords With Bitwarden
 
-A password manager is the baseline defense against credential stuffing. Every account gets its own random password, so a leaked password is useless anywhere else. I use [Bitwarden](https://bitwarden.com/) (open-source, end-to-end encrypted). They recently brought in a new CEO with a private-equity and M&A background, which sparked a lot of speculation about an eventual exit. Not sure whether they would still be my unconditional recommendation.
+A password manager is the baseline defense against credential stuffing: every account gets its own random password, so a leak cannot cascade. I use [Bitwarden](https://bitwarden.com/) (open-source, end-to-end encrypted). They recently brought in a new CEO with a private-equity and M&A background, which sparked speculation about an eventual exit—not sure whether they would still be my unconditional recommendation.
 
 Two baseline settings matter for the vault itself:
-- Argon2id as the KDF algorithm, rather than the older PBKDF2 default. This raises the cost of offline brute-forcing if an encrypted vault copy ever leaked.
+- Argon2id for key derivation, rather than the older PBKDF2 default, raising the cost of offline brute-forcing if an encrypted vault copy ever leaked.
 - A strong, unique master passphrase that is not reused anywhere else.
 
 ### Owning a Custom Domain
 
-An email address acts as a de facto internet ID. When everything runs through a `@gmail.com` address, that identity is tied to Google. A common argument against Gmail is that an automated suspension—with no guaranteed escalation path to a human—can wipe out an account overnight. Realistically, that is a negligible risk for me, not something I lose sleep over.
+An email address acts as a de facto internet ID. When everything runs through a `@gmail.com` address, that identity is tied to Google. A common argument against Gmail is that an automated suspension—with no guaranteed escalation to a human—can wipe out an account overnight. Realistically, that is a negligible risk for me, not something I lose sleep over.
 
-The more practical reason I use a custom domain (hosted on [Fastmail](https://www.fastmail.com/)) is portability. Owning the domain means I am free to switch mail providers without migrating hundreds of logins.
+The more practical reason I use a custom domain (hosted on [Fastmail](https://www.fastmail.com/)) is portability: switching mail providers is a DNS change rather than migrating hundreds of logins.
 
 ### Random Aliases With Fastmail Masked Email
 
-Instead of handing out my primary email address, Fastmail's Masked Email feature generates a unique random address per service (`random.word1234@mydomain.tld`). The password manager keeps track of which address belongs where. If I start receiving spam or phishing, it is clear where it came from and that single alias can be disabled without side effects.
+Instead of handing out my primary email address, Fastmail's Masked Email feature generates a unique random address per service (`random.word1234@mydomain.tld`), tracked automatically by the password manager. If spam or phishing hits an alias, it is immediately clear who leaked it, and that address can be disabled in one click without side effects.
 
-In Gmail I used its built-in plain `+` addressing (`gmailname+service@gmail.com`) for a rough separation. Though this can be trivially stripped and the core email address identified.
+In Gmail I used built-in `+` addressing (`gmailname+service@gmail.com`) for rough separation, though that can be trivially stripped to expose the core address.
 
 ### Withholding the Phone Number
 
-Countless signup forms ask for a phone number—often marking the field as required without any real reason. Unlike an email address, a phone number is painful to rotate and shows up in plain text in data leaks. In practice, I have mostly handed out fake phone numbers over the past years whenever no delivery courier or real verification actually needs to reach me, without running into issues. That cuts down phone spam, cross-breach linking, and SMS-based social engineering all at once.
+Countless signup forms mark a phone number as required without any good reason. Unlike an email address, a phone number is painful to rotate and shows up in plaintext in leaks. Over the past years I have mostly handed out fake phone numbers whenever no delivery courier or real verification needs to reach me, without running into issues—cutting down phone spam, cross-breach linking, and SMS-based attacks at once.
 
 ## Passkeys, YubiKey, and Single Points of Failure
 
-Unique passwords and masked emails contain *service-side* breaches, but they still leave me vulnerable to phishing.
+Unique passwords and masked emails contain *service-side* breaches, but they still leave me exposed to phishing.
 
-### How Passkeys Help
+### Synced vs. Hardware Passkeys
 
-Passkeys are built on FIDO2/WebAuthn asymmetric cryptography. Registering a passkey generates a key pair: the public key is stored on the website's server, while the private key stays in the authenticator.
+Passkeys use asymmetric cryptography: registering one stores a public key on the website's server while the private key stays in the authenticator. Even if the website is breached, leaked public keys are useless to an attacker.
 
 They come in two forms:
-- **Synced passkeys** (stored in a password manager)
-- **Device-bound passkeys** (locked inside a hardware chip such as a YubiKey, where the private key cannot be exported)
+- **Synced passkeys** (stored in a password manager like Bitwarden)
+- **Device-bound passkeys** (locked inside a hardware chip like a YubiKey, where the private key cannot be exported)
 
-For almost all regular accounts, synced passkeys stored in Bitwarden are strictly safer than passwords + TOTP:
-1. **Phishing-resistant:** Passkeys are cryptographically bound to the website's origin/domain. Even on a convincing lookalike page, Bitwarden will not sign a challenge for the wrong domain.
-2. **Server-breach resistant:** A breached website only leaks public keys, which are useless to an attacker.
-3. **Recoverable:** Because Bitwarden syncs them across devices, a lost phone or broken laptop does not cause a lockout across dozens of services.
+For almost all regular accounts, synced passkeys in Bitwarden beat passwords + authenticator codes: they stop phishing proxies, survive server breaches, and sync cleanly across devices so a lost phone does not lock me out.
 
-The trade-off is the **all-eggs-in-one-basket** problem. A synced passkey in Bitwarden is only as secure as the Bitwarden vault itself. The same applies to storing TOTP 2FA codes inside Bitwarden: it still defends against *website* breaches, but if the vault is compromised, an attacker holds both factors at once.
+The trade-off is the **all-eggs-in-one-basket** problem. A synced passkey in Bitwarden is only as secure as the Bitwarden vault itself—the same caveat as storing 6-digit authenticator codes inside Bitwarden.
 
 ### Mapping the Single Points of Failure
 
-Putting everyday accounts into Bitwarden and Fastmail concentrates risk into a few **Tier-0 (Root of Trust)** accounts—the places where a takeover unravels everything else:
+Concentrating everyday logins in Bitwarden and Fastmail leaves a small set of **Tier-0 (Root of Trust)** accounts where a takeover unravels everything else:
 
-- **Bitwarden** (holds passwords, synced passkeys, and any stored TOTP secrets)
-- **Fastmail** (receives password-reset emails for almost every service)
-- **Domain registrar / DNS provider** (controls where email and web traffic for the custom domain go)
+- **Bitwarden** (holds passwords, synced passkeys, and any stored 2FA secrets)
+- **Fastmail** (receives password-reset emails)
+- **Domain registrar / DNS provider** (controls where email and traffic for the custom domain go)
 - **GitHub** and primary **cloud providers** (AWS, GCP, Cloudflare)
 
 > [!WARNING]
-> Owning a custom domain shifts a major single point of failure from Gmail to the **domain registrar**. If a registrar account is hijacked, an attacker can change the MX records and intercept every password-reset email.
+> Owning a custom domain shifts a major single point of failure from Gmail to the **domain registrar**. If a registrar account is hijacked, an attacker can change MX records and intercept password-reset emails.
 >
-> For a registrar, hardware 2FA, registrar lock, and auto-renew (or multi-year registration) are essential. The registrar's login and recovery email also need to live *outside* that custom domain—otherwise a broken or expired domain prevents receiving the recovery email needed to fix it.
+> Hardware 2FA, registrar lock, and auto-renew (or multi-year registration) are essential here. The registrar's login and recovery email also need to live *outside* that custom domain—otherwise a broken or expired domain blocks the recovery email needed to fix it.
 
 ### Behold the Glorious Device-Bound Passkey
 
-The Swiss Guard arrived. Those Tier-0 accounts—plus SSH access on my machine—need heavy machinery. Whilst Bitwarden could be hacked digitally, requiring physical presence drastically reduces the attack surface. Besides physically breaking into my house, an attacker would still need my password. A YubiKey is a bit cumbersome for everyday logins, but drastically increases safety for Tier-0 logins.
+The Swiss Guard arrived. Those Tier-0 accounts—plus SSH access on my machine—need heavy machinery. Whilst Bitwarden could be hacked digitally, requiring physical presence drastically shrinks the attack surface: besides physically breaking into my house, an attacker would still need my password. A YubiKey is cumbersome for everyday logins, but ideal for Tier-0 accounts.
 
-Right now my YubiKey stays plugged into my Thunderbolt dock at home. Keeping it plugged into the laptop would defeat its point as a second factor if the laptop gets stolen on the road. Authenticated sessions persist for weeks, though re-authenticating on the road still needs a plan:
+Right now my YubiKey stays plugged into my Thunderbolt dock at home. Keeping it plugged into the laptop would defeat its point as a second factor if the laptop gets stolen on the road. Authenticated sessions persist for weeks, and re-authenticating on the road is handled cleanly without downgrading security:
 
-- **Avoid SMS or email fallbacks on Tier-0 accounts:** Security drops to the weakest enabled method, since an attacker can simply click "try another way" and target the weaker fallback instead of the YubiKey.
-- **Phone biometric passkey as a second FIDO2 authenticator:** Bitwarden, Fastmail, and GitHub all allow registering a phone (Face ID / Android biometrics) alongside a YubiKey. That stays phishing-resistant and hardware-backed while traveling, without downgrading to SMS.
-- **Offline recovery codes (emergency sheet):** Printing the recovery codes for Tier-0 accounts together with the Bitwarden master passphrase and storing them safely offline protects against losing or breaking a single YubiKey—making a second YubiKey optional unless the primary one starts living on a keyring every day.
+- **No SMS or email fallbacks** on Tier-0 accounts (weakest-link rule).
+- **Phone biometric passkey as a second authenticator:** Bitwarden, Fastmail, and GitHub all allow registering a phone (Face ID / Android biometrics) alongside a YubiKey—phishing-resistant while traveling, without falling back to SMS.
+- **Offline recovery codes (emergency sheet):** Printing Tier-0 recovery codes plus the Bitwarden master passphrase and storing them safely offline protects against losing or breaking a single YubiKey—making a second YubiKey optional unless the primary one starts living on a keyring daily.
 
 ### Putting Part 1 Together
 
@@ -502,56 +497,39 @@ Taken as a whole, the personal account setup splits into two clear zones: a smal
 
 ## Local Compromise: Dependencies, Prompt Injection, and Coding Agents
 
-Everything above protects accounts on remote servers. It does very little once untrusted code runs *locally* on my laptop.
+Everything above protects accounts on remote servers. It does very little once untrusted code runs *locally* on a laptop.
 
-A common developer habit has been exporting API keys in shell startup files so they get picked up on every session (`export RANDOMSERVICE_API_KEY=...`) or keeping plaintext `.env` files inside repositories. That was already fragile around malicious `npm`/`pip` install scripts and accidental commits. Coding agents make the exposure much more severe.
+Exporting API keys in shell startup files (`export RANDOMSERVICE_API_KEY=...`) or keeping plaintext `.env` files in repos was already fragile around malicious `npm`/`pip` install scripts and accidental commits. Coding agents sharpen the risk in three ways:
 
-### Why Environment Variables and `.env` Files Are Risky
-
-1. **Child processes inherit the shell environment:** Anything started from a shell—build tools, package managers, test runners, or a coding agent executing terminal commands—can read `env` or `printenv`.
-2. **Plaintext `.env` files sit readable on disk:** Files like `.gitignore` and `.aiexclude` are advisory and only honored by some tools. An agent with shell access can still inspect `.env` while debugging or leak values into logs and LLM context windows.
-3. **Indirect prompt injection:** Coding agents constantly ingest untrusted text—GitHub issues, third-party docs, dependency source code, web pages. A hidden prompt inside that input can steer an agent into reading `env` or `.env` and exfiltrating secrets through a tool call or outbound request.
+1. **Shell inheritance:** Every child process—including a coding agent running terminal commands—can inspect `env` or `printenv`.
+2. **Readable `.env` files:** `.gitignore` and `.aiexclude` are advisory; an agent with shell access can still read `.env` while debugging or echo secrets into transcripts and logs.
+3. **Indirect prompt injection:** Agents routinely read untrusted text (GitHub issues, third-party docs, dependency code). Hidden instructions inside that input can steer an agent into exfiltrating `env` or `.env`.
 
 ### How Much Do `chezmoi` and `direnv` Solve?
 
-I manage my dotfiles with [chezmoi](/projects/configuration-synchronization/) and am a massive fan. It can pull secrets from Bitwarden or decrypt them with `age`, though once `chezmoi apply` runs, those secrets sit on disk in plaintext. That makes public dotfiles repositories possible, not runtime isolation from local processes.
+I manage my dotfiles with [chezmoi](/projects/configuration-synchronization/) and am a massive fan. It can pull secrets from Bitwarden or decrypt them with `age`, though once `chezmoi apply` runs, those secrets sit on disk in plaintext—useful for keeping dotfiles public, not for isolating local processes.
 
-Compared to global exports in `~/.zshrc`, `direnv` shrinks exposure significantly. Variables load on entering a project folder and unload on leaving, and `.envrc` can look up values from macOS Keychain (`security find-generic-password`) or a secrets CLI instead of keeping plaintext `.env` files on disk. Ultimately, this only isolates *other* directories from the current one: once `cd` triggers `direnv` inside a project, all of that project's variables are in the shell environment—and inherited by any coding agent launched there.
+`direnv` is a real upgrade over global exports in `~/.zshrc`: variables load only inside a project directory and can be fetched from macOS Keychain instead of plaintext `.env` files. Still, it only isolates *other* directories. Once `cd` activates `direnv`, every project variable sits in the shell environment and is inherited by any coding agent launched there.
 
 > [!CAUTION]
-> Using the **personal Bitwarden CLI (`bw`)** inside `.envrc` is actually *worse* than a `.env` file when coding agents are in the mix. An unlocked `bw` session relies on a `BW_SESSION` environment variable in the shell, which gives any agent running in that shell access to the **entire personal Bitwarden vault** (`bw list items`), not just the single key referenced in `.envrc`.
->
-> For dev secrets, a dedicated, project-scoped tool like **Bitwarden Secrets Manager (`bws`)** (where the machine token only has read access to that specific project's dev keys) avoids ever exposing the personal vault.
+> Using the **personal Bitwarden CLI (`bw`)** inside `.envrc` is worse than a `.env` file when coding agents are active. An unlocked `bw` session exports `BW_SESSION` into the shell, giving any agent in that shell access to the **entire personal Bitwarden vault** (`bw list items`), not just the one key referenced in `.envrc`. For dev secrets, a dedicated project-scoped tool like **Bitwarden Secrets Manager (`bws`)** avoids exposing the personal vault.
 
-Well, this feels weak. Does that mean anything developed locally could end up uploaded to the LLM overlord servers? It helps to separate two distinct worries here: sending source code to an LLM provider is a trust and privacy decision (governed by provider terms and zero-retention settings), whereas exposing live credentials is an active security risk if indirect prompt injection or a malicious dependency exfiltrates them to a third party.
+Well, this feels weak. Does that mean anything developed locally could end up uploaded to the LLM overlord servers? It helps to separate two worries: sending code to an LLM provider is a trust and privacy decision (governed by provider terms and zero-retention settings), whereas exposing live credentials is an active security risk if prompt injection or a malicious dependency exfiltrates them to a third party.
 
-### Practical Alternatives and Layers
+### Practical Mitigations
 
-No single tool solves local secret hygiene cleanly on its own. Effective measures against the new risks imposed by coding agents are:
+No single tool solves local secret hygiene completely, so the realistic goal on a personal dev machine is shrinking what can go wrong:
 
-1. **Shrinking the blast radius of a leak (highest leverage):**
-   - Production credentials do not belong on a dev laptop. Only CI/CD should push to prod.
-   - Narrowly scoped dev keys with hard monthly spend caps turn a leaked key into a minor nuisance rather than a huge bill.
-   - Short-lived tokens (and rotating auth tokens) limit the exposure window compared to static API keys.
-
-2. **`direnv` for low-risk config; physical confirmation for sensitive secrets:**
-   - `.envrc` works well for non-secret project setup (paths, virtualenvs, local database URLs) and capped dev/test keys.
-   - Higher-value keys are better kept out of interactive shell environments and injected only into the specific command that needs them, gated by **Touch ID** or a **YubiKey touch**.
-   - Even this has a real limit: physical confirmation stops *silent* background exfiltration, not rubber-stamping a command an agent proposes at the end of a session when I cannot realistically read and audit every single line of generated code.
-
-3. **Hardware-backed SSH keys (`ed25519-sk`) to stop silent pushes and key theft:**
-   - A standard SSH private key (`~/.ssh/id_ed25519`) is just a file on disk—any coding agent or malicious install script running under my user can read it or silently run `git push`. If `git push` triggers CI/CD deploys to production, that closes the backdoor around item #1.
-   - Modern OpenSSH supports FIDO2 keys natively (`ssh-keygen -t ed25519-sk`). The private key never leaves the YubiKey chip, cannot be copied off disk, and every SSH connection or `git push` requires a physical touch.
-
-4. **Sandboxing and local secret-injecting proxies (for autonomous agents):**
-   - Running autonomous coding agents inside a sandbox, container, or VM without real secrets mounted—using mocks or local test containers instead—removes the exfiltration target entirely.
-   - When an agent genuinely needs to hit a live API without seeing the credential, the emerging architecture is a **local proxy outside the sandbox**: the agent talks to `http://localhost:...`, and the proxy attaches the `Authorization` header (and optionally enforces an allowlist of hosts/endpoints) on the way out. The agent gets the capability without ever holding the secret.
+1. **Shrink blast radius first:** Keep production credentials off the laptop (let CI/CD handle prod), put hard monthly spend caps on dev API keys, and prefer short-lived tokens over static keys.
+2. **Physical confirmation for sensitive actions:** Keep `direnv` for non-secret config and capped dev keys; gate sensitive lookups behind Touch ID or a YubiKey touch. (That stops *silent* background exfiltration, though not blindly approving an agent-proposed deploy when I cannot realistically audit every line of generated code.)
+3. **Hardware-backed SSH keys (`ed25519-sk`):** A standard `~/.ssh/id_ed25519` file sits readable on disk, letting an agent or install script steal it or silently `git push`—which bypasses CI/CD boundaries. With `ed25519-sk`, the private key stays on the YubiKey chip and every SSH connection or `git push` requires a physical touch.
+4. **Sandboxing and secret proxies:** For autonomous agent runs, the cleanest boundary is a container or VM without real secrets mounted—or a local proxy outside the sandbox that injects `Authorization` headers so the agent gets the capability without ever seeing the raw key.
 
 In the end, coding agents are extremely sharp knives—powerful in utility, but also in danger. Choosing agents from organizations and engineering cultures I actually trust is essential.
 
 ## My Cleanup Checklist
 
-- **Email & domain:** Verify my registrar has YubiKey 2FA, registrar lock, auto-renew, and a fallback recovery email outside my custom domain. Set up the Bitwarden ↔ Fastmail Masked Email integration on my custom domain.
-- **Bitwarden:** Confirm KDF is set to Argon2id. Start using synced passkeys in Bitwarden for regular sites instead of passwords + TOTP.
-- **YubiKey & recovery:** Make sure every Tier-0 account (Bitwarden, Fastmail, registrar, GitHub) uses the YubiKey, plus my phone's biometric passkey as a phishing-resistant fallback on the road (no SMS/email fallback). Print an emergency sheet (Bitwarden master passphrase + Tier-0 recovery codes) and store it safely offline.
-- **Dev secrets:** Audit `~/.zshrc` and existing repos for global or uncapped API keys. Set hard spend caps on dev LLM keys, keep the personal `bw` CLI away from agent shells, and keep `direnv` limited to non-secret config and capped dev keys. Switch SSH to hardware-backed `ed25519-sk` keys.
+- **Identity & domain:** Verify my registrar has YubiKey 2FA, registrar lock, auto-renew, and a recovery email outside my custom domain. Wire up Bitwarden ↔ Fastmail Masked Email on my custom domain, and keep withholding/faking phone numbers on unnecessary forms.
+- **Bitwarden:** Confirm key derivation is set to Argon2id. Adopt synced passkeys in Bitwarden for regular sites instead of passwords + authenticator codes.
+- **YubiKey & recovery:** Lock every Tier-0 account (Bitwarden, Fastmail, registrar, GitHub) with the YubiKey plus my phone's biometric passkey for travel (no SMS/email fallback). Print an offline emergency sheet with the Bitwarden master passphrase and Tier-0 recovery codes.
+- **Dev secrets:** Audit `~/.zshrc` and repos for uncapped API keys, cap dev LLM keys, keep the personal `bw` CLI out of agent shells, limit `direnv` to non-secret config and capped dev keys, and switch SSH to `ed25519-sk`.
