@@ -1,17 +1,17 @@
 ---
 description: "Notes on personal online security and developer secrets: breach fallout, custom domain email aliases, Bitwarden passkeys, hardware security keys, and keeping API keys away from coding agents."
-btime: 2026-12-29
+btime: 2026-12-31
 layout: note.njk
 mtime: null
 permalink: notes/{{ page.fileSlug }}/index.html
-status: draft
+status: completed
 tags:
   - tech
   - digital life
-title: "Taking a Shower for My Digital Hygiene"
+title: "Digital Hygiene Without Paranoia"
 ---
 
-With the steady stream of data breaches and datasets containing personal data, it's a good time to go over my online security.
+With the steady stream of data breaches and datasets containing personal data,<sup id="fnref-1"><a href="#fn-1">1</a></sup> it's a good time to go over my online security.
 
 This covers both everyday account security and developer secrets on my laptop, with a focus on dangers from coding agents that run in the shell.
 
@@ -130,7 +130,7 @@ Not all second factors protect equally, though any of them is a major step up fr
 | Hardware passkey (security key) | Strongest | Yes | Yes | Physical chip itself |
 | Recovery codes *(backup)* | — | N/A | No | Offline copy (paper / safe) |
 
-A [study](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html) found that SMS codes alone blocked 100% of automated bots, 96% of bulk phishing, and 76% of targeted attacks—so for ordinary private accounts, SMS is already plenty. It only sits at the bottom *relative* to other 2FA options because codes travel unencrypted over telecom networks, rely on a carrier that can be social-engineered into reassigning a number, and can still be captured by live phishing proxies.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
+A [study](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html) found that SMS codes alone blocked 100% of automated bots, 96% of bulk phishing, and 76% of targeted attacks—so for ordinary private accounts, SMS is already plenty. It only sits at the bottom *relative* to other 2FA options because codes travel unencrypted over telecom networks, rely on a carrier that can be social-engineered into reassigning a number, and can still be captured by live phishing proxies.<sup id="fnref-2"><a href="#fn-2">2</a></sup>
 
 Security drops to the weakest enabled method. Enabling a hardware key while leaving SMS or email active as a fallback downgrades the account to that fallback, because an attacker simply picks the weaker path at login.
 
@@ -493,6 +493,7 @@ A lot of this work would be easier with LLM support, but clearly not with a clou
 
 <section class="footnotes" style="font-size: 0.9em; opacity: 0.85;">
 <ol>
-<li id="fn-1">Formal standards such as <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B</a> and the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html">OWASP Multifactor Authentication Cheat Sheet</a> classify SMS as a restricted authenticator and advise against it for sensitive accounts. <a href="#fnref-1" aria-label="Back to content">↩</a></li>
+<li id="fn-1"><a href="https://haveibeenpwned.com/">Have I Been Pwned</a> is a quick way to check which known breaches already contain an email address. <a href="#fnref-1" aria-label="Back to content">↩</a></li>
+<li id="fn-2">Formal standards such as <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B</a> and the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html">OWASP Multifactor Authentication Cheat Sheet</a> classify SMS as a restricted authenticator and advise against it for sensitive accounts. <a href="#fnref-2" aria-label="Back to content">↩</a></li>
 </ol>
 </section>
