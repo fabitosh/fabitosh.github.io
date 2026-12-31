@@ -27,23 +27,23 @@ wideLayout: true
         <span class="meta-label">Read</span>
         <span>~{{ mins }} min</span>
       </span>
-      {%- if status %}
-      {%- set slug = status | statusSlug %}
-      <span class="meta-item">
-        <span class="status-label status-label--{{ slug }}">{{ status | lower }}</span>
-      </span>
-      {%- endif %}
       {%- if lang and lang != site.language %}
       <span class="meta-item">
         <span class="lang-badge" title="Language: {{ lang | upper }}">{{ lang | upper }}</span>
       </span>
       {%- endif %}
     </div>
-    {%- if tags and tags.length %}
+    {%- if status or (tags and tags.length) %}
     <div class="article-tags">
+      {%- if status %}
+      {%- set slug = status | statusSlug %}
+      <span class="status-label status-label--{{ slug }}">{{ status | lower }}</span>
+      {%- endif %}
+      {%- if tags and tags.length %}
       {%- for tag in tags %}
       <a class="tag" href="/?tag={{ tag | urlencode }}">{{ tag }}</a>
       {%- endfor %}
+      {%- endif %}
     </div>
     {%- endif %}
   </header>
