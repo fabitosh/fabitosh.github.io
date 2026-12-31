@@ -108,6 +108,29 @@ export default async function (eleventyConfig) {
         return String(value).trim().toLowerCase().replace(/\s+/g, "-");
     });
 
+    // Estimate reading time in minutes from rendered HTML:
+    // ~200 WPM for prose (stripping inline SVG markup) + ~12s per diagram/image
+    eleventyConfig.addFilter("readingTime", function (html) {
+        if (!html) return 1;
+        const source = String(html);
+
+        const svgMatches = source.match(/<svg\b(?![^>]*\bmarkdown-alert-icon\b)[\s\S]*?<\/svg>/gi) || [];
+        const imgMatches = source.match(/<img\b[^>]*>/gi) || [];
+        const visualCount = svgMatches.length + imgMatches.length;
+
+        const text = source
+            .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
+            .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+            .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+            .replace(/<math\b[\s\S]*?<\/math>/gi, " ")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/&(?:[a-z]+|#\d+|#x[\da-f]+);/gi, " ");
+
+        const words = (text.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
+        const seconds = (words / 200) * 60 + visualCount * 12;
+        return Math.max(1, Math.round(seconds / 60));
+    });
+
     // Encapsulated project action links wrapper so Markdown stays free of layout HTML
     eleventyConfig.addPairedShortcode("links", function (content) {
         return `<div class="project-links">\n\n${content.trim()}\n\n</div>`;

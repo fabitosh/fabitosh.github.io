@@ -1419,6 +1419,27 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.note-read-time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.note-row:hover .note-read-time,
+.note-row:focus-within .note-read-time {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .note-read-time {
+    opacity: 0.75;
+  }
+}
+
 .note-tags {
   position: relative;
   z-index: 1;

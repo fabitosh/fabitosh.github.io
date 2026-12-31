@@ -4,6 +4,7 @@ ogType: article
 wideLayout: true
 ---
 
+{%- set mins = content | readingTime %}
 <article>
   <header class="article-header">
     <a class="article-back" href="/">&larr; Notes</a>
@@ -21,6 +22,10 @@ wideLayout: true
         <time datetime="{{ mtime | isoDate }}">{{ mtime | isoDate }}</time>
       </span>
       {%- endif %}
+      <span class="meta-item">
+        <span class="meta-label">Read</span>
+        <span>~{{ mins }} min</span>
+      </span>
       {%- if status %}
       {%- set slug = status | statusSlug %}
       <span class="meta-item">
@@ -59,6 +64,7 @@ wideLayout: true
   "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
   "image": "{{ site.url }}{{ ogImage or site.ogImage }}",
   "inLanguage": "{{ lang or site.language }}",
+  "timeRequired": "PT{{ mins }}M",
   {%- if btime %}
   "datePublished": "{{ btime | isoDate }}",
   "dateModified": "{{ (mtime or btime) | isoDate }}",

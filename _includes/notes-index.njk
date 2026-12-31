@@ -33,6 +33,7 @@ wideLayout: true
   <ol class="notes-table" id="notes-table">
     {%- for note in collections.notes | reverse %}
     {%- set slug = note.data.status | statusSlug %}
+    {%- set mins = note.content | readingTime %}
     <li
       class="note-row"
       data-tags="{% if note.data.tags %}{{ note.data.tags | join('|') }}{% endif %}"
@@ -51,6 +52,7 @@ wideLayout: true
         {%- if note.data.mtime %}
         <span class="note-updated">upd. {{ note.data.mtime | isoDate }}</span>
         {%- endif %}
+        <span class="note-read-time" title="Estimated reading time">~{{ mins }} min</span>
       </div>
       <div class="note-tags">
         {%- if note.data.tags %}
