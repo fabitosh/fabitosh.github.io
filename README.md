@@ -1,24 +1,22 @@
-# fabitosh.github.io
+# fabio.earth
 
-Personal site built with [Eleventy](https://www.11ty.dev/).
+Personal site at [fabio.earth](https://fabio.earth), built with [Eleventy](https://www.11ty.dev/).
 
-## Local development
+## Commands
 
-```sh
-npm install
-npm run serve   # eleventy --serve, live at http://localhost:8080
-```
-
-## Publishing
-
-Pushing to `main` triggers a GitHub Actions build that deploys to GitHub Pages automatically.
-
-## Obsidian sync
-
-Notes are authored in an Obsidian vault, not here directly. [`obsidian_sync/`](obsidian_sync/) holds a Python script that mirrors vault notes tagged `tech/website/hosted` into this repo (cleaning filenames and copying referenced images):
+Defined in [`justfile`](justfile):
 
 ```sh
-cd obsidian_sync && uv run mirror.py
+just install  # npm install
+just serve    # live reload at http://localhost:8080
+just build    # build into _site (same as CI)
+just sync     # mirror Obsidian notes tagged tech/website/hosted into notes/
+just test     # run obsidian_sync pytest suite
+just clean    # remove _site and obsidian_sync/_tmp
 ```
 
-See [obsidian_sync/README.md](obsidian_sync/README.md) for details.
+## Workflows
+
+- **Notes:** Live in [`notes/`](notes/) — either authored here directly or mirrored from Obsidian via `just sync` (see [`obsidian_sync/README.md`](obsidian_sync/README.md)). `btime` sets the publish date (and `/feed.xml` order); `mtime` sorts the notes index.
+- **Publishing:** Merging or pushing to `main` runs [`.github/workflows/build_eleventy.yml`](.github/workflows/build_eleventy.yml) and deploys to GitHub Pages.
+- **Shared design:** `hrv.fabio.earth` loads CSS, vendor assets, and `theme.js` live from this site — check [`AGENTS.md`](AGENTS.md) before renaming paths or tokens.
