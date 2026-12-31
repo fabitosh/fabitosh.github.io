@@ -15,7 +15,7 @@ With the steady stream of data breaches and datasets containing personal data,<s
 
 This covers both everyday account security and developer secrets on my laptop, with a focus on dangers from coding agents that run in the shell.
 
-## What Am I Actually Defending Against?
+## What Am I Defending Against?
 
 Security advice can quickly turn into paranoia. In reality, companies with huge security budgets get hacked. I won't realistically be bulletproof and am not trying to hide from a nation-state. I care about four realistic questions:
 
@@ -24,11 +24,11 @@ Security advice can quickly turn into paranoia. In reality, companies with huge 
 - How do passkeys, hardware security keys, and a password manager help—and what are my single points of failure?
 - What about local compromise on my machine through malicious dependencies, prompt injections, or untrustworthy agents?
 
-## How Authentication Actually Works
+## How Authentication Works
 
 Before looking at breaches and tools, it helps to have a rough mental model of what happens during a login. A server is just a black box somewhere on the internet trying to answer two questions: *who is knocking?* (usually an email address or username) and *is it really them?* (proof of identity).
 
-### The Happy Path, Guessing, and 2FA
+### Password Guessing and 2FA
 
 With a basic password login, proving identity comes down to a single shared secret. The problem is that anyone on the internet can knock on that same server and try guessing—or replaying—leaked passwords from anywhere in the world.
 
@@ -117,7 +117,7 @@ Adding a second factor (2FA) puts another gate in front of the server. Even if a
 </svg>
 </figure>
 
-### Rating the 2FA Methods
+### 2FA Methods
 
 Not all second factors protect equally, though any of them is a major step up from a password alone:
 
@@ -138,7 +138,7 @@ Security drops to the weakest enabled method. Enabling a hardware key while leav
 
 Most accounts offer a "Forgot password" option that sends a reset link to the email address on file. If a shop gets breached and my login there was `fabio@gmail.com`—the same address used to log into my mail inbox—an attacker has a connected next target. As long as the mail account is well guarded, this is still fine. Even better would be if the shop login has a separate alias like `xyz@mydomain.tld` that forwards to my real inbox. Then a breach would not even reveal the mail account.
 
-### Phishing Server vs. Passkeys
+### Phishing vs. Passkeys
 
 Even with 2FA enabled, a trickier attack exists: instead of guessing passwords against the real server, an attacker puts up a fake phishing server (on a lookalike domain like `sh0p.com`) and lures me there.
 
@@ -270,7 +270,7 @@ Passkeys break this attack structurally. Because a passkey signs a cryptographic
 </svg>
 </figure>
 
-## Living With Breaches as a Given
+## Living With Breaches
 
 When a minor online shop gets breached, the main issue tends to be less about which purchases I made there. Automated scripts test any leaked credentials against high-value targets (email providers, banks, cloud accounts). Even without a password, leaked personal details can be enough to impersonate me. Banks still routinely ask for an address and date of birth to "verify" identity. A leaked plaintext password hopefully won't happen anymore these days (the bare minimum is salted, hashed passwords on the server).
 
@@ -278,7 +278,7 @@ When the same email address and phone number show up across multiple breaches, s
 
 Since I cannot stop third-party services from getting breached, the realistic goal is twofold: make every profile as useless and as hard to correlate as possible, and be more conscious about who gets which data in the first place.
 
-### Unique Passwords With Bitwarden
+### Password Manager
 
 A password manager is the baseline defense against credential stuffing: every account gets its own random password, so a leak cannot cascade. I use [Bitwarden](https://bitwarden.com/). They recently brought in a new CEO with a private-equity and M&A background, which sparked speculation about an eventual exit—not sure whether they would still be my unconditional recommendation.
 
@@ -292,7 +292,7 @@ An email address acts as a de facto internet ID. When everything runs through a 
 
 The more practical reason I use a custom domain (hosted on [Fastmail](https://www.fastmail.com/)) is portability: switching mail providers is a DNS change rather than migrating hundreds of logins.
 
-### Random Aliases With Fastmail Masked Email
+### Fastmail Masked Email
 
 Instead of handing out my primary email address, Fastmail's Masked Email feature generates a unique random address per service (`random.word1234@mydomain.tld`), tracked automatically by the password manager. If spam or phishing hits an alias, it is immediately clear who leaked it, and that address can be disabled in one click without side effects.
 
@@ -437,7 +437,7 @@ Taken as a whole, the personal account setup splits into two clear zones: a smal
 </svg>
 </figure>
 
-## Local Compromise: Dependencies, Prompt Injection, and Coding Agents
+## Local Secrets and Coding Agents
 
 Everything above protects accounts on remote servers. It does very little once untrusted code runs *locally* on a laptop.
 
@@ -447,7 +447,7 @@ Exporting API keys in shell startup files (`export RANDOMSERVICE_API_KEY=...`) o
 2. Readable `.env` files: `.gitignore` and `.aiexclude` are advisory; an agent with shell access can still read `.env` while debugging or echo secrets into transcripts and logs.
 3. Indirect prompt injection: agents routinely read untrusted text (GitHub issues, third-party docs, dependency code). Hidden instructions inside that input can steer an agent into exfiltrating `env` or `.env`.
 
-### How Much Do `chezmoi` and `direnv` Solve?
+### Limits of `chezmoi` and `direnv`
 
 I manage my dotfiles with [chezmoi](/projects/configuration-synchronization/) and am a massive fan. It can pull secrets from Bitwarden or decrypt them with `age`, though once `chezmoi apply` runs, those secrets sit on disk in plaintext. Useful for keeping dotfiles public, not for isolating local processes.
 
