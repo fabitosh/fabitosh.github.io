@@ -15,9 +15,9 @@ With the steady stream of data breaches and datasets containing personal data, i
 
 This covers both everyday account security and developer secrets on my laptop, with a focus on dangers from coding agents that run in the shell.
 
-## First: What Am I Actually Defending Against?
+## What Am I Actually Defending Against?
 
-Security advice can quickly turn into paranoia. In reality, companies with huge security spendings get hacked. I won't realistically be bulletproof and am not trying to hide from a nation-state. I care about four realistic questions:
+Security advice can quickly turn into paranoia. In reality, companies with huge security budgets get hacked. I won't realistically be bulletproof and am not trying to hide from a nation-state. I care about four realistic questions:
 
 - What dangers exist if a random online shop gets breached and my email, address, and maybe even password get out?
 - How do I live with the reality that this might happen at any time?
@@ -136,13 +136,13 @@ Security drops to the weakest enabled method. Enabling a hardware key while leav
 
 ### The Email Recovery Path
 
-Most accounts offer a "Forgot password" option that sends a reset link to the email address on file. If a site gets breached and my login there was `fabio@gmail.com`—the same address used to log into my inbox—an attacker immediately knows which inbox to target next. As long as that inbox is well guarded, this is still fine. Even better: if the shop only has a separate alias like `xyz@mydomain.tld` that forwards to my real inbox, a breach does not even reveal where the actual login lives.
+Most accounts offer a "Forgot password" option that sends a reset link to the email address on file. If a shop gets breached and my login there was `fabio@gmail.com`—the same address used to log into my mail inbox—an attacker has a connected next target. As long as the mail account is well guarded, this is still fine. Even better would be if the shop login has a separate alias like `xyz@mydomain.tld` that forwards to my real inbox. Then a breach would not even reveal the mail account.
 
-### The Phishing Server vs. Passkeys
+### Phishing Server vs. Passkeys
 
 Even with 2FA enabled, a trickier attack exists: instead of guessing passwords against the real server, an attacker puts up a fake phishing server (on a lookalike domain like `sh0p.com`) and lures me there.
 
-With classic 2FA (SMS, email, or an authenticator app), the 6-digit code is just a string of numbers. When I type my password and 2FA code into the fake server, the attacker forwards both to the real server in real time and walks right in as me.
+Classic 2FA (SMS, email, or an authenticator app) is vulnerable to it. When I type my password and 2FA code into the fake server, the attacker forwards both to the real server in real time and walks right in as me.
 
 Passkeys break this attack structurally. Because a passkey signs a cryptographic challenge bound to the exact website domain, the authenticator checks the origin (`sh0p.com` ≠ `shop.com`) and refuses to sign. The fake server never receives anything it can replay.
 
@@ -272,7 +272,7 @@ Passkeys break this attack structurally. Because a passkey signs a cryptographic
 
 ## Living With Breaches as a Given
 
-When a minor online shop gets breached, the main risk tends to be less about which purchases I made there. Automated scripts test any leaked credentials against high-value targets (email providers, banks, cloud accounts). Even without a password, leaked personal details can be enough to impersonate me—banks still routinely ask for an address and date of birth to "verify" identity. A leaked plaintext password hopefully won't happen anymore these days (the bare minimum is salted, hashed passwords on the server).
+When a minor online shop gets breached, the main issue tends to be less about which purchases I made there. Automated scripts test any leaked credentials against high-value targets (email providers, banks, cloud accounts). Even without a password, leaked personal details can be enough to impersonate me. Banks still routinely ask for an address and date of birth to "verify" identity. A leaked plaintext password hopefully won't happen anymore these days (the bare minimum is salted, hashed passwords on the server).
 
 When the same email address and phone number show up across multiple breaches, separate leaks are trivial to stitch into one far more dangerous profile. That profile feeds spam lists (especially phone spam, which I find infuriating) and makes targeted phishing look genuinely authentic.
 
@@ -280,7 +280,7 @@ Since I cannot stop third-party services from getting breached, the realistic go
 
 ### Unique Passwords With Bitwarden
 
-A password manager is the baseline defense against credential stuffing: every account gets its own random password, so a leak cannot cascade. I use [Bitwarden](https://bitwarden.com/) (open-source, end-to-end encrypted). They recently brought in a new CEO with a private-equity and M&A background, which sparked speculation about an eventual exit—not sure whether they would still be my unconditional recommendation.
+A password manager is the baseline defense against credential stuffing: every account gets its own random password, so a leak cannot cascade. I use [Bitwarden](https://bitwarden.com/). They recently brought in a new CEO with a private-equity and M&A background, which sparked speculation about an eventual exit—not sure whether they would still be my unconditional recommendation.
 
 Two baseline settings matter for the vault itself:
 - Argon2id for key derivation, rather than the older PBKDF2 default, raising the cost of offline brute-forcing if an encrypted vault copy ever leaked.
@@ -300,22 +300,22 @@ In Gmail I used built-in `+` addressing (`gmailname+service@gmail.com`) for roug
 
 ### Withholding the Phone Number
 
-Countless signup forms mark a phone number as required without any good reason. Unlike an email address, a phone number is painful to rotate and shows up in plaintext in leaks. Over the past years I have mostly handed out fake phone numbers whenever no delivery courier or real verification needs to reach me, without running into issues—cutting down phone spam and cross-breach linking at once.
+Countless signup forms mark a phone number as required without any good reason. Unlike an email address, a phone number is painful to rotate and shows up in plaintext in leaks. Over the past few years I have mostly handed out fake phone numbers whenever no delivery courier or real verification needs to reach me, without running into issues—cutting down phone spam and cross-breach linking at once.
 
-## Localized 2FA and Single Points of Failure
+### Localized 2FA
 
-Every threat up to this point—credential stuffing, profile stitching, phishing proxies—can be run remotely from anywhere on Earth. For the accounts that matter most, I want two simple things:
+Every threat up to this point—credential stuffing, profile stitching, phishing proxies—can be run remotely from anywhere on Earth. For the accounts that matter most, I want two things:
 
 1. Localized 2FA: authentication cannot be triggered remotely; it requires physical proximity to a device I own.
 2. No single-device lockout: losing or breaking any one device cannot lock me out.
 
-Requiring physical proximity—a phone behind biometrics, a laptop behind Touch ID, or a dedicated hardware key (such as a YubiKey, Nitrokey, or Token2)—collapses the attacker pool from automated scripts worldwide to someone physically next to me.
+Requiring physical proximity collapses the attacker pool from automated scripts worldwide to people who were next to my devices. If I lose a device, I can mark it as such quickly.
 
-### Everyday Accounts vs. Tier-0
+## Everyday Accounts vs. Tier-0
 
-For everyday accounts, synced passkeys stored in Bitwarden are the default whenever a site supports them: websites only store the public key (so server leaks are harmless), phishing proxies fail, and syncing prevents lockouts if a phone is lost. The caveat is all-eggs-in-one-basket—they are only as secure as the Bitwarden vault itself.
+For everyday accounts, synced passkeys stored in Bitwarden become the default whenever a site supports them: websites only store the public key (so server leaks are harmless), phishing proxies fail, and syncing prevents lockouts if a phone is lost. The caveat is all-eggs-in-one-basket—they are only as secure as the Bitwarden vault itself.
 
-That concentrates real risk into a small set of Tier-0 (root of trust) accounts and devices where a takeover unravels everything else:
+That concentrates real risk into a set of Tier-0 (root of trust) accounts and devices where a takeover unravels everything else:
 
 - Bitwarden (passwords and synced passkeys)
 - Fastmail (receives password-reset emails)
@@ -328,29 +328,29 @@ That concentrates real risk into a small set of Tier-0 (root of trust) accounts 
 >
 > Hardware 2FA, registrar lock, and auto-renew (or multi-year registration) are essential here. The registrar's login and recovery email also need to live *outside* that custom domain—otherwise a broken or expired domain blocks the recovery email needed to fix it.
 
-### Choosing the Localized Devices
+### Safeguarding Tier-0
 
-For Tier-0 accounts I opt for:
+For Tier-0 accounts I want to prevent unauthorized access without risking losing my account when a device gets lost. I thus opt for:
 - a strong unique password
 - two localized 2FA methods
 
-For the localized 2FAs I choose between:
+For the localized second factors I choose between:
 - Phone (Face ID / biometrics, authenticator or bank apps)
 - Laptop (MacBook Touch ID): backed by Apple's Secure Enclave and accepted by most modern web/cloud accounts. One layer less isolated than an external key, but slightly more convenient.
 - Dedicated hardware keys: backup device at home, one on the keyring.
 
-Checking that setup (backed by a printed offline sheet of recovery codes) against realistic failure cases:
+Checking that setup (backed by a printed offline sheet of recovery codes) against realistic failure cases. A single loss never locks me out of the account, but could it lead to an account takeover?
 
 | Scenario | Why it holds |
 | --- | --- |
-| Lost phone | Biometrics + remote locking option |
-| Lost laptop | Disk encryption, login password, and session timeouts / remote logout |
+| Lost phone | Biometrics, remote locking option |
+| Lost laptop | Disk encryption, login password |
 | Lost hardware key | Useless without the password |
 | Breached email or Bitwarden | Tier-0 2FA lives on hardware outside those services |
 
-### Putting Part 1 Together
+## Personal Accounts Conclusion
 
-Taken as a whole, the personal account setup splits into two clear zones: a small, heavily fortified Tier-0 core guarded by hardware 2FA, and a wide ring of everyday accounts that are cheap to isolate and burn if any single service gets breached. I accept that any non-2FA login is compromised if email or Bitwarden is breached.
+Taken as a whole, the personal account setup splits into two clear zones: a small, heavily fortified Tier-0 core guarded by hardware 2FA. And a wide ring of everyday accounts that are cheap to isolate and burn if any single service gets breached. I accept that any non-2FA login is compromised if email or Bitwarden is breached.
 
 <figure>
 <svg viewBox="0 0 640 384" role="img" aria-label="Architecture diagram of personal account security best practices: Tier-0 accounts and devices (Bitwarden, Fastmail, domain registrar, phone, GitHub/cloud) protected by two hardware keys and offline recovery codes feed unique masked emails, unique passwords, and synced passkeys into isolated everyday accounts where real phone numbers are withheld, so a single breached shop is contained." style="display:block; width:100%; max-width:640px; margin:0 auto; font-family:inherit">
@@ -379,7 +379,7 @@ Taken as a whole, the personal account setup splits into two clear zones: a smal
   <text x="36" y="207" fill="currentColor" font-size="9" opacity="0.7">Biometrics · active sessions</text>
   <rect x="26" y="221" width="198" height="36" rx="2" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.6"/>
   <text x="36" y="236" fill="currentColor" font-size="10.4" font-weight="600">GitHub &amp; cloud accounts</text>
-  <text x="36" y="249" fill="currentColor" font-size="9" opacity="0.7">Hardware 2FA · hardware SSH</text>
+  <text x="36" y="249" fill="currentColor" font-size="9" opacity="0.7">Hardware 2FA · 2 keys</text>
   <!-- Fallback footer inside Tier-0 -->
   <line x1="26" y1="267" x2="224" y2="267" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.22"/>
   <text x="26" y="281" fill="currentColor" font-size="9" opacity="0.75">Backup: spare hardware key +</text>
@@ -449,32 +449,45 @@ Exporting API keys in shell startup files (`export RANDOMSERVICE_API_KEY=...`) o
 
 ### How Much Do `chezmoi` and `direnv` Solve?
 
-I manage my dotfiles with [chezmoi](/projects/configuration-synchronization/) and am a massive fan. It can pull secrets from Bitwarden or decrypt them with `age`, though once `chezmoi apply` runs, those secrets sit on disk in plaintext—useful for keeping dotfiles public, not for isolating local processes.
+I manage my dotfiles with [chezmoi](/projects/configuration-synchronization/) and am a massive fan. It can pull secrets from Bitwarden or decrypt them with `age`, though once `chezmoi apply` runs, those secrets sit on disk in plaintext. Useful for keeping dotfiles public, not for isolating local processes.
 
-`direnv` is a real upgrade over global exports in `~/.zshrc`: variables load only inside a project directory and can be fetched from macOS Keychain instead of plaintext `.env` files. Still, it only isolates *other* directories. Once `cd` activates `direnv`, every project variable sits in the shell environment and is inherited by any coding agent launched there.
+`direnv` is a real upgrade over global exports in `~/.zshrc`: variables load only inside a project directory. Still, it only isolates *other* directories. Once `cd` activates `direnv`, every project variable sits in the shell environment and is inherited by any coding agent launched there.
 
 > [!CAUTION]
 > Using the personal Bitwarden CLI (`bw`) inside `.envrc` is worse than a `.env` file when coding agents are active. An unlocked `bw` session exports `BW_SESSION` into the shell, giving any agent in that shell access to the *entire* personal Bitwarden vault (`bw list items`), not just the one key referenced in `.envrc`. For dev secrets, a dedicated project-scoped tool like Bitwarden Secrets Manager (`bws`) avoids exposing the personal vault.
 
-Well, this feels weak. Does that mean anything developed locally could end up uploaded to the LLM overlord servers? It helps to separate two worries: sending code to an LLM provider is a trust and privacy decision (governed by provider terms and zero-retention settings), whereas exposing live credentials is an active security risk if prompt injection or a malicious dependency exfiltrates them to a third party.
+Well, this feels weak.
+There are two worries:
+- sending credentials to an LLM provider (governed by terms and zero-retention settings): consider who you get to bed with
+- exposing credentials to a third party through prompt injection or malicious dependencies: the bigger worry
 
 ### Practical Mitigations
 
-No single tool solves local secret hygiene completely, so the realistic goal on a personal dev machine is shrinking what can go wrong:
+No single measure solves local secret hygiene completely while staying productive. A realistic goal on a personal dev machine is shrinking what can go wrong:
 
-1. Shrink blast radius first: keep production credentials off the laptop (let CI/CD handle prod), put hard monthly spend caps on dev API keys, and prefer short-lived tokens over static keys.
-2. Physical confirmation for sensitive actions: keep `direnv` for non-secret config and capped dev keys; gate sensitive lookups behind Touch ID or a hardware key touch. (That stops *silent* background exfiltration, though not blindly approving an agent-proposed deploy when I cannot realistically audit every line of generated code.)
-3. Hardware-backed SSH keys (`ed25519-sk`): a standard `~/.ssh/id_ed25519` file sits readable on disk, letting an agent or install script steal it or silently `git push`—which bypasses CI/CD boundaries. With `ed25519-sk`, the private key stays on the hardware key chip and every SSH connection or `git push` requires a physical touch.
-4. Sandboxing and secret proxies: for autonomous agent runs, the cleanest boundary is a container or VM without real secrets mounted—or a local proxy outside the sandbox that injects `Authorization` headers so the agent gets the capability without ever seeing the raw key.
+- Blast radius: keep production credentials off the laptop (let CI/CD handle prod), put hard monthly spend caps on dev API keys, and prefer short-lived tokens over static keys.
+- Isolate the personal vault: I previously stored dev secrets in Bitwarden and let agents fetch them through the personal `bw` CLI. After realizing that exposes the whole vault via `BW_SESSION`, that stops. The personal vault is strictly out of agent shells.
+- Sandboxing: for autonomous agent runs, the cleanest boundary is a container or VM without real secrets mounted. I knew I should set up a quick workflow for it, though I have not prioritized it.
 
-In the end, coding agents are extremely sharp knives—powerful in utility, but also in danger. Choosing agents from organizations and engineering cultures I actually trust is essential.
+#### Non-Goals
+
+- Physical confirmation for sensitive actions (gating lookups behind Touch ID or a hardware key touch). This creates a false sense of security. If an agent is acting maliciously, it can easily conceal its behavior behind something reasonable-sounding.
+
+In the end, coding agents are extremely sharp knives—powerful in utility, but also in danger. Choosing agents from organizations and engineering cultures I actually trust is essential. If I don't, it's local models. Or doing it myself, as I did for years before.
 
 ## My Cleanup Checklist
 
-- Identity & domain: verify my registrar has hardware 2FA, registrar lock, auto-renew, and a recovery email outside my custom domain. Wire up Bitwarden ↔ Fastmail Masked Email on my custom domain, and keep withholding/faking phone numbers on unnecessary forms.
-- Bitwarden: confirm key derivation is set to Argon2id. Adopt synced passkeys in Bitwarden for regular sites instead of passwords + authenticator codes.
-- Hardware keys & recovery: get a second hardware security key so every Tier-0 account (Bitwarden, Fastmail, registrar, GitHub) has two registered keys (one on my keyring, one backup at home) with no SMS/email fallback. Print an offline emergency sheet with the Bitwarden master passphrase and Tier-0 recovery codes.
-- Dev secrets: audit `~/.zshrc` and repos for uncapped API keys, cap dev LLM keys, keep the personal `bw` CLI out of agent shells, limit `direnv` to non-secret config and capped dev keys, and switch SSH to `ed25519-sk`.
+- Identity & domain: verify my registrar has hardware 2FA, registrar lock, auto-renew, and a recovery email outside my custom domain.
+- Bitwarden: confirm key derivation is set to Argon2id.
+- Wire up Bitwarden ↔ Fastmail Masked Email on my custom domain, and keep withholding/faking phone numbers on unnecessary forms.
+- Identify which accounts are valuable, audit their auth methods (focusing on the weakest link), and request deletion for accounts I no longer need.
+- Migrate old Gmail logins to masked aliases and activate passkeys wherever possible.
+- Hardware keys & recovery: get a second hardware security key so every Tier-0 account has two registered keys with no SMS/email fallback.
+- Print an offline emergency sheet with the Bitwarden master passphrase and Tier-0 recovery codes and store it outside my house. Positive side effect: this would allow close people to clean up after me in case I die.
+- Dev secrets: audit `~/.zshrc` (I expect it clean) and repos for uncapped API keys, cap dev LLM keys, keep the personal `bw` CLI out of agent shells, and limit `direnv` to non-secret config and capped dev keys.
+- Find out how to handle cloud costs that offer no cost-cap enforcement. Should I use a dedicated credit card for them?
+
+A lot of this work would be easier with LLM support, but clearly not with a cloud-based one.
 
 ---
 
