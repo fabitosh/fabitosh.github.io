@@ -141,4 +141,82 @@
       if (valid) setActiveTag(initialTag, false);
     }
   }
+
+  /* 5. Article right-margin TOC scroll-spy */
+  const toc = document.querySelector(".article-toc");
+  if (toc) {
+    const entries = Array.from(toc.querySelectorAll('.toc-link[href^="#"]'))
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const heading = id ? document.getElementById(id) : null;
+        return heading ? { link, heading } : null;
+      })
+      .filter(Boolean);
+
+    if (entries.length) {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeLink = null;
+      let ticking = false;
+
+      function setActive(link) {
+        if (link === activeLink) return;
+        if (activeLink) {
+          activeLink.classList.remove("is-active");
+          activeLink.removeAttribute("aria-current");
+        }
+        activeLink = link;
+        if (activeLink) {
+          activeLink.classList.add("is-active");
+          activeLink.setAttribute("aria-current", "location");
+
+          if (toc.scrollHeight > toc.clientHeight) {
+            const top = activeLink.offsetTop;
+            const bottom = top + activeLink.offsetHeight;
+            const pad = 28;
+            if (top < toc.scrollTop + pad || bottom > toc.scrollTop + toc.clientHeight - pad) {
+              toc.scrollTo({
+                top: Math.max(0, top - toc.clientHeight / 3),
+                behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+              });
+            }
+          }
+        }
+      }
+
+      function updateActive() {
+        ticking = false;
+        if (toc.offsetParent === null) return;
+
+        const atBottom =
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+        if (atBottom) {
+          setActive(entries[entries.length - 1].link);
+          return;
+        }
+
+        const threshold = Math.min(140, window.innerHeight * 0.22);
+        let current = entries[0].link;
+        for (const entry of entries) {
+          if (entry.heading.getBoundingClientRect().top <= threshold) {
+            current = entry.link;
+          } else {
+            break;
+          }
+        }
+        setActive(current);
+      }
+
+      function scheduleUpdate() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateActive);
+        }
+      }
+
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate, { passive: true });
+      window.addEventListener("hashchange", scheduleUpdate);
+      updateActive();
+    }
+  }
 })();

@@ -4,7 +4,9 @@ ogType: article
 wideLayout: true
 ---
 
-<article>
+{%- set mins = content | readingTime %}
+{%- set toc = content | extractToc %}
+<article{% if toc.length >= 3 %} class="has-toc"{% endif %}>
   <header class="article-header">
     <a class="article-back" href="/">&larr; Notes</a>
     <h1 class="article-title">{{ title }}</h1>
@@ -21,29 +23,50 @@ wideLayout: true
         <time datetime="{{ mtime | isoDate }}">{{ mtime | isoDate }}</time>
       </span>
       {%- endif %}
-      {%- if status %}
-      {%- set slug = status | statusSlug %}
       <span class="meta-item">
-        <span class="status-label status-label--{{ slug }}">{{ status | lower }}</span>
+        <span class="meta-label">Read</span>
+        <span>~{{ mins }} min</span>
       </span>
-      {%- endif %}
       {%- if lang and lang != site.language %}
       <span class="meta-item">
         <span class="lang-badge" title="Language: {{ lang | upper }}">{{ lang | upper }}</span>
       </span>
       {%- endif %}
     </div>
-    {%- if tags and tags.length %}
+    {%- if status or (tags and tags.length) %}
     <div class="article-tags">
+      {%- if status %}
+      {%- set slug = status | statusSlug %}
+      <span class="status-label status-label--{{ slug }}">{{ status | lower }}</span>
+      {%- endif %}
+      {%- if tags and tags.length %}
       {%- for tag in tags %}
       <a class="tag" href="/?tag={{ tag | urlencode }}">{{ tag }}</a>
       {%- endfor %}
+      {%- endif %}
     </div>
     {%- endif %}
   </header>
 
-  <div class="prose">
-    {{ content | safe }}
+  <div class="article-body">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    {%- if toc.length >= 3 %}
+    <aside class="article-toc" aria-label="On this page">
+      <nav class="toc-nav">
+        <p class="toc-title">On this page</p>
+        <ol class="toc-list">
+          {%- for item in toc %}
+          <li class="toc-item toc-item--d{{ item.depth }}">
+            <a class="toc-link" href="#{{ item.id }}">{{ item.text }}</a>
+          </li>
+          {%- endfor %}
+        </ol>
+      </nav>
+    </aside>
+    {%- endif %}
   </div>
 </article>
 
@@ -59,6 +82,7 @@ wideLayout: true
   "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
   "image": "{{ site.url }}{{ ogImage or site.ogImage }}",
   "inLanguage": "{{ lang or site.language }}",
+  "timeRequired": "PT{{ mins }}M",
   {%- if btime %}
   "datePublished": "{{ btime | isoDate }}",
   "dateModified": "{{ (mtime or btime) | isoDate }}",

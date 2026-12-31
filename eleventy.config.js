@@ -108,6 +108,64 @@ export default async function (eleventyConfig) {
         return String(value).trim().toLowerCase().replace(/\s+/g, "-");
     });
 
+    // Estimate reading time in minutes from rendered HTML:
+    // ~200 WPM for prose (stripping inline SVG markup) + ~12s per diagram/image
+    eleventyConfig.addFilter("readingTime", function (html) {
+        if (!html) return 1;
+        const source = String(html);
+
+        const svgMatches = source.match(/<svg\b(?![^>]*\bmarkdown-alert-icon\b)[\s\S]*?<\/svg>/gi) || [];
+        const imgMatches = source.match(/<img\b[^>]*>/gi) || [];
+        const visualCount = svgMatches.length + imgMatches.length;
+
+        const text = source
+            .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
+            .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+            .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+            .replace(/<math\b[\s\S]*?<\/math>/gi, " ")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/&(?:[a-z]+|#\d+|#x[\da-f]+);/gi, " ");
+
+        const words = (text.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length;
+        const seconds = (words / 200) * 60 + visualCount * 12;
+        return Math.max(1, Math.round(seconds / 60));
+    });
+
+    // Extract heading outline (H2 + H3, or H3 + H4 if a note has no H2s) from rendered HTML
+    eleventyConfig.addFilter("extractToc", function (html) {
+        if (!html) return [];
+        const decodeEntities = (str) =>
+            str
+                .replace(/&amp;/g, "&")
+                .replace(/&lt;/g, "<")
+                .replace(/&gt;/g, ">")
+                .replace(/&quot;/g, '"')
+                .replace(/&#39;|&apos;/g, "'")
+                .replace(/&nbsp;/g, " ");
+
+        const raw = [];
+        const headingRe = /<h([234])\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/gi;
+        let match;
+        while ((match = headingRe.exec(String(html))) !== null) {
+            const level = Number(match[1]);
+            const id = match[2];
+            const text = decodeEntities(match[3].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+            if (text) raw.push({ level, id, text });
+        }
+
+        const hasH2 = raw.some((item) => item.level === 2);
+        const primaryLevel = hasH2 ? 2 : 3;
+        const secondaryLevel = primaryLevel + 1;
+
+        return raw
+            .filter((item) => item.level === primaryLevel || item.level === secondaryLevel)
+            .map((item) => ({
+                id: item.id,
+                text: item.text,
+                depth: item.level === primaryLevel ? 1 : 2,
+            }));
+    });
+
     // Encapsulated project action links wrapper so Markdown stays free of layout HTML
     eleventyConfig.addPairedShortcode("links", function (content) {
         return `<div class="project-links">\n\n${content.trim()}\n\n</div>`;
@@ -167,5 +225,42 @@ export default async function (eleventyConfig) {
     // Wrap tables so wide ones scroll horizontally on small screens
     md.renderer.rules.table_open = () => '<div class="table-scroll">\n<table>\n';
     md.renderer.rules.table_close = () => '</table>\n</div>\n';
+
+    // Assign deterministic, unique slug IDs to h2–h4 headings for TOC navigation
+    md.core.ruler.push("heading_ids", (state) => {
+        const used = new Map();
+        const slugify = (text) =>
+            String(text)
+                .normalize("NFKD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/&/g, " and ")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "section";
+
+        const tokens = state.tokens;
+        for (let i = 0; i < tokens.length; i++) {
+            const token = tokens[i];
+            if (token.type !== "heading_open") continue;
+            if (!/^h[2-4]$/.test(token.tag)) continue;
+            if (token.attrGet("id")) continue;
+
+            const inline = tokens[i + 1];
+            let plain = "";
+            if (inline && inline.type === "inline" && Array.isArray(inline.children)) {
+                for (const child of inline.children) {
+                    if (child.type === "text" || child.type === "code_inline") {
+                        plain += child.content;
+                    }
+                }
+            }
+            const base = slugify(plain);
+            const count = used.get(base) || 0;
+            used.set(base, count + 1);
+            const id = count === 0 ? base : `${base}-${count + 1}`;
+            token.attrSet("id", id);
+        }
+    });
+
     eleventyConfig.setLibrary("md", md);
 };
