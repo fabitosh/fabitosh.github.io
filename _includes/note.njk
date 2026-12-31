@@ -5,7 +5,8 @@ wideLayout: true
 ---
 
 {%- set mins = content | readingTime %}
-<article>
+{%- set toc = content | extractToc %}
+<article{% if toc.length >= 3 %} class="has-toc"{% endif %}>
   <header class="article-header">
     <a class="article-back" href="/">&larr; Notes</a>
     <h1 class="article-title">{{ title }}</h1>
@@ -47,8 +48,25 @@ wideLayout: true
     {%- endif %}
   </header>
 
-  <div class="prose">
-    {{ content | safe }}
+  <div class="article-body">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    {%- if toc.length >= 3 %}
+    <aside class="article-toc" aria-label="On this page">
+      <nav class="toc-nav">
+        <p class="toc-title">On this page</p>
+        <ol class="toc-list">
+          {%- for item in toc %}
+          <li class="toc-item toc-item--d{{ item.depth }}">
+            <a class="toc-link" href="#{{ item.id }}">{{ item.text }}</a>
+          </li>
+          {%- endfor %}
+        </ol>
+      </nav>
+    </aside>
+    {%- endif %}
   </div>
 </article>
 
