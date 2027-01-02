@@ -272,7 +272,7 @@ Passkeys break this attack structurally. Because a passkey signs a cryptographic
 
 ## Living With Breaches
 
-When a minor online shop gets breached, the main issue tends to be less about which purchases I made there. Automated scripts test any leaked credentials against high-value targets (email providers, banks, cloud accounts). Even without a password, leaked personal details can be enough to impersonate me. Banks still routinely ask for an address and date of birth to "verify" identity. A leaked plaintext password hopefully won't happen anymore these days (the bare minimum is salted, hashed passwords on the server).
+When a minor online shop gets breached, the main issue tends to be less about which purchases I made there. Automated scripts test any leaked credentials against high-value targets (email providers, banks, cloud accounts). Even without a password, leaked personal details make it easier to impersonate me. Banks still routinely ask for an address and date of birth as part of their identity verification process. A leaked plaintext password hopefully won't happen anymore these days (the bare minimum is salted, hashed passwords on the server).
 
 When the same email address and phone number show up across multiple breaches, separate leaks are trivial to stitch into one far more dangerous profile. That profile feeds spam lists (especially phone spam, which I find infuriating) and makes targeted phishing look genuinely authentic.
 
